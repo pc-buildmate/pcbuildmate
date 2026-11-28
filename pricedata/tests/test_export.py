@@ -212,29 +212,43 @@ if __name__ == "__main__":
 
 class MergeTest(unittest.TestCase):
     def test_active_plus_overlay_keeps_anchors(self) -> None:
-        import json
         import tempfile
-        from pathlib import Path
+
         from pricepipe.merge import merge
+
+        active_path = ROOT / "data" / "derived" / "catalogue-2026.11.json"
+        overlay_path = ROOT / "overlay" / "demo-anchors.json"
+
+        active = json.loads(active_path.read_text(encoding="utf-8"))
+        overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
+
+        # 期望值从两个输入动态推导，不硬编码条数：
+        # merge 的契约是「active 为底，overlay 按 componentId 整条覆盖」，去重后取并集。
+        # 加/删 overlay 锚点不该让这条测试变红，但「merge 丢了记录或没去重」必须红。
+        active_ids = {c["componentId"] for c in active["components"]}
+        overlay_ids = {c["componentId"] for c in overlay["components"]}
+        expected_ids = active_ids | overlay_ids
+        self.assertEqual(
+            len(expected_ids),
+            len(active_ids) + len(overlay_ids) - len(active_ids & overlay_ids),
+            "并集基数公式自检",
+        )
 
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "catalogue-app.json"
-            info = merge(
-                ROOT / "data" / "derived" / "catalogue-2026.11.json",
-                ROOT / "overlay" / "demo-anchors.json",
-                out,
-            )
-            # 26 条 active（seeds）+ 5 条 overlay = 31
-            # （overlay 原 4 条 demo 机箱/散热 + Issue #204 加回的 case-demo-l216）
-            self.assertEqual(31, info["componentCount"])
+            info = merge(active_path, overlay_path, out)
             data = json.loads(out.read_text(encoding="utf-8"))
-            ids = {c["componentId"] for c in data["components"]}
-            for cid in (
-                "case-demo-320",
-                "case-demo-itx",
-                "cooler-demo-160",
-                "cooler-demo-175",
-                "case-demo-l216",  # Issue #204：5080 长 344.6mm，原有两机箱装不下
-            ):
-                self.assertIn(cid, ids)
+
+            self.assertEqual(len(expected_ids), info["componentCount"])
+            self.assertEqual(expected_ids, {c["componentId"] for c in data["components"]})
+
+            # overlay 的每一条都必须以 overlay 的版本出现（overlay wins）
+            merged_by_id = {c["componentId"]: c for c in data["components"]}
+            for c in overlay["components"]:
+                self.assertEqual(
+                    c["priceCny"],
+                    merged_by_id[c["componentId"]]["priceCny"],
+                    f"overlay 记录 {c['componentId']} 的价格应覆盖 active",
+                )
+
             self.assertEqual("2026.11", data["catalogueVersion"])

@@ -27,7 +27,10 @@ class ShippedCatalogueAssetTest {
     fun `parses the shipped asset with its own version and price date`() {
         val snapshot = snapshot()
 
-        assertEquals(31, snapshot.records.size)
+        // 不硬编码条数：记录数随目录增删而变，钉死会逼着每次加数据都改测试。
+        // 真正的「条数对不对」由 pricedata 管道测试保证（seeds + overlay = 合并结果）。
+        assertTrue(snapshot.records.isNotEmpty(), "上架目录不应为空")
+        assertEquals(snapshot.records.size, snapshot.records.map { it.componentId }.toSet().size, "componentId 唯一")
         assertEquals("2026.11", snapshot.catalogueVersion)
         assertEquals("2026-11-04", snapshot.priceDate)
         assertTrue(snapshot.isDemo, "上架目录当前仍是 demo 快照（isDemo=true）")
@@ -43,21 +46,25 @@ class ShippedCatalogueAssetTest {
     }
 
     @Test
-    fun `covers all eight categories with the expected counts`() {
-        val counts = snapshot().records.groupingBy { it.category }.eachCount()
+    fun `covers all eight categories`() {
+        val records = snapshot().records
+        val counts = records.groupingBy { it.category }.eachCount()
 
+        // 真相源用枚举本身（Category.entries），不硬编码每个类目的条数：
+        // 加一条机箱不该让这条测试红，但「某个类目整个消失」必须红。
         assertEquals(
-            mapOf(
-                Category.CPU to 5,
-                Category.MOTHERBOARD to 6,
-                Category.MEMORY to 3,
-                Category.GPU to 6,
-                Category.PSU to 3,
-                Category.CASE to 3,
-                Category.COOLER to 2,
-                Category.STORAGE to 3,
-            ),
-            counts,
+            Category.entries.toSet(),
+            counts.keys,
+            "目录必须覆盖全部 8 个类目，且不得出现表外类目",
+        )
+        assertTrue(
+            counts.values.all { it >= 1 },
+            "每个类目至少 1 条，实际 ${counts.toSortedMap()}",
+        )
+        assertEquals(
+            records.size,
+            counts.values.sum(),
+            "各类目条数之和应等于总记录数（防止分组丢数据）",
         )
     }
 
