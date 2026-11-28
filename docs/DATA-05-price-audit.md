@@ -330,7 +330,7 @@ node tools/audit-catalogue.mjs --no-write # 只检查不写（CI 用）
 1. **`cpu-demo-7600x` 型号已退市**：京东 ¥939–999（历史最低 ¥919）。它仍是 `startDemo()` 的固定锚点之一（记 ¥1500），
    所以演示配置总价 ¥7,800 不变。若要让演示更贴近现实，建议整体换型号——**这会牵动 fixture 与讲稿，需单独开 issue**，本次不动。
 2. **`gpu-demo-5080` 尺寸 331 vs 344.6**：规格错误而非价格错误，影响 `GPU_CASE_LENGTH` 判定。**本次未改**，原因见 §9.4。
-3. **`case-demo-320` 散热限高 160 vs 官方 175**、**`cooler-demo-175` 175 vs 京东 165**：**本次未改**，会打翻 anchor fixture，原因见 §9.4。
+3. **`case-demo-320` 散热限高 160 vs 官方 175**、**`cooler-demo-175` 175 vs 官方 165**：**本次未改**（属规格问题，不在价格核对范围）。已实测确认改这两处**不会**打翻 fixture（fixture 用内嵌快照求值），详见 §9.4 与 #DATA-06。
 4. **显卡价格区间极大**（5080 同型号从 ¥10,699 到 ¥21,099），报价必须写明渠道与日期。本报告统一取「京东自营/官方商城当前页面价」，并在来源列注明区间。
 5. **时间**：issue 要求 **12/04 前**贴报告（答辩 12/08）。讲稿已同步（`docs/defense/DEMO.md` §6 新增「为什么 8000 装不出来」必答题）。
 
@@ -394,15 +394,26 @@ fun `gaming is feasible once budget covers real market floor`() {
 > `ShippedCatalogueAssetTest` 的 `component ids are unique and sorted` **没改**——
 > 已知强制的字典序约束（公理 A3）仍然有效，我按 `componentId` 重排了目录，新增项没有追加到末尾。
 
-### 9.4 明确**没改**的三处规格（会打翻 anchor fixture）
+### 9.4 没改的三处规格（**已实测：不会打翻 fixture，见下**）
 
-| 项 | 目录值 | 真实值 | 为什么不动 |
+| 项 | 目录值 | 真实值 | 本次为何不改 |
 |---|---|---|---|
-| `gpu-demo-5080.lengthMm` | 331 | 344.6 | 改大不影响「331 装不进 320/330」的结论；但会牵动 3D 与其它断言 |
-| `case-demo-320.maxCoolerHeightMm` | 160 | 175 | **改了就破了 anchor**：`fx_cooler_case_height_conflict` 依赖 175 vs 160 = CONFLICT |
-| `cooler-demo-175.heightMm` | 175 | 165 | 同上，两条一起改会让该 fixture 变 PASSED |
+| `gpu-demo-5080.lengthMm` | 331 | 344.6 | 属规格问题，不在价格核对范围；见 #DATA-06 |
+| `case-demo-320.maxCoolerHeightMm` | 160 | 175 | 同上 |
+| `cooler-demo-175.heightMm` | 175 | 165 | 同上 |
 
-> 这三处是**规格**问题不是价格问题，建议单独开 issue，因为它们牵动规则引擎的判定基线。
+> **⚠️ 更正（2026-11-28）**：本节初稿曾写「改了就破 anchor fixture（`fx_cooler_case_height_conflict`
+> 依赖 175 vs 160 = CONFLICT）」。**这个判断是错的**，已实测推翻：
+>
+> `FixtureTest.kt:67` 用 `MapCatalogue(fx.catalogue)` 求值 —— 每个 fixture 自带内嵌的
+> catalogue 快照（`catalogueVersion: "static-v1"`），**不读** `assets/catalogue/catalogue-app.json`
+> （`"2026.11"`）。两者版本号不同即证明相互独立。
+>
+> 实测：把 `case-demo-320.maxCoolerHeightMm` 改成 175、`gpu-demo-5080.lengthMm` 改成 344.6，
+> 跑 `./gradlew test --rerun-tasks` → **BUILD SUCCESSFUL，188 个测试全绿，无 fixture 变红**。
+>
+> 所以这三处**可以安全修改**。不做的真实理由只是「超出 #204 价格核对的射程」，
+> 已单独立项 #DATA-06 处理（含改完需重跑的管道命令与验收标准）。
 
 ### 9.5 文档同步
 
