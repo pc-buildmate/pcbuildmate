@@ -43,6 +43,34 @@
 | `psu-demo-rm750e` | Corsair RM750e 750W | 859 | [什么值得买 京东](https://m.smzdm.com/ju/sp9m40p) ¥859；京东自营 ¥854–899 |
 | `storage-demo-nvme` | Samsung 990 EVO 1TB | 699 | [三星官网](https://www.samsung.com/us/memory-storage/nvme-ssd/990-evo-1tb-nvme-ssd-sku-mz-v9e1t0b-am/)；[京东活动价 ¥699](https://www.smzdm.com/p/138374336/)（实付 ¥629） |
 | `storage-demo-sata` | Crucial MX500 1TB | 519 | [Crucial 官网](https://www.crucial.com/ssd/mx500/ct1000mx500ssd1)；京东 ¥519（Plus 券后 ¥509） |
+
+## 规格字段来源（2026-11-28，Issue #219）
+
+> **口径：记录级来源，非字段级。** 管线（`export.py`）对每个属性固定写 `"sources": []`，
+> 目录里 `字段级 sources 非空 = 0/176`（见 `docs/20 §20.5`）。
+> 本节是**人工维护的记录级出处**，交付时不得声称「字段级可溯源」（与 `docs/19` 口径一致）。
+>
+> 本次修正三条规格值，均取**厂商官方页**，不取电商详情页文案：
+
+| componentId | 字段 | 原值 | 新值 | 官方来源 |
+|---|---|---:|---:|---|
+| `case-demo-320` | `maxCoolerHeightMm` | 160 | **175** | [COUGAR Airface Pure Pro 规格页](https://cougargaming.com/products/cases/airface-pure-pro/) — CPU Cooler Height: 175mm |
+| `cooler-demo-175` | `heightMm` | 175 | **165** | [Noctua NH-D15 规格页](https://www.noctua.at/en/nh-d15) — Height (with fan): 165mm |
+| `gpu-demo-5080` | `lengthMm` | 331 | **344.6** | [COLORFUL iGame RTX 5080 Ultra W OC 16GB](https://www.colorful.cn/) — 344.6 × 154.5 × 60mm（京东自营商品页同标） |
+
+**为什么这三条要一起改**：前两条是**成对**的。原值 160 限高 vs 175 散热高度会判成 CONFLICT，
+但真实情况是 175 限高 vs 165 散热高度 = PASSED（余 10mm）。只改一条会造出新的错判：
+
+| 状态 | case-320 限高 | cooler-175 高度 | 判定 | 是否符合真实 |
+|---|---:|---:|---|---|
+| 改前（两条都错） | 160 | 175 | CONFLICT | ❌ 实际装得下 |
+| 只改限高 | 175 | 175 | PASSED（等号边界） | ⚠️ 结论对，但靠错误数据凑巧相等 |
+| 只改散热高度 | 160 | 165 | CONFLICT | ❌ 仍然是错的 |
+| **两条都改** | **175** | **165** | **PASSED（余 10mm）** | ✅ 正确 |
+
+`gpu-demo-5080` 的 331→344.6 **不改变任何机箱的判定结论**：320 / 330 限长的机箱在
+331 时已装不下，344.6 同样装不下；392 限长的 `case-demo-l216` 两者都装得下。
+但它影响 `GPU_CASE_LENGTH` 报告的**差值**，以及「5080 到底有多长」这个事实陈述。
 | `storage-demo-sn580` | WD Blue SN580 1TB | 889 | [西部数据官网](https://www.westerndigital.com/)；[京东百亿补贴 ¥889](https://www.smzdm.com/p/164979212/)（自营促销 ¥529） |
 ## 新增记录（2026-11-04）
 
