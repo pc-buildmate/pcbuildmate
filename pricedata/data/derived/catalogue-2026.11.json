@@ -528,11 +528,11 @@
       "priceCny": 13099,
       "attributes": {
         "lengthMm": {
-          "value": "331",
+          "value": "344.6",
           "state": "VERIFIED",
           "sources": [],
           "conflict": false,
-          "numeric": 331
+          "numeric": 344.6
         },
         "thicknessMm": {
           "value": "59.7",

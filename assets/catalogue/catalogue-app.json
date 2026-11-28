@@ -34,11 +34,11 @@
           "numeric": 3
         },
         "maxCoolerHeightMm": {
-          "value": "160",
+          "value": "175",
           "state": "VERIFIED",
           "sources": [],
           "conflict": false,
-          "numeric": 160
+          "numeric": 175
         },
         "supportedFormFactors": {
           "value": "ATX,MICRO_ATX",
@@ -205,11 +205,11 @@
       "priceCny": 699,
       "attributes": {
         "heightMm": {
-          "value": "175",
+          "value": "165",
           "state": "VERIFIED",
           "sources": [],
           "conflict": false,
-          "numeric": 175
+          "numeric": 165
         },
         "socketMounts": {
           "value": "AM4,AM5,LGA1700,LGA1851",
@@ -747,11 +747,11 @@
       "priceCny": 13099,
       "attributes": {
         "lengthMm": {
-          "value": "331",
+          "value": "344.6",
           "state": "VERIFIED",
           "sources": [],
           "conflict": false,
-          "numeric": 331
+          "numeric": 344.6
         },
         "thicknessMm": {
           "value": "59.7",

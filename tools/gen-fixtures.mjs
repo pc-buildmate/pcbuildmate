@@ -30,7 +30,23 @@ const V = (v, n) => ({ value: String(v), state: "VERIFIED", sources: [], conflic
 const EMPTY = () => ({ value: null, state: "EMPTY", sources: [], conflict: false, numeric: null });
 const REPORTED = (v, n) => ({ value: String(v), state: "REPORTED", sources: [{ source: "retailer", rawValue: String(v), state: "REPORTED" }], conflict: false, numeric: n === undefined ? null : n });
 
-/** fixture 锚点目录：8 类 16 件，价格刻意合计为 7800；不是 assets/catalogue/demo-v1.json。 */
+/**
+ * fixture 锚点目录：8 类 16 件，价格刻意合计为 7800；不是 assets/catalogue/demo-v1.json。
+ *
+ * ⚠️ **这是合成数据，不对应真实产品规格，不要拿它当兼容性结论。**
+ *
+ * 它的用途只有一个：给规则引擎造出确定的 CONFLICT / PASSED / UNVERIFIED 三种输入，
+ * 验证「规则判定逻辑」对不对。因此部分字段值与官方规格**故意不一致**，例如：
+ *   - `case-demo-320.maxCoolerHeightMm = 160`（官方 175）与 `cooler-demo-175.heightMm = 175`
+ *     （官方 165）**成对**偏反，只为稳定造出 `fx_cooler_case_height_conflict`；
+ *   - `gpu-demo-300.lengthMm = 320`（真实目录里是 300），为测 `320 <= 320` 的等号边界。
+ *
+ * 真实规格以 `assets/catalogue/catalogue-app.json` 为准（该文件由 pricedata 管道生成，
+ * 三者已按官方值修正，见 Issue #219 与 `assets/catalogue/SOURCES.md`）。
+ *
+ * 因此：**不要**为了「让 fixture 和目录一致」而改这里的值 —— 那会让 anchor fixture 失去意义。
+ * 也不要因为这里和目录不一致就认为有 bug（两者 catalogueVersion 不同：`static-v1` vs `2026.11`）。
+ */
 const DEMO = {
   "cpu-demo-7600x": { category: "CPU", manufacturer: "AMD", model: "Ryzen 5 7600X", partNumber: "100-100000593WOF", priceCny: 1500,
     attributes: { socket: V("AM5"), supportedChipsets: V("B650,X670"), tdpW: V(105, 105), minBiosGeneration: V("1.0", 1.0) } },

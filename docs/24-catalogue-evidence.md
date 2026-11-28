@@ -115,6 +115,32 @@
 - `mb-demo-lga1700` 已补齐两个字段（`pcieSlotCount = 3` 为 `VERIFIED`，MSI 规格页「2× x16 + 1× x1」；`pcieX16SlotMm = 76.5` 为 `REPORTED`）；
   「唯一 EMPTY = `mb-demo-b650.biosGeneration`」锚点不变。
 
+### 4.1 三处规格修正（2026-11-28，Issue #219）
+
+三处**规格**值（非价格）与厂商官方页不符，已按官方值修正。逐条来源见
+[`assets/catalogue/SOURCES.md §规格字段来源`](../assets/catalogue/SOURCES.md)。
+
+| 记录 | 字段 | 原值 | 新值 | 官方来源 |
+|---|---|---:|---:|---|
+| `case-demo-320` | `maxCoolerHeightMm` | 160 | **175** | COUGAR Airface Pure Pro 规格页 |
+| `cooler-demo-175` | `heightMm` | 175 | **165** | Noctua NH-D15 规格页（含风扇） |
+| `gpu-demo-5080` | `lengthMm` | 331 | **344.6** | COLORFUL iGame RTX 5080 Ultra W OC |
+
+**前两条必须成对改**。原值 160 限高 vs 175 散热高度 → CONFLICT，
+真实是 175 限高 vs 165 散热高度 → PASSED（余 10mm）。只改一条会造新的错判。
+
+**为什么不是字段级来源**：`export.py` 对每个属性固定写 `"sources": []`，
+目录里字段级 `sources` 非空为 `0/176`（§20.5）。本表是**人工维护的记录级出处**，
+交付时不得声称字段级可溯源（与 `docs/19` 口径一致）。
+
+**对 anchor fixture 无影响**：`FixtureTest` 用 `MapCatalogue(fx.catalogue)` 求值，
+fixture 自带内嵌快照（`catalogueVersion = static-v1`），不读 `catalogue-app.json`（`2026.11`）。
+已实测改这三处后 `./gradlew test --rerun-tasks` 188 个测试全绿，
+`DemoJourneyEndToEndTest` 的 `7900` / `52` / `337 vs 320` 均未变。
+
+> 注意：`tools/gen-fixtures.mjs` 里的 `DEMO` 常量**保持原值不动**，
+> 它是为造 CONFLICT 而设计的合成数据，不对应真实产品。已在该文件加注释说明。
+
 ---
 
 ## 5. 后续
