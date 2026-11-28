@@ -26,7 +26,7 @@ class ShippedCatalogueRejectionTest {
 
     @Test
     fun `unmutated asset still parses so the counter-examples mean something`() {
-        assertEquals(30, parse(shippedText()).records.size)
+        assertEquals(31, parse(shippedText()).records.size)
     }
 
     @Test

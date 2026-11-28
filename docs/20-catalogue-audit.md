@@ -1,18 +1,18 @@
 # 20 · 目录一致性审计（DATA-03）
 
 > 生成方式：`node tools/audit-catalogue.mjs`。本文件的统计与表格由脚本产出，数据变更请改 `pricedata/` 后重新导出，不要手改本文件。
-> 审计对象：`assets/catalogue/catalogue-app.json` — 30 条 / 版本 `2026.11` / 价格日 `2026-11-04` / `isDemo=true`
+> 审计对象：`assets/catalogue/catalogue-app.json` — 31 条 / 版本 `2026.11` / 价格日 `2026-11-04` / `isDemo=true`
 > 判定依据：[`docs/03-rules.md`](03-rules.md) §3.3 冻结字段表与 §3.4 CSV、数值解析规范；任务包 [`docs/tasks/DATA-03.md`](tasks/DATA-03.md)
-> 运行结果：**30 条记录、170 个字段逐项检查完毕；异常 0 条（待修 0 条）；退出码 0**
+> 运行结果：**31 条记录、176 个字段逐项检查完毕；异常 0 条（待修 0 条）；退出码 0**
 
 ## 20.1 结论
 
-- 记录级（必需键、ID 唯一、类别、价格与日期、版本一致）：30 条全部合格；
-- 字段级（冻结表字段齐全、枚举/正则/版本格式/数值下限、证据三态）：170 个字段全部合格；
+- 记录级（必需键、ID 唯一、类别、价格与日期、版本一致）：31 条全部合格；
+- 字段级（冻结表字段齐全、枚举/正则/版本格式/数值下限、证据三态）：176 个字段全部合格；
 - 交叉级（板型↔机箱、socket↔主板、内存代数↔主板、芯片组↔主板）：无断链；
-- 来源表：本轮采集 28/28 条与目录对上，陈旧 0 条、目录缺来源 0 条，见 20.6；
+- 来源表：本轮采集 59/59 条与目录对上，陈旧 0 条、目录缺来源 0 条，见 20.6；
 - 异常清单：0 条，全部「已解释并定向」，无待修项，见 20.3；
-- 待答辩关注项：字段级 `sources` 落地 0/170，见 20.5。
+- 待答辩关注项：字段级 `sources` 落地 0/176，见 20.5。
 
 ## 20.2 逐条结果
 
@@ -43,11 +43,12 @@
 | 23 | `psu-demo-rm750e` | PSU | RM750e 750W | 2 | PASS | PASS | — |
 | 24 | `case-demo-320` | CASE | Airface Pure Pro | 6 | PASS | PASS | — |
 | 25 | `case-demo-itx` | CASE | NR200 | 6 | PASS | PASS | — |
-| 26 | `cooler-demo-160` | COOLER | PA120 | 2 | PASS | PASS | — |
-| 27 | `cooler-demo-175` | COOLER | NH-D15 | 2 | PASS | PASS | — |
-| 28 | `storage-demo-nvme` | STORAGE | 990 EVO 1TB | 1 | PASS | PASS | — |
-| 29 | `storage-demo-sata` | STORAGE | MX500 1TB | 1 | PASS | PASS | — |
-| 30 | `storage-demo-sn580` | STORAGE | WD Blue SN580 1TB | 1 | PASS | PASS | — |
+| 26 | `case-demo-l216` | CASE | Lancool 216 | 6 | PASS | PASS | — |
+| 27 | `cooler-demo-160` | COOLER | PA120 | 2 | PASS | PASS | — |
+| 28 | `cooler-demo-175` | COOLER | NH-D15 | 2 | PASS | PASS | — |
+| 29 | `storage-demo-nvme` | STORAGE | 990 EVO 1TB | 1 | PASS | PASS | — |
+| 30 | `storage-demo-sata` | STORAGE | MX500 1TB | 1 | PASS | PASS | — |
+| 31 | `storage-demo-sn580` | STORAGE | WD Blue SN580 1TB | 1 | PASS | PASS | — |
 
 ## 20.3 异常与解释
 
@@ -57,14 +58,14 @@
 
 主板板型 ↔ 机箱支持列表（`✓` = 该机箱支持该板型）：
 
-| 主板 | formFactor | `case-demo-320` | `case-demo-itx` |
-|---|---|:-:|:-:|
-| `mb-demo-b550m` | MICRO_ATX | ✓ | ✓ |
-| `mb-demo-b650` | ATX | ✓ | — |
-| `mb-demo-b850-cvn` | ATX | ✓ | — |
-| `mb-demo-b850m` | MICRO_ATX | ✓ | ✓ |
-| `mb-demo-lga1700` | MICRO_ATX | ✓ | ✓ |
-| `mb-demo-z890m` | MICRO_ATX | ✓ | ✓ |
+| 主板 | formFactor | `case-demo-320` | `case-demo-itx` | `case-demo-l216` |
+|---|---|:-:|:-:|:-:|
+| `mb-demo-b550m` | MICRO_ATX | ✓ | ✓ | ✓ |
+| `mb-demo-b650` | ATX | ✓ | — | ✓ |
+| `mb-demo-b850-cvn` | ATX | ✓ | — | ✓ |
+| `mb-demo-b850m` | MICRO_ATX | ✓ | ✓ | ✓ |
+| `mb-demo-lga1700` | MICRO_ATX | ✓ | ✓ | ✓ |
+| `mb-demo-z890m` | MICRO_ATX | ✓ | ✓ | ✓ |
 
 - socket `AM5`：3 颗 CPU ↔ 3 块主板；
 - socket `AM4`：0 颗 CPU ↔ 1 块主板；
@@ -77,19 +78,19 @@
 
 | 指标 | 值 |
 |---|---:|
-| 字段总数 | 170 |
-| `VERIFIED` | 138 |
-| `REPORTED` | 31 |
+| 字段总数 | 176 |
+| `VERIFIED` | 132 |
+| `REPORTED` | 43 |
 | `EMPTY` | 1 |
 | 字段级 `sources` 非空 | 0 |
 | 字段级来源覆盖率 | 0% |
-| 记录级在 `SOURCES.md` 有出处 | 30 / 30 |
-| 　其中本轮采集带 URL | 27 / 30 |
-| 　其中仅早期 demo 列举（无逐条 URL） | 3 / 30 |
+| 记录级在 `SOURCES.md` 有出处 | 31 / 31 |
+| 　其中本轮采集带 URL | 31 / 31 |
+| 　其中仅早期 demo 列举（无逐条 URL） | 0 / 31 |
 
 `EMPTY` 是合法三态：规则读到即返回 `UNVERIFIED`，不视为缺数据 bug。本次共 1 个：`mb-demo-b650.biosGeneration`。
 
-**要点**：170 个字段的 `sources` 全部为空数组——字段级证据目前没有落地 URL；`VERIFIED / REPORTED` 默认来自 `pricedata` 导出时整条记录的 `confidence`；自 2026-11 起 `specs_json` 可对单个字段显式写 `state` 覆盖它（见 `docs/24 §4`）（见 [`pricedata/src/pricepipe/export.py`](../pricedata/src/pricepipe/export.py) 的 `_catalogue`），记录级来源在 [`assets/catalogue/SOURCES.md`](../assets/catalogue/SOURCES.md)。答辩口径只能表述为「记录级有来源、字段级暂无 URL」，不要声称字段级可溯源。
+**要点**：176 个字段的 `sources` 全部为空数组——字段级证据目前没有落地 URL；`VERIFIED / REPORTED` 默认来自 `pricedata` 导出时整条记录的 `confidence`；自 2026-11 起 `specs_json` 可对单个字段显式写 `state` 覆盖它（见 `docs/24 §4`）（见 [`pricedata/src/pricepipe/export.py`](../pricedata/src/pricepipe/export.py) 的 `_catalogue`），记录级来源在 [`assets/catalogue/SOURCES.md`](../assets/catalogue/SOURCES.md)。答辩口径只能表述为「记录级有来源、字段级暂无 URL」，不要声称字段级可溯源。
 
 ### 20.5.1 分门类覆盖率
 
@@ -100,10 +101,10 @@
 | MEMORY | 3 | 12 | 0 | 0% |
 | GPU | 6 | 36 | 0 | 0% |
 | PSU | 3 | 6 | 0 | 0% |
-| CASE | 2 | 12 | 0 | 0% |
+| CASE | 3 | 18 | 0 | 0% |
 | COOLER | 2 | 4 | 0 | 0% |
 | STORAGE | 3 | 3 | 0 | 0% |
-| **合计** | **30** | **170** | **0** | **0%** |
+| **合计** | **31** | **176** | **0** | **0%** |
 
 ### 20.5.2 冻结表反向覆盖（声明了、但没有任何记录使用的字段）
 
@@ -115,15 +116,15 @@
 
 | 指标 | 值 |
 |---|---:|
-| 本轮采集表格行 | 28 |
-| 　其中与目录匹配 | 28 |
+| 本轮采集表格行 | 59 |
+| 　其中与目录匹配 | 59 |
 | 　其中目录已无此 ID（陈旧） | 0 |
 | 早期 demo seed（散文列举） | 18 |
-| 　其中与目录匹配 | 16 |
-| 目录记录 | 30 |
+| 　其中与目录匹配 | 17 |
+| 目录记录 | 31 |
 | 目录有记录、两段都未提及 | 0 |
 
-**口径**：「价格表无空来源」在本仓库只能是「本轮采集的 28 条有 URL」；另 16 条早期 demo 没有逐条 URL，来源表已声明，属已解释项。若要把「每条都有 URL」当闸门，需陈思言在 INFO-01 补采后另开任务，本审计不代为断言。
+**口径**：「价格表无空来源」在本仓库只能是「本轮采集的 59 条有 URL」；另 17 条早期 demo 没有逐条 URL，来源表已声明，属已解释项。若要把「每条都有 URL」当闸门，需陈思言在 INFO-01 补采后另开任务，本审计不代为断言。
 
 ## 20.7 检查项清单
 

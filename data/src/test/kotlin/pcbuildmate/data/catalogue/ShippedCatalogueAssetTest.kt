@@ -11,7 +11,7 @@ import kotlin.test.assertTrue
  * 上架资产契约（DATA-04）。
  *
  * 其余测试都跑 `catalogue/demo-v1.json`（32 条静态演示），而 App 真正加载的是
- * `catalogue/catalogue-app.json`（30 条，由 `pricedata` 导出）——这一份此前没有任何单测。
+ * `catalogue/catalogue-app.json`（31 条，由 `pricedata` 导出）——这一份此前没有任何单测。
  * 本类只做断言，不改数据；数据有问题应当回 `pricedata` 重新导出，不在测试里迁就。
  */
 class ShippedCatalogueAssetTest {
@@ -27,7 +27,7 @@ class ShippedCatalogueAssetTest {
     fun `parses the shipped asset with its own version and price date`() {
         val snapshot = snapshot()
 
-        assertEquals(30, snapshot.records.size)
+        assertEquals(31, snapshot.records.size)
         assertEquals("2026.11", snapshot.catalogueVersion)
         assertEquals("2026-11-04", snapshot.priceDate)
         assertTrue(snapshot.isDemo, "上架目录当前仍是 demo 快照（isDemo=true）")
@@ -53,7 +53,7 @@ class ShippedCatalogueAssetTest {
                 Category.MEMORY to 3,
                 Category.GPU to 6,
                 Category.PSU to 3,
-                Category.CASE to 2,
+                Category.CASE to 3,
                 Category.COOLER to 2,
                 Category.STORAGE to 3,
             ),

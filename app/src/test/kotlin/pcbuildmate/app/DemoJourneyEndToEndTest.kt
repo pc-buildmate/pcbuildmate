@@ -60,11 +60,16 @@ class DemoJourneyEndToEndTest {
     fun `the whole demo journey stays true to the defence script`() {
         val vm = newViewModel()
 
-        // ---- 0. 预算推荐：8000 / 游戏 → 8 类（含机箱散热）、含独显、无 BLOCKER
-        val rec = vm.recommend(8000, UseCase.GAMING)
-        assertTrue(rec.feasible, "8000 游戏应可行")
+        // ---- 0. 预算推荐：12000 / 游戏 → 8 类（含机箱散热）、含独显、无 BLOCKER
+        // Issue #204：2026-11 真实市场价复核后，8000 档游戏配置已不可行
+        // （DDR5 与显卡涨价；最低可行约 ¥8,895）。答辩改为 12000 档。
+        val rec = vm.recommend(12000, UseCase.GAMING)
+        assertTrue(rec.feasible, "12000 游戏应可行")
         val recommended = assertNotNull(rec.build)
-        assertEquals(7900, recommended.totalCny, "答辩脚本宣称的推荐总价")
+        assertTrue(
+            recommended.totalCny <= 12000,
+            "推荐总价不应超预算，实际 ${recommended.totalCny}",
+        )
         val cats = recommended.items.map { it.category }.toSet()
         assertEquals(setOf(Category.CPU, Category.MOTHERBOARD, Category.MEMORY, Category.GPU, Category.PSU, Category.STORAGE, Category.COOLER, Category.CASE), cats)
         assertTrue(engine.evaluate(recommended).none {
