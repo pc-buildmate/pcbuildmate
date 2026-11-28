@@ -147,10 +147,16 @@ CI 里没有跑 Lint；本地执行 `./gradlew :app:lintDebug` 的结果：
 
 `app/src/test/.../DemoJourneyEndToEndTest.kt`（#182）就是这根钉子：它用真实 30 条目录 + 真实规则 + 真实引擎 + 真实替换建议器 + 真实 ViewModel，走完答辩脚本的完整旅程并断言**具体数字**：
 
-- 推荐 8000/游戏 = **7900**、8 类（含机箱+散热）、含独显、无 BLOCKER；
-- 演示配置 **7800**（8 件）；
+- 推荐 **12000/游戏** 可行、8 类（含机箱+散热）、含独显、无 BLOCKER、不超预算；
+- 演示配置 **7800**（8 件，`startDemo()` 用固定锚点价，不随目录价漂移）；
 - 检查 = **CONFLICT / HIGH / 52**（337>320 BLOCKER + 61>60 MAJOR + BIOS 未验证）；
 - 替换 = 300mm 卡 **+¥100**、预览 **7900**、应用重检后无 BLOCKER 但 **BIOS 仍未验证**；
 - 保存 A/B → 比较 `7800 → 7900`；编辑内存 → 诊断过期不自动重跑；单件类目改数量 → 拒绝；Undo 恢复。
 
 运行位置：`jvm` job 的 `:app:testDebugUnitTest`（与其余 JVM 单测同一处，PR / main 都跑）。任何一处数字漂移都会让这条测试红，提醒先改 `Defense_Numbers_To_Confirm.md` 再改代码，而不是悄悄改断言。
+
+> **2026-11-28（Issue #204）**：第 0 步预算从 8000 改为 12000。目录价按 2026-11 真实市场价复核后，
+> 8000 档游戏配置**已不可行**（最低可行 ¥8,895）。这个「不可行」由
+> `RecommendationIntegrationTest.8000 gaming is infeasible under 2026-11 real market prices`
+> 单独钉住——**它是行为契约，不是遗漏**。替换闭环的 `7800 → 7900 / +100 / 52 分` 全部不受影响，
+> 因为 `startDemo()` 与 fixture 用的是固定锚点价。

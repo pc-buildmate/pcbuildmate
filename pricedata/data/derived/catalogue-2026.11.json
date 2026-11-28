@@ -10,7 +10,7 @@
       "manufacturer": "Intel",
       "model": "Core i5-13600K",
       "partNumber": "BX8071513600K",
-      "priceCny": 1700,
+      "priceCny": 1550,
       "attributes": {
         "socket": {
           "value": "LGA1700",
@@ -106,7 +106,7 @@
       "manufacturer": "AMD",
       "model": "Ryzen 5 7500F",
       "partNumber": "100-100000597",
-      "priceCny": 999,
+      "priceCny": 829,
       "attributes": {
         "socket": {
           "value": "AM5",
@@ -154,7 +154,7 @@
       "manufacturer": "AMD",
       "model": "Ryzen 5 7600X",
       "partNumber": "100-100000593WOF",
-      "priceCny": 1500,
+      "priceCny": 999,
       "attributes": {
         "socket": {
           "value": "AM5",
@@ -202,7 +202,7 @@
       "manufacturer": "AMD",
       "model": "Ryzen 5 9600X",
       "partNumber": "100-100001405WOF",
-      "priceCny": 1349,
+      "priceCny": 1269,
       "attributes": {
         "socket": {
           "value": "AM5",
@@ -305,46 +305,46 @@
       "manufacturer": "MSI",
       "model": "GeForce RTX 4070 Ti GAMING X TRIO 12G",
       "partNumber": "RTX-4070TI-GAMING-X-TRIO-12G",
-      "priceCny": 3400,
+      "priceCny": 4700,
       "attributes": {
         "lengthMm": {
           "value": "337",
-          "state": "VERIFIED",
+          "state": "REPORTED",
           "sources": [],
           "conflict": false,
           "numeric": 337
         },
         "thicknessMm": {
           "value": "61",
-          "state": "VERIFIED",
+          "state": "REPORTED",
           "sources": [],
           "conflict": false,
           "numeric": 61
         },
         "slotWidth": {
           "value": "3",
-          "state": "VERIFIED",
+          "state": "REPORTED",
           "sources": [],
           "conflict": false,
           "numeric": 3
         },
         "tdpW": {
           "value": "285",
-          "state": "VERIFIED",
+          "state": "REPORTED",
           "sources": [],
           "conflict": false,
           "numeric": 285
         },
         "recommendedPsuW": {
           "value": "750",
-          "state": "VERIFIED",
+          "state": "REPORTED",
           "sources": [],
           "conflict": false,
           "numeric": 750
         },
         "requiredPsuConnectors": {
           "value": "12VHPWR",
-          "state": "VERIFIED",
+          "state": "REPORTED",
           "sources": [],
           "conflict": false,
           "numeric": null
@@ -415,7 +415,7 @@
       "manufacturer": "COLORFUL",
       "model": "iGame RTX 5070 Vulcan X OC 12GB",
       "partNumber": "IGAME-5070-VX",
-      "priceCny": 9799,
+      "priceCny": 6199,
       "attributes": {
         "lengthMm": {
           "value": "312.6",
@@ -470,7 +470,7 @@
       "manufacturer": "COLORFUL",
       "model": "战斧 RTX 5070 Ti 豪华版 SFF 16GB",
       "partNumber": "BATTLEAX-5070TI-SFF",
-      "priceCny": 13399,
+      "priceCny": 8099,
       "attributes": {
         "lengthMm": {
           "value": "310.4",
@@ -525,7 +525,7 @@
       "manufacturer": "COLORFUL",
       "model": "iGame RTX 5080 Ultra W OC 16GB",
       "partNumber": "IGAME-5080-UW",
-      "priceCny": 21099,
+      "priceCny": 13099,
       "attributes": {
         "lengthMm": {
           "value": "331",
@@ -580,7 +580,7 @@
       "manufacturer": "COLORFUL",
       "model": "BATTLE-AX B550M GAMING WIFI6E V14",
       "partNumber": "B550M-WIFI6E",
-      "priceCny": 549,
+      "priceCny": 599,
       "attributes": {
         "socket": {
           "value": "AM4",
@@ -677,7 +677,7 @@
       "manufacturer": "ASUS",
       "model": "TUF B650-PLUS",
       "partNumber": "TUF-B650-PLUS",
-      "priceCny": 900,
+      "priceCny": 1699,
       "attributes": {
         "socket": {
           "value": "AM5",
@@ -774,7 +774,7 @@
       "manufacturer": "COLORFUL",
       "model": "CVN B850 GAMING PRO WIFI7 V14",
       "partNumber": "CVN-B850-PRO",
-      "priceCny": 1499,
+      "priceCny": 1699,
       "attributes": {
         "socket": {
           "value": "AM5",
@@ -968,7 +968,7 @@
       "manufacturer": "MSI",
       "model": "PRO B760M-A",
       "partNumber": "B760M-A",
-      "priceCny": 700,
+      "priceCny": 1049,
       "attributes": {
         "socket": {
           "value": "LGA1700",
@@ -1065,7 +1065,7 @@
       "manufacturer": "COLORFUL",
       "model": "iGame Z890M ULTRA W V20",
       "partNumber": "IGAME-Z890M-W",
-      "priceCny": 1599,
+      "priceCny": 1649,
       "attributes": {
         "socket": {
           "value": "LGA1851",
@@ -1162,7 +1162,7 @@
       "manufacturer": "Kingston",
       "model": "FURY Beast 32GB DDR4",
       "partNumber": "KF432C16BBK2-32",
-      "priceCny": 380,
+      "priceCny": 2999,
       "attributes": {
         "generation": {
           "value": "DDR4",
@@ -1203,7 +1203,7 @@
       "manufacturer": "Kingston",
       "model": "FURY Beast DDR5 6000 16GB",
       "partNumber": "KF560C40BB-16",
-      "priceCny": 1349,
+      "priceCny": 1499,
       "attributes": {
         "generation": {
           "value": "DDR5",
@@ -1244,7 +1244,7 @@
       "manufacturer": "Kingston",
       "model": "FURY Beast 32GB",
       "partNumber": "KF560C36BBEK2-32",
-      "priceCny": 500,
+      "priceCny": 3599,
       "attributes": {
         "generation": {
           "value": "DDR5",
@@ -1285,7 +1285,7 @@
       "manufacturer": "Cooler Master",
       "model": "MWE 550",
       "partNumber": "MWE550",
-      "priceCny": 450,
+      "priceCny": 359,
       "attributes": {
         "continuousW": {
           "value": "550",
@@ -1312,7 +1312,7 @@
       "manufacturer": "Seasonic",
       "model": "FOCUS GX-750",
       "partNumber": "GX-750",
-      "priceCny": 600,
+      "priceCny": 783,
       "attributes": {
         "continuousW": {
           "value": "750",
@@ -1339,7 +1339,7 @@
       "manufacturer": "Corsair",
       "model": "RM750e 750W",
       "partNumber": "CP-9020262-CN",
-      "priceCny": 849,
+      "priceCny": 859,
       "attributes": {
         "continuousW": {
           "value": "750",
@@ -1366,7 +1366,7 @@
       "manufacturer": "Samsung",
       "model": "990 EVO 1TB",
       "partNumber": "MZ-V9E1T0",
-      "priceCny": 200,
+      "priceCny": 699,
       "attributes": {
         "interface": {
           "value": "M2_NVME",
@@ -1386,7 +1386,7 @@
       "manufacturer": "Crucial",
       "model": "MX500 1TB",
       "partNumber": "CT1000MX500",
-      "priceCny": 180,
+      "priceCny": 519,
       "attributes": {
         "interface": {
           "value": "SATA",
@@ -1406,7 +1406,7 @@
       "manufacturer": "Western Digital",
       "model": "WD Blue SN580 1TB",
       "partNumber": "WDS100T3B0E",
-      "priceCny": 969,
+      "priceCny": 889,
       "attributes": {
         "interface": {
           "value": "M2_NVME",

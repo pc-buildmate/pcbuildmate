@@ -33,12 +33,25 @@ class RecommendationIntegrationTest {
     private val recommender = DefaultBudgetRecommender(catalogue, engine)
 
     @Test
-    fun `8000 gaming is feasible with no blocker`() {
+    fun `8000 gaming is infeasible under 2026-11 real market prices`() {
+        // Issue #204：目录价按 2026-11 真实市场价复核后，8000 档游戏配置不再可行
+        // （最低可行约 ¥8,895，缺 ¥895）。DDR5 涨价 + 显卡 11 月调价是主因。
+        // 断言「不可行且给出缺口」，而不是硬编码具体金额。
         val result = recommender.recommend(request(8000, UseCase.GAMING))
 
-        assertTrue(result.feasible)
+        assertTrue(!result.feasible, "真实市场价下 8000 档不应可行")
+        assertTrue(result.shortfallCny > 0, "不可行时必须报告缺口")
+    }
+
+    @Test
+    fun `gaming is feasible once budget covers real market floor`() {
+        // 真实价下的游戏配置下限：断言性质（可行 + 无 BLOCKER + 有 GPU + 不超预算），
+        // 不断言具体型号或金额，避免下次调价又要改测试。
+        val result = recommender.recommend(request(12000, UseCase.GAMING))
+
+        assertTrue(result.feasible, "12000 档在真实市场价下应可行")
         val build = assertNotNull(result.build)
-        assertTrue(build.totalCny <= 8000)
+        assertTrue(build.totalCny <= 12000)
         assertTrue(build.items.any { it.category == Category.GPU })
         assertTrue(result.weightsVisible.values.sum() in 0.999..1.001)
         assertTrue(

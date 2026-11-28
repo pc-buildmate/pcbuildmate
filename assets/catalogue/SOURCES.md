@@ -4,6 +4,46 @@
 > 全部记录 `isDemo=true`；厂商规格优先，价格来自官方商城/公开报价页。
 > 采集口径：同一日期、同一类目、页面显示价；不把促销券后价当稳定价。
 
+## 全量价格复核（2026-11-28，Issue #204）
+
+> 30 条原有记录逐条按真实市场价复核，**29 条改价 + 新增 1 条**（`case-demo-l216`），合计 31 条。
+> 完整核对过程、偏离百分比与推荐器影响见 [`docs/DATA-05-price-audit.md`](../docs/DATA-05-price-audit.md)。
+> **价格日仍为 2026-11-04**（口径不变：价格日 = 目录快照日，采集日写在本表末列）；
+> 2026-11 存储与显卡处于涨价周期（DDR5 德国指数 607%、RTX 50 系 11 月工厂调价），故多数修正方向是**上调**。
+
+| componentId | 型号 | 价格 CNY | 来源（采集 2026-11-28） |
+|---|---|---:|---|
+| `case-demo-320` | COUGAR Airface Pure Pro | 570 | [COUGAR 官网](https://cougargaming.com/products/cases/airface-pure-pro/) $79.99 |
+| `case-demo-itx` | Cooler Master NR200 | 449 | [酷冷官网 NR200](https://www.coolermaster.com/) ¥399–499 |
+| `case-demo-l216` | LIANLI Lancool 216（本轮新增） | 579 | [京东自营 L216](https://lian-li.com/product/lancool-216/) ¥579；显卡限长 392mm / 散热限高 180mm |
+| `cooler-demo-160` | Thermalright PA120 | 220 | [利民官网](https://www.thermalright.com/)；京东标准版 ¥220 |
+| `cooler-demo-175` | Noctua NH-D15 | 699 | [Noctua 官网](https://www.noctua.at/en/nh-d15)；京东旗舰店 ¥699 |
+| `cpu-demo-13600k` | Intel Core i5-13600K | 1550 | [Intel 规格页](https://www.intel.com/content/www/us/en/products/sku/230493/intel-core-i513600k-processor-24m-cache-up-to-5-10-ghz/specifications.html)；京东 ¥1546–1564 |
+| `cpu-demo-245k` | Intel Core Ultra 5 245K | 1229 | [Intel 官网](https://www.intel.com/)；京东自营 ¥1229（双11 ¥1144） |
+| `cpu-demo-7500f` | AMD Ryzen 5 7500F | 829 | [AMD 官网](https://www.amd.com/en/products/processors/desktop/ryzen/7000-series/amd-ryzen-5-7500f.html)；京东自营 ¥829 |
+| `cpu-demo-7600x` | AMD Ryzen 5 7600X | 999 | [AMD 官网](https://www.amd.com/en/products/processors/desktop/ryzen/7000-series/amd-ryzen-5-7600x.html)；京东自营 ¥999（已退市） |
+| `cpu-demo-9600x` | AMD Ryzen 5 9600X | 1269 | [AMD 官网](https://www.amd.com/en/products/processors/desktop/ryzen-9000-series/amd-ryzen-5-9600x.html)；京东自营 ¥1205–1269 |
+| `gpu-demo-300` | NVIDIA RTX 4070 (300mm) | 3500 | **边界占位符**，非在售型号；保留 `low`，用于 `GPU_CASE_LENGTH` 的 300≤320 / 320==320 等号用例 |
+| `gpu-demo-337` | MSI RTX 4070 Ti GAMING X TRIO 12G | 4700 | [MSI 规格页](https://www.msi.com/Graphics-Card/GeForce-RTX-4070-Ti-GAMING-X-TRIO-12G/Specification)；已停产，取[二手成交价](https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-4070-ti) |
+| `gpu-demo-5060` | COLORFUL iGame RTX 5060 Ultra W DUO OC 8GB | 4099 | [七彩虹商城](https://www.skycolorful.com/) ¥4099 |
+| `gpu-demo-5070` | COLORFUL iGame RTX 5070 Vulcan X OC 12GB | 6199 | [七彩虹商城](https://www.skycolorful.com/) ¥6199（杭州终端 ¥8000） |
+| `gpu-demo-5070ti` | COLORFUL 战斧 RTX 5070 Ti 豪华版 SFF 16GB | 8099 | [七彩虹商城](https://www.skycolorful.com/) ¥8099（京东 ¥13999） |
+| `gpu-demo-5080` | COLORFUL iGame RTX 5080 Ultra W OC 16GB | 13099 | [七彩虹官网 ¥10699](https://www.colorful.cn/event/aichucai/index3.html) / [11月工厂调价](https://finance.sina.com.cn/jjxw/2026-11-06/doc-inixuyxa5633735.shtml)；京东自营 ¥21099 |
+| `mb-demo-b550m` | COLORFUL BATTLE-AX B550M GAMING WIFI6E V14 | 599 | [七彩虹商城](https://www.skycolorful.com/)；天猫官旗 ¥599（常卖 ¥548） |
+| `mb-demo-b650` | ASUS TUF B650-PLUS | 1699 | [华硕官网](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/)；京东 ¥1689–1699 |
+| `mb-demo-b850-cvn` | COLORFUL CVN B850 GAMING PRO WIFI7 V14 | 1699 | [七彩虹官网](https://www.colorful.cn/home/product?id=36280e3a-e942-4b36-80ce-befe5b3758f5&mid=84) ¥1699 |
+| `mb-demo-b850m` | COLORFUL iGame B850M ULTRA-S V14 | 1399 | [七彩虹商城](https://www.skycolorful.com/)；京东自营 ¥1319–1399 |
+| `mb-demo-lga1700` | MSI PRO B760M-A | 1049 | [MSI 规格页](https://www.msi.com/Motherboard/PRO-B760M-A/Specification)；京东 B760M-A WIFI DDR4 II ¥988–1049 |
+| `mb-demo-z890m` | COLORFUL iGame Z890M ULTRA W V20 | 1649 | [七彩虹商城](https://www.skycolorful.com/)；天猫官旗到手 ¥1382–1649 |
+| `mem-demo-ddr4-32` | Kingston FURY Beast 32GB DDR4 | 2999 | [金士顿官网](https://www.kingston.com/en/memory/gaming/fury-beast-ddr4)；京东 ¥2999（2026 DDR4 同步暴涨） |
+| `mem-demo-ddr5-16` | Kingston FURY Beast DDR5 6000 16GB | 1499 | [金士顿官网](https://www.kingston.com/en/memory/gaming/fury-beast-ddr5)；[华强北现货 ¥1400–1600](https://finance.sina.com.cn/stock/bxjj/2026-11-04/doc-inixpmfi8213025.shtml) |
+| `mem-demo-ddr5-32` | Kingston FURY Beast 32GB DDR5 | 3599 | [粉象比价 32GB(16×2) ¥3589](https://compare.fenxianglife.com/p/kingston-fury-ddr5-6000-cl36-tywp7uj5vq.html)；天猫官旗 ¥5299；京东 FURY ¥3799 |
+| `psu-demo-550` | Cooler Master MWE 550 | 359 | [酷冷官网](https://www.coolermaster.com/catalog/power-supplies/mwe-series/mwe-550-v2/)；京东金牌 ¥359 |
+| `psu-demo-750` | Seasonic FOCUS GX-750 | 783 | [海韵官网](https://seasonic.com/focus-gx)；ZOL 京东 ¥783；淘宝 ¥548–859 |
+| `psu-demo-rm750e` | Corsair RM750e 750W | 859 | [什么值得买 京东](https://m.smzdm.com/ju/sp9m40p) ¥859；京东自营 ¥854–899 |
+| `storage-demo-nvme` | Samsung 990 EVO 1TB | 699 | [三星官网](https://www.samsung.com/us/memory-storage/nvme-ssd/990-evo-1tb-nvme-ssd-sku-mz-v9e1t0b-am/)；[京东活动价 ¥699](https://www.smzdm.com/p/138374336/)（实付 ¥629） |
+| `storage-demo-sata` | Crucial MX500 1TB | 519 | [Crucial 官网](https://www.crucial.com/ssd/mx500/ct1000mx500ssd1)；京东 ¥519（Plus 券后 ¥509） |
+| `storage-demo-sn580` | WD Blue SN580 1TB | 889 | [西部数据官网](https://www.westerndigital.com/)；[京东百亿补贴 ¥889](https://www.smzdm.com/p/164979212/)（自营促销 ¥529） |
 ## 新增记录（2026-11-04）
 
 | componentId | 型号 | 价格 CNY | 来源 |

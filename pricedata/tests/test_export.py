@@ -224,9 +224,17 @@ class MergeTest(unittest.TestCase):
                 ROOT / "overlay" / "demo-anchors.json",
                 out,
             )
-            self.assertEqual(30, info["componentCount"])
+            # 26 条 active（seeds）+ 5 条 overlay = 31
+            # （overlay 原 4 条 demo 机箱/散热 + Issue #204 加回的 case-demo-l216）
+            self.assertEqual(31, info["componentCount"])
             data = json.loads(out.read_text(encoding="utf-8"))
             ids = {c["componentId"] for c in data["components"]}
-            for cid in ("case-demo-320", "case-demo-itx", "cooler-demo-160", "cooler-demo-175"):
+            for cid in (
+                "case-demo-320",
+                "case-demo-itx",
+                "cooler-demo-160",
+                "cooler-demo-175",
+                "case-demo-l216",  # Issue #204：5080 长 344.6mm，原有两机箱装不下
+            ):
                 self.assertIn(cid, ids)
             self.assertEqual("2026.11", data["catalogueVersion"])

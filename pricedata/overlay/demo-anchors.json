@@ -2,7 +2,7 @@
   "catalogueVersion": "2026.11",
   "priceDate": "2026-11-04",
   "isDemo": true,
-  "note": "demo anchors: case/cooler for 337/320; not part of price history",
+  "note": "demo anchors: case/cooler for 337/320 + Lancool 216; not part of price history; prices re-checked 2026-11-28 (Issue #204)",
   "components": [
     {
       "componentId": "case-demo-320",
@@ -10,7 +10,7 @@
       "manufacturer": "COUGAR",
       "model": "Airface Pure Pro",
       "partNumber": "CGR-2GA5B-P",
-      "priceCny": 400,
+      "priceCny": 570,
       "attributes": {
         "maxGpuLengthMm": {
           "value": "320",
@@ -65,7 +65,7 @@
       "manufacturer": "Cooler Master",
       "model": "NR200",
       "partNumber": "NR200",
-      "priceCny": 350,
+      "priceCny": 449,
       "attributes": {
         "maxGpuLengthMm": {
           "value": "330",
@@ -115,12 +115,67 @@
       "isDemo": true
     },
     {
+      "componentId": "case-demo-l216",
+      "category": "CASE",
+      "manufacturer": "LIANLI",
+      "model": "Lancool 216",
+      "partNumber": "LANCOOL216",
+      "priceCny": 579,
+      "attributes": {
+        "maxGpuLengthMm": {
+          "value": "392",
+          "state": "REPORTED",
+          "sources": [],
+          "conflict": false,
+          "numeric": 392
+        },
+        "maxGpuThicknessMm": {
+          "value": "60",
+          "state": "REPORTED",
+          "sources": [],
+          "conflict": false,
+          "numeric": 60
+        },
+        "maxGpuSlots": {
+          "value": "3",
+          "state": "REPORTED",
+          "sources": [],
+          "conflict": false,
+          "numeric": 3
+        },
+        "maxCoolerHeightMm": {
+          "value": "180",
+          "state": "REPORTED",
+          "sources": [],
+          "conflict": false,
+          "numeric": 180
+        },
+        "supportedFormFactors": {
+          "value": "ATX,MICRO_ATX,MINI_ITX",
+          "state": "REPORTED",
+          "sources": [],
+          "conflict": false,
+          "numeric": null
+        },
+        "driveBays": {
+          "value": "8",
+          "state": "REPORTED",
+          "sources": [],
+          "conflict": false,
+          "numeric": 8
+        }
+      },
+      "catalogueVersion": "2026.11",
+      "priceDate": "2026-11-04",
+      "isDemo": true
+    },
+    {
       "componentId": "cooler-demo-160",
       "category": "COOLER",
       "manufacturer": "Thermalright",
       "model": "PA120",
       "partNumber": "PA120",
-      "priceCny": 300,
+      "priceCny": 220,
       "attributes": {
         "heightMm": {
           "value": "160",
@@ -147,7 +202,7 @@
       "manufacturer": "Noctua",
       "model": "NH-D15",
       "partNumber": "NH-D15",
-      "priceCny": 320,
+      "priceCny": 699,
       "attributes": {
         "heightMm": {
           "value": "175",
