@@ -1,7 +1,6 @@
 package pcbuildmate.data.catalogue
 
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
@@ -26,7 +25,11 @@ class ShippedCatalogueRejectionTest {
 
     @Test
     fun `unmutated asset still parses so the counter-examples mean something`() {
-        assertEquals(31, parse(shippedText()).records.size)
+        // 本意只是「原资产能解析，所以下面那些变异才有对照」。
+        // 不硬编码条数——条数由 pricedata 管道测试保证，这里钉死只会让加数据时凭空变红。
+        val records = parse(shippedText()).records
+
+        assertTrue(records.isNotEmpty(), "未变异的资产应能解析出记录")
     }
 
     @Test
