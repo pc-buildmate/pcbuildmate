@@ -68,3 +68,10 @@ keystore.properties
 gradle/gradle-daemon-jvm.properties
 # 本地工具输出（OpenCLI web read 等），不入库
 web-articles/
+
+# 本地浏览器/工具运行时（playwright / uv，仅本地调研用）
+.pw-browsers/
+.pw-shots/
+.uv-cache/
+.uv-tools/
+.uv-python/
