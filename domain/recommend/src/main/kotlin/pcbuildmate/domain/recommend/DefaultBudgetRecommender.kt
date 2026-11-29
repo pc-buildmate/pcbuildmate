@@ -49,8 +49,6 @@ class DefaultBudgetRecommender(
             if (needsGpu) add(Category.GPU)
             add(Category.PSU)
             add(Category.STORAGE)
-            add(Category.COOLER)
-            add(Category.CASE)
         }
 
         val optionsByCategory = categories.associateWith { category ->
@@ -66,21 +64,37 @@ class DefaultBudgetRecommender(
             )
         }
 
+        // 机箱/散热不参与全排列：六类确定后追加「最便宜兼容件」（#226 性能修复）。
+        // 兼容判定与 rules-v1.json 冻结的 6 条规则一致（COOLER_CPU_SOCKET / MB_CASE_FORM_FACTOR /
+        // GPU_CASE_LENGTH / GPU_CASE_THICKNESS / GPU_CASE_SLOT_WIDTH / COOLER_CASE_HEIGHT）；
+        // 字段缺失按「不构成 BLOCKER」处理，与规则引擎的三态语义对齐。
+        val coolers = catalogue.listByCategory(Category.COOLER).sortedBy { it.priceCny }
+        val cases = catalogue.listByCategory(Category.CASE).sortedBy { it.priceCny }
+
         var bestFeasible: Combo? = null
         var bestOverBudget: Combo? = null
 
         fun walk(index: Int, chosen: MutableList<CatalogueRecord>, total: Long) {
             if (index == categories.size) {
-                val revision = revisionOf(chosen, request.budgetCny, needsGpu)
-                if (hasBlocker(revision)) return
+                val revision6 = revisionOf(chosen, request.budgetCny, needsGpu)
+                if (hasBlocker(revision6)) return
 
+                val cpu = chosen.first { it.category == Category.CPU }
+                val mb = chosen.first { it.category == Category.MOTHERBOARD }
+                val gpu = chosen.firstOrNull { it.category == Category.GPU }
+                val cooler = coolers.firstOrNull { coolerSupportsCpu(it, cpu) } ?: return
+                val case = cases.firstOrNull { caseFits(it, mb, gpu, cooler) } ?: return
+
+                val full = chosen + listOf(cooler, case)
+                val revision = revisionOf(full, request.budgetCny, needsGpu)
                 val deviation = chosen.sumOf { record ->
                     val target = request.budgetCny * (weights[record.category] ?: 0.0)
                     abs(record.priceCny - target)
                 }.toDouble()
+                val fullTotal = total + cooler.priceCny + case.priceCny
 
-                val combo = Combo(chosen.toList(), revision, total, deviation)
-                if (total <= request.budgetCny) {
+                val combo = Combo(full, revision, fullTotal, deviation)
+                if (fullTotal <= request.budgetCny) {
                     if (bestFeasible == null || combo.betterThan(bestFeasible!!)) bestFeasible = combo
                 } else if (bestOverBudget == null || combo.overBudgetBetterThan(bestOverBudget!!)) {
                     bestOverBudget = combo
@@ -185,6 +199,36 @@ class DefaultBudgetRecommender(
         evaluator.evaluate(revision).any {
             it is RuleOutcome.Conflict && it.severity == Severity.BLOCKER
         }
+
+    /** COOLER_CPU_SOCKET：散热扣具含 CPU 插槽。字段缺失按 UNVERIFIED 放行（不构成 BLOCKER）。 */
+    private fun coolerSupportsCpu(cooler: CatalogueRecord, cpu: CatalogueRecord): Boolean {
+        val socket = cpu.attributes["socket"]?.value ?: return true
+        val mounts = cooler.attributes["socketMounts"]?.value?.split(",")?.map { it.trim() }.orEmpty()
+        return socket in mounts
+    }
+
+    /** 机箱是否装得下：只对齐 BLOCKER 级规则（MB_CASE_FORM_FACTOR / GPU_CASE_LENGTH / COOLER_CASE_HEIGHT）。
+     *  GPU_CASE_THICKNESS 与 GPU_CASE_SLOT_WIDTH 是 MAJOR（“影响面”不是“装不上”），不在这里硬过滤。 */
+    private fun caseFits(
+        case: CatalogueRecord,
+        mb: CatalogueRecord,
+        gpu: CatalogueRecord?,
+        cooler: CatalogueRecord,
+    ): Boolean {
+        val mbForm = mb.attributes["formFactor"]?.value
+        if (mbForm != null) {
+            val factors = case.attributes["supportedFormFactors"]?.value?.split(",")?.map { it.trim() }.orEmpty()
+            if (mbForm !in factors) return false
+        }
+        if (gpu != null) {
+            val g = gpu.attributes["lengthMm"]?.numeric ?: return true
+            val c = case.attributes["maxGpuLengthMm"]?.numeric ?: return true
+            if (g > c) return false
+        }
+        val coolerH = cooler.attributes["heightMm"]?.numeric ?: return true
+        val caseMaxH = case.attributes["maxCoolerHeightMm"]?.numeric ?: return true
+        return coolerH <= caseMaxH
+    }
 
     private fun weightsFor(useCase: UseCase): Map<Category, Double> = when (useCase) {
         UseCase.GAMING -> mapOf(
