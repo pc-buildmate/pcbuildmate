@@ -100,7 +100,7 @@ export const mutations = [
   {
     id: "MUT-10", desc: "over-budget build reported feasible",
     file: "domain/recommend/src/main/kotlin/pcbuildmate/domain/recommend/DefaultBudgetRecommender.kt",
-    find: "if (total <= request.budgetCny) {",
+    find: "if (fullTotal <= request.budgetCny) {",
     replace: "if (true) {",
     test: ":app:testDebugUnitTest", killer: "RecommendationIntegrationTest",
   },
