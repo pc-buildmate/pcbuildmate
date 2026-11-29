@@ -2,6 +2,7 @@ package pcbuildmate.app
 
 import java.io.File
 import org.junit.Test
+import kotlinx.coroutines.runBlocking
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -63,7 +64,7 @@ class DemoJourneyEndToEndTest {
         // ---- 0. 预算推荐：12000 / 游戏 → 8 类（含机箱散热）、含独显、无 BLOCKER
         // Issue #204：2026-11 真实市场价复核后，8000 档游戏配置已不可行
         // （DDR5 与显卡涨价；最低可行约 ¥8,895）。答辩改为 12000 档。
-        val rec = vm.recommend(12000, UseCase.GAMING)
+        val rec = runBlocking { vm.recommend(12000, UseCase.GAMING) }
         assertTrue(rec.feasible, "12000 游戏应可行")
         val recommended = assertNotNull(rec.build)
         assertTrue(
@@ -168,11 +169,11 @@ class DemoJourneyEndToEndTest {
     @Test
     fun `recommend keeps its six categories and reports infeasible budgets`() {
         val vm = newViewModel()
-        val infeasible = vm.recommend(500, UseCase.GAMING)
+        val infeasible = runBlocking { vm.recommend(500, UseCase.GAMING) }
         assertFalse(infeasible.feasible)
         assertTrue(infeasible.shortfallCny > 0)
 
-        val study = vm.recommend(8000, UseCase.STUDY_OFFICE)
+        val study = runBlocking { vm.recommend(8000, UseCase.STUDY_OFFICE) }
         assertTrue(study.feasible)
         val studyBuild = assertNotNull(study.build)
         assertTrue(studyBuild.items.none { it.category == Category.GPU }, "办公配置无独显")

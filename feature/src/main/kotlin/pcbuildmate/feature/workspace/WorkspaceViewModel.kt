@@ -2,9 +2,11 @@ package pcbuildmate.feature.workspace
 
 import androidx.lifecycle.ViewModel
 import java.util.ArrayDeque
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
 import pcbuildmate.contracts.Build
 import pcbuildmate.contracts.BuildItem
 import pcbuildmate.contracts.BuildRevision
@@ -153,15 +155,20 @@ class WorkspaceViewModel(
     /**
      * D4：按预算/用途生成起始配置。
      * 不可行时返回结果给 UI 展示 shortfall；不替换当前工作区。
+     *
+     * 推荐是穷举搜索（#226 已把机箱/散热摘出全排列），仍可能耗时数百毫秒；
+     * 放到 `Dispatchers.Default` 避免阻塞主线程、触发 ANR。调用方在 coroutine 里 await。
      */
-    fun recommend(budgetCny: Long, useCase: UseCase): RecommendationResult {
-        val result = recommender.recommend(
-            RecommendationRequest(
-                budgetCny = budgetCny,
-                useCase = useCase,
-                preferences = Preferences(),
-            ),
-        )
+    suspend fun recommend(budgetCny: Long, useCase: UseCase): RecommendationResult {
+        val result = withContext(Dispatchers.Default) {
+            recommender.recommend(
+                RecommendationRequest(
+                    budgetCny = budgetCny,
+                    useCase = useCase,
+                    preferences = Preferences(),
+                ),
+            )
+        }
         val rev = result.build
         if (result.feasible && rev != null) {
             val b = Build(
