@@ -16,7 +16,7 @@
 | N6 | Catalogue size: **31 records** | S18/S23 maybe | 刘喆 / 陈思言 | `assets/catalogue/catalogue-app.json`（31 条 = 原 30 条 + `case-demo-l216`，见 #204 审计报告） | [x] 2026-11-28 核对（#204 加 L216） |
 | N7 | Price snapshot: **2026-11-04**（catalogueVersion 2026.11） | S12, Q4 | 陈思言 | `assets/catalogue/catalogue-app.json` + `SOURCES.md` | [x] 文件值 + 真机截图显示 `价格快照 2026-11-04 · 2026.11` |
 | N8 | Demo anchors **¥7,800 → ¥7,900**, +¥100 | S11–S16, Q&As | 王嘉瑞 | fixture `fx_suggestion_300_plus_100` | [x] fixture-frozen |
-| N9 | ~~Recommendation example **¥7,900**（8 类，含机箱+散热）~~ → **Entry 填 12000，总价 ≤12000** | S11 | 黄奕维 / 陈思言 | #204 后 main 的算法实测 + `DemoJourneyEndToEndTest` | [x] 2026-11-28：#204 按真实市场价复核后 **8000/游戏不可行**（最低 ¥8,895），Step 1 改用 12000 档，测试不再断言具体金额只断言性质。**N8 的替换闭环 7800→7900/+100 不受影响**（`startDemo()` 用固定锚点价） |
+| N9 | **Entry 填 12000 → 10,115**（8 类，含机箱+散热，剩 1,885） | S11 | 黄奕维 / 陈思言 | 正式包实测（2026-11-29，DBR-W10）+ `DemoJourneyEndToEndTest`（只断言性质） | [x] 2026-11-29：正式包 12000 档实测 ¥10,115；#204 后 8000/游戏不可行（最低 ¥8,895）。**N8 的替换闭环 7800→7900/+100 不受影响**（`startDemo()` 用固定锚点价） |
 | N10 | Conflict score **52** | S12, step 4 | 王嘉瑞 | rc2 APK 实测（三次一致） | [x] 2026-11-17 真机 |
 | N11 | Module count **14** | S18 | 黄奕维 | `settings.gradle.kts` | [x] |
 | N12 | 3D constants: GPU 宽 110 mm、第一槽 I/O 下缘 −7.52 mm、槽距 20.32 mm；x16 槽位按目录字段（ATX 137.5 / mATX 76.5，参考值） | S15, S19, Q&A 3D | 陈思言 | `docs/18 §18.3/§18.8`；`ui/.../Scene3d.kt` | [x] 2026-11-27：#173 起 3D 读 `pcieX16SlotMm`/`pcieSlotCount`（显卡放首个 x16 槽）；#196 补齐了最后一块 lga1700，**6/6 主板都有字段**；字段值是**标准布局参考**（`REPORTED`），不是厂商图实测；缺字段时的常量回退仍保留 |
