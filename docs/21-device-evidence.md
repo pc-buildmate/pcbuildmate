@@ -102,14 +102,14 @@ adb wait-for-device
 
 | 锚点 | 实测 |
 |---|---|
-| 推荐 | **¥7,900**，8 类（含 PA120 / Airface Pure Pro） |
+| 推荐 | **¥10,115**（预算 12,000，剩 ¥1,885），8 类（含 PA120 / Airface Pure Pro）——2026-11-29 按 12000 档重跑（截图 `final-12000-step1.png`） |
 | 演示配置 | ¥7,800，剩 ¥200 |
 | 冲突 | 风险高 · 分数 **52** · `337 vs 320` BLOCKER + `61 vs 60` MAJOR + BIOS 未验证 |
 | 候选 / 预览 / 应用 | `300mm +¥100` → 预览 ¥7,900 → revision #2，BIOS 仍未验证 |
 | A/B 比较 | A 7,800（存在冲突）/ B 7,900（有未验证项） |
 | 继续上次配置 | 回到 ¥7,800 工作区 |
 
-结果：**9/9 通过**；截图 `qa/screenshots/final-*.png`（8 张）。执行：
+结果：**9/9 通过**；截图 `qa/screenshots/final-*.png`（8 张，其中 Step 1 为 11/29 的 12000 档重拍 `final-12000-step1.png`）。执行：
 `adb uninstall io.github.pcbuildmate && adb install PC-Buildmate-v1.0.0-defense.apk && ADB=<adb> bash qa/drive-demo.sh final qa/screenshots`
 
 ---
