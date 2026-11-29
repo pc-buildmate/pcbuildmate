@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AssistChip
@@ -104,6 +105,7 @@ fun EntryScreen(
     onStartDemo: () -> Unit,
     onRecommend: (Long, UseCase) -> Unit,
     error: String? = null,
+    isRecommending: Boolean = false,
     savedBuilds: List<pcbuildmate.contracts.Build> = emptyList(),
     onOpenSaved: (String) -> Unit = {},
 ) {
@@ -156,9 +158,19 @@ fun EntryScreen(
         Button(
             onClick = { onRecommend(budget, useCase) },
             modifier = Modifier.fillMaxWidth(),
-            enabled = budget > 0,
+            enabled = budget > 0 && !isRecommending,
         ) {
-            Text(stringResource(R.string.entry_generate))
+            if (isRecommending) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(18.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.entry_generating))
+            } else {
+                Text(stringResource(R.string.entry_generate))
+            }
         }
         if (error != null) {
             Spacer(Modifier.height(8.dp))

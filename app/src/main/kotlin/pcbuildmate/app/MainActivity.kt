@@ -13,12 +13,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
 import pcbuildmate.contracts.BudgetRecommenderPort
 import pcbuildmate.contracts.BuildStorePort
 import pcbuildmate.contracts.CataloguePort
@@ -90,6 +92,8 @@ private fun PcBuildmateRoot(
     var screen by rememberSaveable { mutableStateOf(Screen.Entry.name) }
     var entryError by rememberSaveable { mutableStateOf<String?>(null) }
     var weights by remember { mutableStateOf<Map<pcbuildmate.contracts.Category, Double>>(emptyMap()) }
+    var isRecommending by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     val current = runCatching { Screen.valueOf(screen) }.getOrDefault(Screen.Entry)
 
     when (current) {
@@ -101,16 +105,21 @@ private fun PcBuildmateRoot(
                 screen = Screen.Workspace.name
             },
             onRecommend = { budget, useCase ->
-                val result = viewModel.recommend(budget, useCase)
-                if (result.feasible) {
-                    entryError = null
-                    weights = result.weightsVisible
-                    screen = Screen.Workspace.name
-                } else {
-                    entryError = "当前预算不可行" +
-                        if (result.shortfallCny > 0) "，还差约 ¥${result.shortfallCny}" else ""
+                isRecommending = true
+                entryError = null
+                scope.launch {
+                    val result = viewModel.recommend(budget, useCase)
+                    isRecommending = false
+                    if (result.feasible) {
+                        weights = result.weightsVisible
+                        screen = Screen.Workspace.name
+                    } else {
+                        entryError = "当前预算不可行" +
+                            if (result.shortfallCny > 0) "，还差约 ¥${result.shortfallCny}" else ""
+                    }
                 }
             },
+            isRecommending = isRecommending,
             error = entryError,
             savedBuilds = state.savedBuilds,
             onOpenSaved = { buildId ->

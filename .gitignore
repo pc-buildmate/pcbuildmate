@@ -75,3 +75,6 @@ web-articles/
 .uv-cache/
 .uv-tools/
 .uv-python/
+
+# Robolectric 本地 user.home
+.robolectric-home/
