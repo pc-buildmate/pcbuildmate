@@ -26,10 +26,10 @@ required.
 
 **Q4. Where do specifications and prices come from?**
 A static, versioned catalogue shipped with the app; every price carries a snapshot date. Source
-traceability is at **record level** today: all 30 records are listed in `assets/catalogue/SOURCES.md`,
-27 of them with a URL. Field-level source URLs are **not yet populated** (0 of 170 fields), so we do
+traceability is at **record level** today: all 31 records are listed in `assets/catalogue/SOURCES.md`,
+all 31 with a URL. Field-level source URLs are **not yet populated** (0 of 176 fields), so we do
 not claim per-field provenance. We do not scrape live prices.
-中文要点：静态目录 + 带日期的参考价；记录级有来源（30/30，27 带 URL），字段级 0/170，不声称逐字段可溯源。
+中文要点：静态目录 + 带日期的参考价；记录级有来源（31/31，全带 URL），字段级 0/176，不声称逐字段可溯源。
 
 ## Evidence and correctness
 

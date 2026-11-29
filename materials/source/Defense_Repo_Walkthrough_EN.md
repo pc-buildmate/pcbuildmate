@@ -63,11 +63,11 @@
 - **Say**: not "we do not call the network" but "the artifact cannot".
 
 ## 9. "Data is dated and audited"
-中文提示：30 条、快照 2026-11-04、记录级来源（27 条带 URL）；字段级 0/170 主动说。
+中文提示：31 条、快照 2026-11-04、记录级来源（31 条全带 URL）；字段级 0/176 主动说。
 
 - **Files**: `assets/catalogue/catalogue-app.json`, `assets/catalogue/SOURCES.md`,
   `tools/audit-catalogue.mjs` → `docs/20`.
-- **Say**: 30 records, snapshot 2026-11-04, record-level sources; field-level sources are the known gap.
+- **Say**: 31 records, snapshot 2026-11-04, record-level sources; field-level sources are the known gap.
 
 ## 10. If asked "where would you start reading?"
 中文提示：按 README → docs/00 → docs/03 → contracts → matrix-spec → test-oracle 的顺序讲。
