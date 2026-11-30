@@ -130,18 +130,18 @@
           "numeric": 392
         },
         "maxGpuThicknessMm": {
-          "value": "60",
+          "value": "80",
           "state": "REPORTED",
           "sources": [],
           "conflict": false,
-          "numeric": 60
+          "numeric": 80
         },
         "maxGpuSlots": {
-          "value": "3",
+          "value": "4",
           "state": "REPORTED",
           "sources": [],
           "conflict": false,
-          "numeric": 3
+          "numeric": 4
         },
         "maxCoolerHeightMm": {
           "value": "180",
@@ -151,18 +151,18 @@
           "numeric": 180
         },
         "supportedFormFactors": {
-          "value": "ATX,MICRO_ATX,MINI_ITX",
+          "value": "EATX,ATX,MICRO_ATX,MINI_ITX",
           "state": "REPORTED",
           "sources": [],
           "conflict": false,
           "numeric": null
         },
         "driveBays": {
-          "value": "8",
+          "value": "4",
           "state": "REPORTED",
           "sources": [],
           "conflict": false,
-          "numeric": 8
+          "numeric": 4
         }
       },
       "catalogueVersion": "2026.11",

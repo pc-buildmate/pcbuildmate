@@ -43,6 +43,13 @@ const resolvePath = (path) => (isAbsolute(path) ? path : join(ROOT, path));
 const CATEGORIES = ["CPU", "MOTHERBOARD", "MEMORY", "GPU", "PSU", "CASE", "COOLER", "STORAGE"];
 const SOCKETS = ["AM5", "AM4", "LGA1700", "LGA1851"];
 const FORM_FACTORS = ["ATX", "MICRO_ATX", "MINI_ITX"];
+/**
+ * 机箱支持的板型是**超集**：机箱可以支持 EATX，而主板 `formFactor` 目前没有 EATX 记录。
+ * 两者不能共用同一个取值域，否则要么误拒 EATX 机箱（issue #229 的 `BAD_TOKEN`），
+ * 要么放行并不存在的主板板型。规则 `MB_CASE_FORM_FACTOR` 是 CSV_CONTAINS
+ * （机箱列表包含主板板型），加 EATX 只会放宽兼容判定，不会破坏既有 fixture。
+ */
+const CASE_FORM_FACTORS = ["EATX", ...FORM_FACTORS];
 const MEMORY_GENERATIONS = ["DDR4", "DDR5"];
 const STORAGE_INTERFACES = ["M2_NVME", "SATA"];
 const CONNECTORS = ["12VHPWR", "8PIN_X2", "8PIN", "SATA"];
@@ -103,7 +110,7 @@ const FIELDS = {
     maxGpuThicknessMm: int(1),
     maxGpuSlots: int(1),
     maxCoolerHeightMm: int(1),
-    supportedFormFactors: csv(FORM_FACTORS),
+    supportedFormFactors: csv(CASE_FORM_FACTORS),
     driveBays: int(0),
   },
   COOLER: { heightMm: int(1), socketMounts: csv(SOCKETS) },
