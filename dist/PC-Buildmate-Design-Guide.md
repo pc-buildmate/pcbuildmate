@@ -1,6 +1,6 @@
 # PC Buildmate · 设计指南（单文件版）
 
-> 版本 v1.0  ·  由 tools/build-single-md.mjs 从 docs/ 生成，请勿手改本文件。
+> 版本 v1.0  ·  由 tools/build-single-md.mjs 从 docs/ 生成，请勿手改本文件。
 > 源文件：README.md + docs/00..13 + docs/11-adr/*
 
 ## 目录
@@ -172,6 +172,7 @@ CI 现在跑文档 + JVM + **Android debug APK**；Actions 里下载 `pcbuildmat
 
 ```bash
 node tools/check-docs.mjs
+node tools/build-single-md.mjs --check   # dist/ 是否跟得上 docs/（改了 docs 就要重新打包）
 node ci/check-boundaries.mjs
 node ci/check-keywords.mjs
 node ci/check-test-tasks.mjs

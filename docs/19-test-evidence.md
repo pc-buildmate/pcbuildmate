@@ -76,6 +76,7 @@ CI 里五个常规 job：`docs`（上述静态检查 + 原型回归 + 矩阵工�
 
 ```bash
 node tools/check-docs.mjs
+node tools/build-single-md.mjs --check
 node ci/check-boundaries.mjs
 node ci/check-keywords.mjs
 node ci/check-test-tasks.mjs
