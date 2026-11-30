@@ -64,7 +64,10 @@ function statusOf(classname, includes) {
   return found.every((t) => t.status === "passed") ? "passed" : "failed";
 }
 
-const ruleTest = statusOf("pcbuildmate.domain.rules.FixtureTest", "all 60 rule fixtures");
+// 匹配串不写死数量：fixture 条数会随需求增长（#202 从 60 涨到 63），
+// 把数字编进测试名就等于每加一条 fixture 都要改这里。
+const RULE_TEST_NAME = "all rule fixtures";
+const ruleTest = statusOf("pcbuildmate.domain.rules.FixtureTest", RULE_TEST_NAME);
 const fixtures = JSON.parse(readFileSync(join(ROOT, "assets/fixtures/fixtures-rules-v1.json"), "utf8")).fixtures;
 const ruleCells = new Set();
 const caseOf = (fx) => {
@@ -85,7 +88,7 @@ const ruleEntries = [...ruleCells].sort().map((id) => ({
   id,
   status: ruleTest,
   tags: id.split("|"),
-  source: "FixtureTest.all 60 rule fixtures match expected outcomes",
+  source: "FixtureTest.all rule fixtures match expected outcomes",
 })).filter((e) => e.status === "passed");
 
 const diagnosisTest = statusOf("pcbuildmate.domain.state.DiagnosisMachineTest", "diagnosis full matrix");
@@ -121,9 +124,9 @@ const invariantEntries = [
   testInvariant("inv:INV-02", "pcbuildmate.feature.workspace.WorkspaceRevisionTest", "revision ids increase"),
   testInvariant("inv:INV-10", "pcbuildmate.feature.workspace.WorkspaceRevisionTest", "revision ids increase"),
   testInvariant("inv:INV-03", "pcbuildmate.domain.compare.DefaultBuildComparatorTest", "stale diagnosis"),
-  testInvariant("inv:INV-04", "pcbuildmate.domain.rules.FixtureTest", "all 60 rule fixtures"),
+  testInvariant("inv:INV-04", "pcbuildmate.domain.rules.FixtureTest", RULE_TEST_NAME),
   testInvariant("inv:INV-05", "pcbuildmate.domain.rules.FixtureTest", "all 7 rule anchor fixtures"),
-  testInvariant("inv:INV-06", "pcbuildmate.domain.rules.FixtureTest", "all 60 rule fixtures"),
+  testInvariant("inv:INV-06", "pcbuildmate.domain.rules.FixtureTest", RULE_TEST_NAME),
   testInvariant("inv:INV-07", "pcbuildmate.domain.state.ReplacementMachineTest", "replacement full matrix"),
   testInvariant("inv:INV-08", "pcbuildmate.domain.replacement.DefaultReplacementAdvisorTest", "structured no-candidate"),
   testInvariant("inv:INV-09", "pcbuildmate.domain.state.DiagnosisMachineTest", "diagnosis full matrix"),

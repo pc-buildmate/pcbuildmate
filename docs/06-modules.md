@@ -208,7 +208,7 @@ class DefaultRuleEngine(
 
 | Given | When | Then |
 |---|---|---|
-| 60 条单规则 fixture | 逐条 evaluate | 与 `expected` 全等 |
+| 全部单规则 fixture（每条规则四类齐） | 逐条 evaluate | 与 `expected` 全等 |
 | 337 / 320 | evaluate | CONFLICT，conflictId 固定，leftValue=337 |
 | BIOS EMPTY | evaluate | UNVERIFIED，missingField 指向 mb.biosGeneration |
 | 两来源 337/335 | evaluate | UNVERIFIED(SOURCE_CONFLICT) |

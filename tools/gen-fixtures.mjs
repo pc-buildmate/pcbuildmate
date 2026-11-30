@@ -191,7 +191,26 @@ const CASES = {
     missing: { items: items(["cooler-demo-160"]) }
   },
   COOLER_CPU_SOCKET: {
-    pass: { items: items(["cpu-demo-7600x", "cooler-demo-160"]) },
+    // Issue #202：四个 socket 各一条 PASS。此前只有 AM5 一条，另外三个 socket
+    // 在目录数据上能过，但没有任何测试钉住——规则一旦退化成「只认 AM5」也不会红。
+    //
+    // 四条用例的取材分两类，刻意区分开：
+    //   AM5 / LGA1700  原生覆盖，DEMO 里就有对应 CPU（7600X / 13600K），
+    //                  cooler-demo-160 的 mounts 默认含这两个 socket。
+    //   AM4 / LGA1851  合成覆盖，DEMO 里没有这两类 CPU，只能用 override 改出来。
+    //                  AM4 只改 CPU 侧（cooler 默认就支持）；LGA1851 两侧都要改。
+    //
+    // 沿用 cooler-demo-160 而不动 DEMO 默认值：cooler-demo-175 的 mounts 必须
+    // 保持「不含 AM5」，否则 conflict 用例会被抬成 PASS，负向覆盖就没了。
+    pass: [
+      { label: "am5", items: items(["cpu-demo-7600x", "cooler-demo-160"]) },
+      { label: "am4", items: items(["cpu-demo-7600x", "cooler-demo-160"]), overrides: { "cpu-demo-7600x": { socket: V("AM4") } } },
+      { label: "lga1700", items: items(["cpu-demo-13600k", "cooler-demo-160"]) },
+      { label: "lga1851", items: items(["cpu-demo-13600k", "cooler-demo-160"]), overrides: {
+          "cpu-demo-13600k": { socket: V("LGA1851") },
+          "cooler-demo-160": { socketMounts: V("AM5,AM4,LGA1700,LGA1851") },
+        } },
+    ],
     conflict: { items: items(["cpu-demo-7600x", "cooler-demo-175"]) },
     unverified: { items: items(["cpu-demo-7600x", "cooler-demo-160"]), overrides: { "cooler-demo-160": { socketMounts: EMPTY() } } },
     missing: { items: items(["cpu-demo-7600x"]) }
@@ -226,29 +245,40 @@ function buildRuleFixtures() {
   const out = [];
   for (const rule of RULES) {
     const spec = CASES[rule.ruleId];
-    for (const [kind, c] of Object.entries(spec)) {
-      const overrides = c.overrides || {};
-      const ids = [...new Set([...c.items.map((i) => i.componentId), ...Object.keys(overrides)])];
-      const catalogue = ids.map((id) => ({ componentId: id, ...clone(DEMO[id]) }));
-      for (const [cid, patch] of Object.entries(overrides)) {
-        const rec = catalogue.find((r) => r.componentId === cid);
-        Object.assign(rec.attributes, patch);
+    for (const [kind, raw] of Object.entries(spec)) {
+      // 一个 kind 可以有多条用例（数组）——用于 COOLER_CPU_SOCKET 这类
+      // 「同一结论、不同取值」的正向覆盖。单对象写法保持向后兼容。
+      //
+      // 命名约束：fixtureId 必须以 kind 结尾（`..._<label>_pass`），
+      // 因为 tools/gen-matrix.mjs 的 caseOf() 用 `fixtureId.split("_").pop()`
+      // 推断 case，以 label 结尾会让矩阵认不出格子。
+      const variants = variantsOf(raw);
+
+      for (const c of variants) {
+        const overrides = c.overrides || {};
+        const ids = [...new Set([...c.items.map((i) => i.componentId), ...Object.keys(overrides)])];
+        const catalogue = ids.map((id) => ({ componentId: id, ...clone(DEMO[id]) }));
+        for (const [cid, patch] of Object.entries(overrides)) {
+          const rec = catalogue.find((r) => r.componentId === cid);
+          Object.assign(rec.attributes, patch);
+        }
+        const suffix = c.label ? c.label + "_" + kind : kind;
+        const fx = {
+          fixtureId: fixtureIdOf(rule.ruleId, kind, c),
+          ruleId: rule.ruleId,
+          case: ({ pass: "PASSED", conflict: "CONFLICT", unverified: "UNVERIFIED", missing: "MISSING" })[kind],
+          isDemo: true,
+          buildId: "fx-" + rule.ruleId.toLowerCase() + "-" + suffix,
+          revisionId: 1,
+          items: c.items,
+          catalogue,
+          expected: { [rule.ruleId]: expectedFor(rule, kind, rule) }
+        };
+        if (kind === "pass" && rule.ruleId === "GPU_CASE_LENGTH") {
+          fx.expected[rule.ruleId].conflictId = null;
+        }
+        out.push(fx);
       }
-      const fx = {
-        fixtureId: "fx_" + rule.ruleId.toLowerCase() + "_" + kind,
-        ruleId: rule.ruleId,
-        case: ({ pass: "PASSED", conflict: "CONFLICT", unverified: "UNVERIFIED", missing: "MISSING" })[kind],
-        isDemo: true,
-        buildId: "fx-" + rule.ruleId.toLowerCase() + "-" + kind,
-        revisionId: 1,
-        items: c.items,
-        catalogue,
-        expected: { [rule.ruleId]: expectedFor(rule, kind, rule) }
-      };
-      if (kind === "pass" && rule.ruleId === "GPU_CASE_LENGTH") {
-        fx.expected[rule.ruleId].conflictId = null;
-      }
-      out.push(fx);
     }
   }
   return out;
@@ -406,10 +436,29 @@ function emit(path, obj) {
   console.log("[gen-fixtures] wrote " + path + " (" + text.length + " bytes)");
 }
 
+/**
+ * 单个 kind 展开成若干 fixture 变体（数组 = 同 kind 多条）。
+ * buildRuleFixtures() 与 rules[].fixtures 都走这里，保证两处 ID 永远一致。
+ */
+function variantsOf(raw) {
+  return Array.isArray(raw) ? raw : [{ ...raw }];
+}
+
+/** fixtureId 必须以 kind 结尾：gen-matrix 的 caseOf() 靠 `split("_").pop()` 认 case。 */
+function fixtureIdOf(ruleId, kind, c) {
+  const suffix = c && c.label ? c.label + "_" + kind : kind;
+  return "fx_" + ruleId.toLowerCase() + "_" + suffix;
+}
+
 const rules = {
   rulesVersion: RULES_VERSION,
   catalogueVersion: CATALOGUE_VERSION,
-  rules: RULES.map((r) => ({ ...r, fixtures: Object.keys(CASES[r.ruleId]).map((k) => "fx_" + r.ruleId.toLowerCase() + "_" + k) }))
+  rules: RULES.map((r) => ({
+    ...r,
+    fixtures: Object.entries(CASES[r.ruleId]).flatMap(([kind, raw]) =>
+      variantsOf(raw).map((c) => fixtureIdOf(r.ruleId, kind, c)),
+    ),
+  })),
 };
 
 const ruleFixtures = { fixturesVersion: "fx-rules-v1", rulesVersion: RULES_VERSION, catalogueVersion: CATALOGUE_VERSION, fixtures: buildRuleFixtures() };

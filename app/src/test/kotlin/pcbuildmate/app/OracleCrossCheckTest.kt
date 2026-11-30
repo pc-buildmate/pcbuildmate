@@ -30,14 +30,27 @@ class OracleCrossCheckTest {
     private val rulesJson = File(root, "assets/rules/rules-v1.json").readText()
 
     @Test
-    fun `oracle agrees with the rule engine on all 60 rule fixtures`() {
-        crossCheck("assets/fixtures/fixtures-rules-v1.json", 60)
+    fun `oracle agrees with the rule engine on all rule fixtures`() {
+        // 数量不写死：fixture 会随需求增长（#202 从 60 涨到 63）。
+        // 这里用「文件里声明的 fixtureId 个数」当基准，比硬编码更强——
+        // 既能抓「loader 少加载了」，也能抓「生成器和 loader 对不上」。
+        crossCheck("assets/fixtures/fixtures-rules-v1.json", declaredFixtureCount("assets/fixtures/fixtures-rules-v1.json"))
     }
 
     @Test
     fun `oracle agrees with the rule engine on the 7 anchor fixtures`() {
         crossCheck("assets/fixtures/fixtures-anchor-v1.json", 7)
     }
+
+    /**
+     * 文件里 `"fixtureId":` 的出现次数。
+     *
+     * 本测试所在的 `app` 模块没有 kotlinx-serialization 依赖（也不该为了一次数数
+     * 去加，docs/09 §9.3 的 allowlist 有明确边界），所以直接数原始文本。
+     * fixture schema 里每个 fixture 恰有一个顶层 fixtureId，不存在嵌套，计数即条数。
+     */
+    private fun declaredFixtureCount(path: String): Int =
+        Regex("\"fixtureId\"\\s*:").findAll(File(root, path).readText()).count()
 
     private fun crossCheck(path: String, expectedCount: Int) {
         val production = RuleParser.parse(rulesJson).rules
