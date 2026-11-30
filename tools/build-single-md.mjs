@@ -4,13 +4,25 @@
  *   dist/PC-Buildmate-Design-Guide.md
  *
  * 源文件仍是 docs/（唯一真相源）；本脚本只做拼接 + 目录 + 统计。
- * 用法：node tools/build-single-md.mjs
+ *
+ * 用法：
+ *   node tools/build-single-md.mjs           生成并写入 dist
+ *   node tools/build-single-md.mjs --check   只比对不写；不一致 exit 1（CI 用）
+ *
+ * 为什么需要 `--check`：dist 是生成物，但仓库里必须有一份「能直接发出去」的版本。
+ * 没有这道门禁时，改了 docs 忘了重新打包，dist 会静默落后——#204 / #219 / #229
+ * 连续三次都是这样，靠人工在 GitHub 页面上偶然发现的。
+ *
+ * 比较前统一行尾为 LF：Windows 检出时工作区是 CRLF、仓库里存的是 LF，
+ * 行尾不该被当成内容差异（否则本地跑 check 永远红）。
  */
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const TARGET = "dist/PC-Buildmate-Design-Guide.md";
+const CHECK = process.argv.includes("--check");
 
 const ORDER = [
   ["README.md", "README"],
@@ -37,6 +49,27 @@ const ORDER = [
   ["docs/14-team-and-milestones.md", "14 分工与里程碑"]
 ];
 
+const normalizeEol = (s) => s.replace(/\r\n/g, "\n");
+
+/** 找第一处不同的行；a = 应生成，b = 已提交。行号按 1 起、对 a 计。 */
+function firstDiff(a, b) {
+  const al = a.split("\n");
+  const bl = b.split("\n");
+  const n = Math.min(al.length, bl.length);
+  for (let i = 0; i < n; i++) {
+    if (al[i] !== bl[i]) return { line: i + 1, expected: al[i], actual: bl[i] };
+  }
+  if (al.length !== bl.length) {
+    return { line: n + 1, expected: al[n] ?? "（结束）", actual: bl[n] ?? "（结束）" };
+  }
+  return null;
+}
+
+const clip = (line) => {
+  const t = (line ?? "").trim();
+  return t.length > 140 ? t.slice(0, 140) + "…" : t;
+};
+
 let out = "";
 let toc = "";
 let words = 0;
@@ -62,7 +95,31 @@ const header = [
   toc
 ].join("\n");
 
+const content = normalizeEol(header + out);
+
+if (CHECK) {
+  if (!existsSync(join(ROOT, TARGET))) {
+    console.error("[bundle] ✗ " + TARGET + " 不存在");
+    console.error("[bundle] 修复：node tools/build-single-md.mjs");
+    process.exit(1);
+  }
+  const actual = normalizeEol(readFileSync(join(ROOT, TARGET), "utf8"));
+  if (actual !== content) {
+    const d = firstDiff(content, actual);
+    console.error("[bundle] ✗ " + TARGET + " 与 docs/ 不一致：docs 改过但没重新打包？");
+    if (d) {
+      console.error("[bundle]   第 " + d.line + " 行起不同");
+      console.error("[bundle]   已提交：" + clip(d.actual));
+      console.error("[bundle]   应生成：" + clip(d.expected));
+    }
+    console.error("[bundle] 修复：node tools/build-single-md.mjs");
+    process.exit(1);
+  }
+  console.log("[bundle] ✓ " + TARGET + " 与 docs/ 一致（" + ORDER.length + " 个源文件，" + chars + " 字符）");
+  process.exit(0);
+}
+
 mkdirSync(join(ROOT, "dist"), { recursive: true });
-writeFileSync(join(ROOT, "dist/PC-Buildmate-Design-Guide.md"), header + out);
-console.log("[bundle] dist/PC-Buildmate-Design-Guide.md");
+writeFileSync(join(ROOT, TARGET), content);
+console.log("[bundle] " + TARGET);
 console.log("[bundle] 源文件 " + ORDER.length + " 个，" + chars + " 字符（约 " + Math.round(chars / 1.7) + " tokens）");

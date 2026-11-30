@@ -139,6 +139,7 @@ CI 现在跑文档 + JVM + **Android debug APK**；Actions 里下载 `pcbuildmat
 
 ```bash
 node tools/check-docs.mjs
+node tools/build-single-md.mjs --check   # dist/ 是否跟得上 docs/（改了 docs 就要重新打包）
 node ci/check-boundaries.mjs
 node ci/check-keywords.mjs
 node ci/check-test-tasks.mjs

@@ -21,6 +21,7 @@
 
 ```bash
 node tools/check-docs.mjs
+node tools/build-single-md.mjs --check   # dist/ 是生成物：改了 docs 就要重新打包
 node ci/check-boundaries.mjs
 node ci/check-keywords.mjs
 node ci/check-test-tasks.mjs      # 有测试的模块必须在 CI 任务列表里
