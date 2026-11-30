@@ -90,7 +90,7 @@ CI 现在跑文档 + JVM + **Android debug APK**；Actions 里下载 `pcbuildmat
 | `:testing` | Fake / Stub | 可选（暂无缺口） | [docs/07](docs/07-unit-verification.md) |
 | `:test-oracle` | 独立参考模型 | 完成（QA-02） | [QA-01](docs/tasks/QA-01.md) |
 
-> 目录价格来源见 [assets/catalogue/SOURCES.md](assets/catalogue/SOURCES.md)：App 使用 30 条合并快照（26 active + 4 demo anchors），2026-11-04 参考价，不承诺实时/库存。
+> 目录价格来源见 [assets/catalogue/SOURCES.md](assets/catalogue/SOURCES.md)：App 使用 31 条合并快照（26 active + 5 demo anchors），2026-11-04 参考价，不承诺实时/库存。
 > 价格数据管道（2020+，半自动，App 只读快照）见 [pricedata/README.md](pricedata/README.md)。
 > 长期只采 CPU / 主板 / 内存 / 硬盘 / 电源 / 显卡；机箱、散热、无线网卡只保留 App demo，不采历史价。
 
