@@ -66,7 +66,12 @@ function firstDiff(a, b) {
 }
 
 const clip = (line) => {
-  const t = (line ?? "").trim();
+  // 控制字符必须转义再打印：孤立 \r 会让终端光标回到行首、把后半句覆盖掉，
+  // 于是「两行看着一模一样」却报了不一致（CI 第一次红就是这么被误读的）。
+  const t = (line ?? "")
+    .trim()
+    .replace(/\r/g, "\\r")
+    .replace(/\t/g, "\\t");
   return t.length > 140 ? t.slice(0, 140) + "…" : t;
 };
 
@@ -76,14 +81,20 @@ let words = 0;
 let chars = 0;
 
 for (const [file, title] of ORDER) {
-  const text = readFileSync(join(ROOT, file), "utf8");
+  // 先归一为 LF 再统计：否则 Windows 上每行多算一个 \r，
+  // 同一个 docs/ 会报出 121697 字符、CI 报 117840 —— 日志对不上，看着像产物变了。
+  const text = normalizeEol(readFileSync(join(ROOT, file), "utf8"));
   chars += text.length;
   words += text.split(/\s+/).filter(Boolean).length;
   toc += "  - " + title + "\n";
   out += "\n\n---\n\n" + text.trimEnd() + "\n";
 }
 
-const version = readFileSync(join(ROOT, "docs/VERSION"), "utf8").trim().split("\n")[0];
+// 按 /\r?\n/ 切，不能按 "\n" 切：仓库存的是 LF，但 Windows 检出（core.autocrlf=true）
+// 会给行尾补 \r。.trim() 只去整个文件末尾的空白，行内的 \r 会留下，
+// 于是 Windows 上读到 "v1.0\r"、Linux 上读到 "v1.0" —— 两个平台生成不同的 dist，
+// 而 \r 藏在行中间，normalizeEol 的 /\r\n/ 替换也管不到它。
+const version = readFileSync(join(ROOT, "docs/VERSION"), "utf8").split(/\r?\n/)[0].trim();
 const header = [
   "# PC Buildmate · 设计指南（单文件版）",
   "",

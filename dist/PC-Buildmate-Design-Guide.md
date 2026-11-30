@@ -1,6 +1,6 @@
 # PC Buildmate · 设计指南（单文件版）
 
-> 版本 v1.0  ·  由 tools/build-single-md.mjs 从 docs/ 生成，请勿手改本文件。
+> 版本 v1.0  ·  由 tools/build-single-md.mjs 从 docs/ 生成，请勿手改本文件。
 > 源文件：README.md + docs/00..13 + docs/11-adr/*
 
 ## 目录
