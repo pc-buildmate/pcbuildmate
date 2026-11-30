@@ -1,6 +1,6 @@
 # PC Buildmate · 设计指南（单文件版）
 
-> 版本 v1.0  ·  由 tools/build-single-md.mjs 从 docs/ 生成，请勿手改本文件。
+> 版本 v1.0  ·  由 tools/build-single-md.mjs 从 docs/ 生成，请勿手改本文件。
 > 源文件：README.md + docs/00..13 + docs/11-adr/*
 
 ## 目录
@@ -123,7 +123,7 @@ CI 现在跑文档 + JVM + **Android debug APK**；Actions 里下载 `pcbuildmat
 | `:testing` | Fake / Stub | 可选（暂无缺口） | [docs/07](docs/07-unit-verification.md) |
 | `:test-oracle` | 独立参考模型 | 完成（QA-02） | [QA-01](docs/tasks/QA-01.md) |
 
-> 目录价格来源见 [assets/catalogue/SOURCES.md](assets/catalogue/SOURCES.md)：App 使用 30 条合并快照（26 active + 4 demo anchors），2026-11-04 参考价，不承诺实时/库存。
+> 目录价格来源见 [assets/catalogue/SOURCES.md](assets/catalogue/SOURCES.md)：App 使用 31 条合并快照（26 active + 5 demo anchors），2026-11-04 参考价，不承诺实时/库存。
 > 价格数据管道（2020+，半自动，App 只读快照）见 [pricedata/README.md](pricedata/README.md)。
 > 长期只采 CPU / 主板 / 内存 / 硬盘 / 电源 / 显卡；机箱、散热、无线网卡只保留 App demo，不采历史价。
 
@@ -175,6 +175,8 @@ node tools/check-docs.mjs
 node ci/check-boundaries.mjs
 node ci/check-keywords.mjs
 node ci/check-test-tasks.mjs
+node ci/check-mutations.mjs     # 变异表静态自检（不跑 Gradle）
+node ci/check-field-paths.mjs   # docs/03 ↔ registry ↔ 审计字段表
 
 node tools/test-demo-engine.mjs
 node tools/test-demo-flow.mjs
@@ -933,6 +935,8 @@ if (mb.biosGeneration < cpu.minBiosGeneration) return Conflict(...)
 | MOTHERBOARD | `m2Slots` | number | 个 |
 | MOTHERBOARD | `sataPorts` | number | 个 |
 | MOTHERBOARD | `storageInterfaces` | csv | `M2_NVME,SATA` |
+| MOTHERBOARD | `pcieX16SlotMm` | number | mm（首个 x16 槽中心距板下沿） |
+| MOTHERBOARD | `pcieSlotCount` | number | 个（PCIe 槽总数） |
 | MEMORY | `generation` | string | `DDR4 / DDR5` |
 | MEMORY | `moduleCapacityGb` | number | GB |
 | MEMORY | `kitCapacityGb` | number | GB（整套） |
@@ -1984,7 +1988,7 @@ class DefaultRuleEngine(
 
 | Given | When | Then |
 |---|---|---|
-| 60 条单规则 fixture | 逐条 evaluate | 与 `expected` 全等 |
+| 全部单规则 fixture（每条规则四类齐） | 逐条 evaluate | 与 `expected` 全等 |
 | 337 / 320 | evaluate | CONFLICT，conflictId 固定，leftValue=337 |
 | BIOS EMPTY | evaluate | UNVERIFIED，missingField 指向 mb.biosGeneration |
 | 两来源 337/335 | evaluate | UNVERIFIED(SOURCE_CONFLICT) |
@@ -2536,6 +2540,8 @@ fun `过期诊断显示横幅且不显示通过徽标`() {
 | 3 | 关键 mutation 全杀死 | `node tools/run-mutations.mjs` → `node tools/check-matrix.mjs --mutations` |
 | 4 | 边界/关键词检查通过 | `node ci/check-boundaries.mjs && node ci/check-keywords.mjs` |
 | 4b | 有测试的模块都在 CI 任务列表里 | `node ci/check-test-tasks.mjs` |
+| 4c | 字段路径在文档、注册表、审计表三处一致 | `node ci/check-field-paths.mjs` |
+| 4d | 目录审计报告 `docs/20` 与数据实测一致 | `node qa/check-audit-report.mjs` |
 | 5 | 公开 API 未变（或已走契约流程） | `./gradlew :contracts:apiCheck` |
 | 6 | 无 `TODO` / `FIXME` / `println` 在 `src/main` | `ci/check-keywords.mjs` 附带的卫生检查 |
 | 7 | 评审：没有把业务逻辑写进 ViewModel/UI | 评审清单（10 章 §10.6） |
@@ -2643,8 +2649,8 @@ object InvariantChecker {
 |---|---|---|
 | 三态传播（15 条规则的声明式表） | ✅ 已实现；60 条规则 fixture + 7 条 anchor 逐条交叉校验 | 推荐"最优" |
 | 状态机转移合法性 | ✅ 已实现；诊断 4×4、替换 6×10 全格交叉校验 | 替换排序"最优" |
-| 总价 / 预算算术 | ⬜ 未实现。构造 `BuildRevision` 时已强制 `totalCny == Σ(qty × price)`（INV-01），另有推荐模块自己的预算测试；参考模型暂不重复 | 性能预测（范围外） |
-| 候选硬约束过滤（过滤后是否消除冲突） | ⬜ 未实现。当前由 MV 级测试 + MUT-07 覆盖，尚未做独立参考实现 | 候选体验好坏 |
+| 总价 / 预算算术 | ✅ 参考模型 `test-oracle/.../OracleBudget.kt`（总价、是否在预算内、超出/剩余）+ 5 条单测。生产侧由 `BuildRevision` 构造强制（INV-01），因此不做交叉校验——没有"两边各自实现同一判定"的空间 | 性能预测（范围外） |
+| 候选硬约束过滤（过滤后是否消除冲突） | ✅ 参考实现 `test-oracle/.../OracleAdvisor.kt`（目标冲突必须消失、不得引入新 BLOCKER、新 MAJOR 不淘汰）+ 4 条单测。生产侧另有真实目录属性测试（`app/src/test/.../ReplacementPropertiesTest.kt`）与 MUT-07；两边未做逐条交叉校验——oracle 不做排序与价格 | 候选体验好坏 |
 
 实现要求：
 
@@ -3112,6 +3118,7 @@ notes: 规格空白 2 处已按 §10.5 询问后确定（记录在 PR 评论）
 | [0008](0008-state-rejection-textkeys.md) | 状态机拒绝的 TextKey | INVALID_STATE / PREVIEW_NOT_READY 只增不改 | 文案系统改成 reason→key 自动映射 |
 | [0009](0009-no-display-output-textkey.md) | 无显示输出文案 | build-level guard，不塞进 15 条规则 | 需要显示器/接口兼容时 |
 | [0010](0010-quantity-policy.md) | 数量策略 | 单件类目固定 1 件；多件会让价格翻倍但结论不变 | 支持双路/多卡，或 AddComponent 上线 |
+| [0011](0011-pcie-x16-slot-mm.md) | 主板首个 PCIe x16 槽位字段 | 用 `pcieX16SlotMm` / `pcieSlotCount` 逐板记录，覆盖 7.52 mm 与「固定第 2 槽」常量 | 3D 视图改用字段，或拿到更细板图 |
 
 ## 写 ADR 的格式
 
@@ -3817,7 +3824,7 @@ guard 失败只提示不导航；过期诊断只显示 banner
 | C2 | 提案 "Why Android" 列举相机/AR/推送 | 范围外（09 章 §9.1） | 讲成"平台**可能性**"，明确"首版不做" |
 | C3 | 提案 "duplicate a build" | 首版无独立 Intent（TBD-3） | 统一说"另存为一份配置" |
 | C4 | 讲稿 Slide 16：7800 → 7900、BIOS 未验证 | 与 fixture `fx_suggestion_300_plus_100` 完全一致 | **保持**，这是最好的演示锚点 |
-| C5 | Q&A Q16："界面是概念原型，数据是演示数据" | 与 `isDemo` 隔离一致 | 保持；演示前确认屏幕上显示"演示数据"标识 |
+| C5 | Q&A Q16："界面是概念原型" | 该问答**已按现状重写**为 "It is a working app …"（`materials/source/Defense_QA_EN.md` Q16）；演示数据标识仍然保留 | 用新答案；演示前确认屏幕上显示"演示数据"标识 |
 
 **检查方法**：把 PPT 每页的"承诺句"抄成一张表，逐条对照 00 章 §0.5 与 09 章 §9.1。
 凡是对不上的一句，要么改 PPT，要么提 scope-change——**不要在台上临场解释**。

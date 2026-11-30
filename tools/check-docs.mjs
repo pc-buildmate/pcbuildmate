@@ -89,7 +89,14 @@ for (const r of rules.rules) {
     if (!pathTable.has(key)) { fail("规则 " + r.ruleId + " 的 " + side + " 路径不在 3.3 节：" + key); fixtureOk = false; }
   }
   const list = byRule.get(r.ruleId) || [];
-  if (list.length !== 4) { fail("规则 " + r.ruleId + " fixture 数 = " + list.length + "（应 4）"); fixtureOk = false; continue; }
+  // 不要求「恰好 4 条」：一条规则可以对同一 case 有多条用例（如 #202 的
+  // COOLER_CPU_SOCKET 用 4 条 PASS 覆盖 AM5/AM4/LGA1700/LGA1851）。
+  // 保留真正重要的约束——四类 case 必须齐，且不能少于四条。
+  if (list.length < REQUIRED_CASES.length) {
+    fail("规则 " + r.ruleId + " fixture 数 = " + list.length + "（应 ≥ " + REQUIRED_CASES.length + "）");
+    fixtureOk = false;
+    continue;
+  }
   const cases = list.map((f) => f.case).sort();
   for (const c of REQUIRED_CASES) if (!cases.includes(c)) { fail("规则 " + r.ruleId + " 缺 case " + c); fixtureOk = false; }
   for (const id of r.fixtures || []) {
@@ -100,7 +107,7 @@ for (const r of rules.rules) {
     if (f.isDemo !== true) { fail("fixture " + f.fixtureId + " 必须 isDemo=true"); fixtureOk = false; }
   }
 }
-if (fixtureOk) ok("60 条单规则 fixture：四类齐全、路径合法、isDemo 正确");
+if (fixtureOk) ok(fx.fixtures.length + " 条单规则 fixture：四类齐全、路径合法、isDemo 正确");
 
 // ---------------------------------------------------------------- 4. 锚点
 const anchor = JSON.parse(read("assets/fixtures/fixtures-anchor-v1.json"));

@@ -37,7 +37,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
- * 60 条单规则 fixture 的端到端回归。
+ * 单规则 fixture 的端到端回归（条数以 rules-v1.json 的声明为准，当前 63 条）。
  *
  * 这里用 `kotlinx.serialization.json` 的 DOM API **只解析测试数据**，不引入
  * `@Serializable` 编译器插件；因此 `:domain:rules` 主源码仍然不认识序列化。
@@ -48,8 +48,12 @@ class FixtureTest {
     private val json = Json { ignoreUnknownKeys = true }
 
     @Test
-    fun `all 60 rule fixtures match expected outcomes`() {
-        checkFixtures("fixtures/fixtures-rules-v1.json", 60)
+    fun `all rule fixtures match expected outcomes`() {
+        // 期望数量从 rules-v1.json 的 fixtures 声明动态推导，不硬编码：
+        // 加一条 fixture（如 #202 的四个 socket PASS）不该逼着改测试。
+        // 真正的断言是「实际 fixture 集合 == 规则声明的集合」——比数数更强，
+        // 能同时抓到「少生成」和「多生成没人认领」。
+        checkFixtures("fixtures/fixtures-rules-v1.json", declaredRuleFixtureIds())
     }
 
     @Test
@@ -57,7 +61,21 @@ class FixtureTest {
         checkFixtures("fixtures/fixtures-anchor-v1.json", 7)
     }
 
-    private fun checkFixtures(path: String, expectedCount: Int) {
+    /** rules-v1.json 里每条规则 `fixtures` 数组合集：既是期望数量，也是期望 ID 集合。 */
+    private fun declaredRuleFixtureIds(): Set<String> =
+        parse("rules/rules-v1.json")
+            .getValue("rules").jsonArray
+            .flatMap { it.jsonObject.getValue("fixtures").jsonArray }
+            .map { it.jsonPrimitive.content }
+            .toSet()
+
+    private fun checkFixtures(path: String, expectedCount: Int) =
+        checkFixtures(path, expectedCount, expectedIds = null)
+
+    private fun checkFixtures(path: String, expectedIds: Set<String>) =
+        checkFixtures(path, expectedIds.size, expectedIds)
+
+    private fun checkFixtures(path: String, expectedCount: Int, expectedIds: Set<String>?) {
         val rules = loadRules()
         val fixtures = loadFixtures(path)
         val failures = mutableListOf<String>()
@@ -81,6 +99,23 @@ class FixtureTest {
         }
 
         assertEquals(expectedCount, fixtures.size, "fixture 数量应为 $expectedCount")
+
+        // 集合级对账：规则声明的 ID 必须和实际生成的完全一致。
+        // 比单纯数数更强——「少一条」和「多一条没人引用」都能抓到。
+        if (expectedIds != null) {
+            val actualIds = fixtures.map { it.id }.toSet()
+            val missing = (expectedIds - actualIds).sorted()
+            val extra = (actualIds - expectedIds).sorted()
+            assertTrue(
+                missing.isEmpty() && extra.isEmpty(),
+                buildString {
+                    appendLine("fixture 集合与 rules-v1.json 声明不一致：")
+                    if (missing.isNotEmpty()) appendLine("  声明了但没生成：$missing")
+                    if (extra.isNotEmpty()) appendLine("  生成了但没声明：$extra")
+                },
+            )
+        }
+
         assertTrue(
             failures.isEmpty(),
             "有 ${failures.size} 条 fixture 不符合预期：\n" + failures.joinToString("\n"),

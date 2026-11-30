@@ -258,7 +258,10 @@
       "severity": "BLOCKER",
       "aggregation": "SINGLE",
       "fixtures": [
-        "fx_cooler_cpu_socket_pass",
+        "fx_cooler_cpu_socket_am5_pass",
+        "fx_cooler_cpu_socket_am4_pass",
+        "fx_cooler_cpu_socket_lga1700_pass",
+        "fx_cooler_cpu_socket_lga1851_pass",
         "fx_cooler_cpu_socket_conflict",
         "fx_cooler_cpu_socket_unverified",
         "fx_cooler_cpu_socket_missing"

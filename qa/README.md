@@ -31,7 +31,7 @@ node tools/check-matrix.mjs --mutations
 | 01 总价 | `RevisionInvariantsTest.inconsistent total` |
 | 02 revision id | `WorkspaceRevisionTest.revision ids increase on edit and undo` |
 | 03 诊断当前性 | `DefaultBuildComparatorTest.stale diagnosis` |
-| 04 EMPTY | `FixtureTest.all 60 rule fixtures` |
+| 04 EMPTY | `FixtureTest.all rule fixtures match expected outcomes` |
 | 05 来源冲突 | `FixtureTest.all 7 rule anchor fixtures`（`fx_source_conflict_gpu_len`） |
 | 06 weakest | 同上 |
 | 07 Apply 重检 | `ReplacementMachineTest.replacement full matrix` |

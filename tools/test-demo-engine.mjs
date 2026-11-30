@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 用设计仓库里的 60 条单规则 fixture + 8 条答辩锚点，验证 site/engine.js。
+ * 用设计仓库里的全部单规则 fixture + 8 条答辩锚点，验证 site/engine.js。
  * 这是「演示站点不是另写一套逻辑」的证明：同一套语义，同一批期望值。
  *
  * 用法：node tools/test-demo-engine.mjs
@@ -74,7 +74,7 @@ function checkExpected(label, outcomes, expected, failures) {
 const failures = [];
 let n = 0;
 
-// ---- 60 条单规则 fixture
+// ---- 单规则 fixture（数量以 fixtures-rules-v1.json 为准）
 for (const f of fx.fixtures) {
   const rev = { id: f.revisionId, items: f.items };
   const outcomes = engine.evaluate(rev, f.catalogue, opts);

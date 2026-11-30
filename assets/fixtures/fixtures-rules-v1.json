@@ -5979,11 +5979,11 @@
       }
     },
     {
-      "fixtureId": "fx_cooler_cpu_socket_pass",
+      "fixtureId": "fx_cooler_cpu_socket_am5_pass",
       "ruleId": "COOLER_CPU_SOCKET",
       "case": "PASSED",
       "isDemo": true,
-      "buildId": "fx-cooler_cpu_socket-pass",
+      "buildId": "fx-cooler_cpu_socket-am5_pass",
       "revisionId": 1,
       "items": [
         {
@@ -6055,6 +6055,282 @@
             },
             "socketMounts": {
               "value": "AM5,AM4,LGA1700",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": null
+            }
+          }
+        }
+      ],
+      "expected": {
+        "COOLER_CPU_SOCKET": {
+          "outcome": "PASSED",
+          "weakest": "VERIFIED"
+        }
+      }
+    },
+    {
+      "fixtureId": "fx_cooler_cpu_socket_am4_pass",
+      "ruleId": "COOLER_CPU_SOCKET",
+      "case": "PASSED",
+      "isDemo": true,
+      "buildId": "fx-cooler_cpu_socket-am4_pass",
+      "revisionId": 1,
+      "items": [
+        {
+          "componentId": "cpu-demo-7600x",
+          "category": "CPU",
+          "quantity": 1,
+          "unitPriceCny": 1500
+        },
+        {
+          "componentId": "cooler-demo-160",
+          "category": "COOLER",
+          "quantity": 1,
+          "unitPriceCny": 300
+        }
+      ],
+      "catalogue": [
+        {
+          "componentId": "cpu-demo-7600x",
+          "category": "CPU",
+          "manufacturer": "AMD",
+          "model": "Ryzen 5 7600X",
+          "partNumber": "100-100000593WOF",
+          "priceCny": 1500,
+          "attributes": {
+            "socket": {
+              "value": "AM4",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": null
+            },
+            "supportedChipsets": {
+              "value": "B650,X670",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": null
+            },
+            "tdpW": {
+              "value": "105",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": 105
+            },
+            "minBiosGeneration": {
+              "value": "1.0",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": 1
+            }
+          }
+        },
+        {
+          "componentId": "cooler-demo-160",
+          "category": "COOLER",
+          "manufacturer": "Thermalright",
+          "model": "PA120",
+          "partNumber": "PA120",
+          "priceCny": 300,
+          "attributes": {
+            "heightMm": {
+              "value": "160",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": 160
+            },
+            "socketMounts": {
+              "value": "AM5,AM4,LGA1700",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": null
+            }
+          }
+        }
+      ],
+      "expected": {
+        "COOLER_CPU_SOCKET": {
+          "outcome": "PASSED",
+          "weakest": "VERIFIED"
+        }
+      }
+    },
+    {
+      "fixtureId": "fx_cooler_cpu_socket_lga1700_pass",
+      "ruleId": "COOLER_CPU_SOCKET",
+      "case": "PASSED",
+      "isDemo": true,
+      "buildId": "fx-cooler_cpu_socket-lga1700_pass",
+      "revisionId": 1,
+      "items": [
+        {
+          "componentId": "cpu-demo-13600k",
+          "category": "CPU",
+          "quantity": 1,
+          "unitPriceCny": 1700
+        },
+        {
+          "componentId": "cooler-demo-160",
+          "category": "COOLER",
+          "quantity": 1,
+          "unitPriceCny": 300
+        }
+      ],
+      "catalogue": [
+        {
+          "componentId": "cpu-demo-13600k",
+          "category": "CPU",
+          "manufacturer": "Intel",
+          "model": "Core i5-13600K",
+          "partNumber": "BX8071513600K",
+          "priceCny": 1700,
+          "attributes": {
+            "socket": {
+              "value": "LGA1700",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": null
+            },
+            "supportedChipsets": {
+              "value": "B760,Z790",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": null
+            },
+            "tdpW": {
+              "value": "125",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": 125
+            },
+            "minBiosGeneration": {
+              "value": "1.0",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": 1
+            }
+          }
+        },
+        {
+          "componentId": "cooler-demo-160",
+          "category": "COOLER",
+          "manufacturer": "Thermalright",
+          "model": "PA120",
+          "partNumber": "PA120",
+          "priceCny": 300,
+          "attributes": {
+            "heightMm": {
+              "value": "160",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": 160
+            },
+            "socketMounts": {
+              "value": "AM5,AM4,LGA1700",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": null
+            }
+          }
+        }
+      ],
+      "expected": {
+        "COOLER_CPU_SOCKET": {
+          "outcome": "PASSED",
+          "weakest": "VERIFIED"
+        }
+      }
+    },
+    {
+      "fixtureId": "fx_cooler_cpu_socket_lga1851_pass",
+      "ruleId": "COOLER_CPU_SOCKET",
+      "case": "PASSED",
+      "isDemo": true,
+      "buildId": "fx-cooler_cpu_socket-lga1851_pass",
+      "revisionId": 1,
+      "items": [
+        {
+          "componentId": "cpu-demo-13600k",
+          "category": "CPU",
+          "quantity": 1,
+          "unitPriceCny": 1700
+        },
+        {
+          "componentId": "cooler-demo-160",
+          "category": "COOLER",
+          "quantity": 1,
+          "unitPriceCny": 300
+        }
+      ],
+      "catalogue": [
+        {
+          "componentId": "cpu-demo-13600k",
+          "category": "CPU",
+          "manufacturer": "Intel",
+          "model": "Core i5-13600K",
+          "partNumber": "BX8071513600K",
+          "priceCny": 1700,
+          "attributes": {
+            "socket": {
+              "value": "LGA1851",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": null
+            },
+            "supportedChipsets": {
+              "value": "B760,Z790",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": null
+            },
+            "tdpW": {
+              "value": "125",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": 125
+            },
+            "minBiosGeneration": {
+              "value": "1.0",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": 1
+            }
+          }
+        },
+        {
+          "componentId": "cooler-demo-160",
+          "category": "COOLER",
+          "manufacturer": "Thermalright",
+          "model": "PA120",
+          "partNumber": "PA120",
+          "priceCny": 300,
+          "attributes": {
+            "heightMm": {
+              "value": "160",
+              "state": "VERIFIED",
+              "sources": [],
+              "conflict": false,
+              "numeric": 160
+            },
+            "socketMounts": {
+              "value": "AM5,AM4,LGA1700,LGA1851",
               "state": "VERIFIED",
               "sources": [],
               "conflict": false,
