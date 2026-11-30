@@ -94,25 +94,26 @@ class WorkspaceViewModel(
         }
     }
 
-    /** Entry 页“载入演示配置”。演示锚点：8 类零件，总价 7800。 */
+    /** Entry 页“载入演示配置”。8 类零件，价格读目录当前价（不再用历史锚点 7800）。
+     *  演示重点是「337 卡装不进 320 机箱」的冲突与替换流程。 */
     fun startDemo() {
         val ids = listOf(
-            "cpu-demo-7600x" to 1500L,
-            "mb-demo-b650" to 900L,
-            "mem-demo-ddr5-32" to 500L,
-            "gpu-demo-337" to 3400L,
-            "psu-demo-750" to 600L,
-            "case-demo-320" to 400L,
-            "cooler-demo-160" to 300L,
-            "storage-demo-nvme" to 200L,
+            "cpu-demo-7600x",
+            "mb-demo-b650",
+            "mem-demo-ddr5-32",
+            "gpu-demo-337",
+            "psu-demo-750",
+            "case-demo-320",
+            "cooler-demo-160",
+            "storage-demo-nvme",
         )
-        val items = ids.mapNotNull { (id, price) ->
+        val items = ids.mapNotNull { id ->
             val record = catalogue.getById(id) ?: return@mapNotNull null
             BuildItem(
                 componentId = record.componentId,
                 category = record.category,
                 quantity = 1,
-                unitPriceCny = price,
+                unitPriceCny = record.priceCny,
             )
         }
         val rev = BuildRevision(

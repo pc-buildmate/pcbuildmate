@@ -82,7 +82,7 @@ class EntryScreenSemanticsTest {
 
         compose.onNodeWithText("预算必须大于 0").assertExists()
         compose.onNodeWithText("生成配置").assertIsEnabled()
-        compose.onNodeWithText("载入演示配置 · ¥7,800").performClick()
+        compose.onNodeWithText("载入演示配置").performClick()
         compose.onNodeWithText("继续上次配置 · 已保存 1 份").performClick()
         compose.waitForIdle()
 
