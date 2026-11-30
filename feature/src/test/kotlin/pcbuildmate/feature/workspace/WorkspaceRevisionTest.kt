@@ -117,7 +117,10 @@ class WorkspaceRevisionTest {
 
         val after = vm.uiState.value.revision!!
         assertTrue(after.id > before.id, "内存多件必须产生新 revision")
-        assertEquals(before.totalCny + 500, after.totalCny)
+        assertEquals(
+            before.totalCny + DemoCatalogue.getById("mem-demo-ddr5-32")!!.priceCny,
+            after.totalCny,
+        )
         assertEquals(null, vm.uiState.value.banner)
     }
 

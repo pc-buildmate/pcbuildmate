@@ -32,11 +32,11 @@ import pcbuildmate.feature.workspace.WorkspaceViewModel
  *
  * 覆盖（按 docs/defense/DEMO.md 的九步）：
  *   预算推荐 → 载入演示配置 → 保存 A → 检查（52 分 / 337>320 BLOCKER / BIOS 未验证）
- *   → 选冲突 → 替换候选（300mm +100）→ 预览（7900）→ 应用并重检 → 保存 B
+ *   → 选冲突 → 替换候选（300mm -1200）→ 预览（12069）→ 应用并重检 → 保存 B
  *   → 比较 A/B → 编辑导致诊断过期 → 数量策略拒绝 → Undo。
  *
  * 与 `RecommendationIntegrationTest` 的区别：那个只断言"性质"，本测试断言
- * 答辩脚本里出现的**具体数字**（推荐 7900 / 演示 7800 / 替换后 7900 / 52 / +100），防止
+ * 答辩脚本里出现的**具体数字**（演示 13269 / 替换后 12069 / 52 / -1200），防止
  * 数据和讲稿脱节。数字变了这里会红，提醒先改 `Defense_Numbers_To_Confirm.md`。
  */
 class DemoJourneyEndToEndTest {
@@ -77,11 +77,11 @@ class DemoJourneyEndToEndTest {
             it is RuleOutcome.Conflict && it.severity == Severity.BLOCKER
         }, "推荐结果不应有 BLOCKER")
 
-        // ---- 1. 载入演示配置：8 件、¥7,800
+        // ---- 1. 载入演示配置：8 件、总价 = 目录当前价之和
         vm.startDemo()
         val demo = assertNotNull(vm.uiState.value.revision)
         assertEquals(8, demo.items.size)
-        assertEquals(7800, demo.totalCny, "演示配置锚点总价")
+        assertEquals(13269, demo.totalCny, "演示配置总价（读目录当前价）")
 
         // ---- 2. 保存 A
         vm.onIntent(WorkspaceIntent.SaveBuild)
@@ -107,23 +107,23 @@ class DemoJourneyEndToEndTest {
         val unverified = diag.outcomes.filterIsInstance<RuleOutcome.Unverified>()
         assertTrue(unverified.any { it.ruleId == "CPU_MB_BIOS_SUPPORT" }, "BIOS 未验证必须保留")
 
-        // ---- 4. 选冲突 → 替换候选：300mm 卡 +¥100，rank 1
+        // ---- 4. 选冲突 → 替换候选：300mm 卡 -¥1200，rank 1
         vm.onIntent(WorkspaceIntent.SelectConflict(length.conflictId))
         val suggestions = assertNotNull(vm.uiState.value.suggestions)
         assertEquals(length.conflictId, suggestions.conflictId)
         val rank1 = assertNotNull(suggestions.candidates.firstOrNull())
         assertEquals("gpu-demo-300", rank1.componentId)
-        assertEquals(100L, rank1.priceDeltaCny, "300mm 卡比 337 贵 ¥100")
+        assertEquals(-1200L, rank1.priceDeltaCny, "300mm 卡比 337 便宜 ¥1200")
 
-        // ---- 5. 预览：¥7,900
+        // ---- 5. 预览：¥12,069
         vm.onIntent(WorkspaceIntent.PreviewCandidate(rank1.componentId))
         val preview = assertNotNull(vm.uiState.value.previewRevision)
-        assertEquals(7900, preview.totalCny, "替换预览总价")
+        assertEquals(12069, preview.totalCny, "替换预览总价")
 
         // ---- 6. 应用并全量重检：无 BLOCKER，BIOS 仍未验证
         vm.onIntent(WorkspaceIntent.ApplySuggestion)
         val applied = assertNotNull(vm.uiState.value.revision)
-        assertEquals(7900, applied.totalCny)
+        assertEquals(12069, applied.totalCny)
         assertEquals("gpu-demo-300", applied.items.first { it.category == Category.GPU }.componentId)
         val appliedDiag = assertNotNull(vm.uiState.value.currentDiagnosis)
         assertFalse(
@@ -135,7 +135,7 @@ class DemoJourneyEndToEndTest {
             "修一个冲突 ≠ 全部兼容：BIOS 仍未验证",
         )
 
-        // ---- 7. 保存 B → 比较 A(7800) / B(7900)
+        // ---- 7. 保存 B → 比较 A(13269) / B(12069)
         vm.onIntent(WorkspaceIntent.SaveBuild)
         assertEquals(2, vm.uiState.value.savedBuilds.size)
 
@@ -145,7 +145,7 @@ class DemoJourneyEndToEndTest {
         )
         val comparison = comparator.compare(snap.builds.map { it.buildId })
         val totalDelta = comparison.deltas.single { it.field == "totalCny" }
-        assertEquals(listOf("7800", "7900"), totalDelta.values)
+        assertEquals(listOf("13269", "12069"), totalDelta.values)
 
         // ---- 8. 编辑内存数量（合法多件）→ 诊断过期，不自动重跑
         vm.onIntent(WorkspaceIntent.SetQuantity("mem-demo-ddr5-32", 2))
