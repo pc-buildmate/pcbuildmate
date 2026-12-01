@@ -31,7 +31,7 @@ const EMPTY = () => ({ value: null, state: "EMPTY", sources: [], conflict: false
 const REPORTED = (v, n) => ({ value: String(v), state: "REPORTED", sources: [{ source: "retailer", rawValue: String(v), state: "REPORTED" }], conflict: false, numeric: n === undefined ? null : n });
 
 /**
- * fixture 锚点目录：8 类 16 件，价格刻意合计为 7800；不是 assets/catalogue/demo-v1.json。
+ * fixture 锚点目录：8 类 16 件，价格 = 2026-11 市场价，合计 13269（337 卡 4700）；不是 assets/catalogue/demo-v1.json。
  *
  * ⚠️ **这是合成数据，不对应真实产品规格，不要拿它当兼容性结论。**
  *
@@ -48,45 +48,45 @@ const REPORTED = (v, n) => ({ value: String(v), state: "REPORTED", sources: [{ s
  * 也不要因为这里和目录不一致就认为有 bug（两者 catalogueVersion 不同：`static-v1` vs `2026.11`）。
  */
 const DEMO = {
-  "cpu-demo-7600x": { category: "CPU", manufacturer: "AMD", model: "Ryzen 5 7600X", partNumber: "100-100000593WOF", priceCny: 1500,
+  "cpu-demo-7600x": { category: "CPU", manufacturer: "AMD", model: "Ryzen 5 7600X", partNumber: "100-100000593WOF", priceCny: 999,
     attributes: { socket: V("AM5"), supportedChipsets: V("B650,X670"), tdpW: V(105, 105), minBiosGeneration: V("1.0", 1.0) } },
-  "cpu-demo-13600k": { category: "CPU", manufacturer: "Intel", model: "Core i5-13600K", partNumber: "BX8071513600K", priceCny: 1700,
+  "cpu-demo-13600k": { category: "CPU", manufacturer: "Intel", model: "Core i5-13600K", partNumber: "BX8071513600K", priceCny: 1550,
     attributes: { socket: V("LGA1700"), supportedChipsets: V("B760,Z790"), tdpW: V(125, 125), minBiosGeneration: V("1.0", 1.0) } },
-  "mb-demo-b650": { category: "MOTHERBOARD", manufacturer: "ASUS", model: "TUF B650-PLUS", partNumber: "TUF-B650-PLUS", priceCny: 900,
+  "mb-demo-b650": { category: "MOTHERBOARD", manufacturer: "ASUS", model: "TUF B650-PLUS", partNumber: "TUF-B650-PLUS", priceCny: 1699,
     attributes: { socket: V("AM5"), chipset: V("B650"), biosGeneration: V("1.2", 1.2), memoryGeneration: V("DDR5"),
       memorySlots: V(4, 4), maxMemoryGb: V(128, 128), formFactor: V("ATX"), m2Slots: V(2, 2), sataPorts: V(4, 4),
       storageInterfaces: V("M2_NVME,SATA") } },
-  "mb-demo-lga1700": { category: "MOTHERBOARD", manufacturer: "MSI", model: "PRO B760M-A", partNumber: "B760M-A", priceCny: 700,
+  "mb-demo-lga1700": { category: "MOTHERBOARD", manufacturer: "MSI", model: "PRO B760M-A", partNumber: "B760M-A", priceCny: 1049,
     attributes: { socket: V("LGA1700"), chipset: V("B760"), biosGeneration: V("1.0", 1.0), memoryGeneration: V("DDR5"),
       memorySlots: V(4, 4), maxMemoryGb: V(128, 128), formFactor: V("MICRO_ATX"), m2Slots: V(2, 2), sataPorts: V(4, 4),
       storageInterfaces: V("M2_NVME,SATA") } },
-  "mem-demo-ddr5-32": { category: "MEMORY", manufacturer: "Kingston", model: "FURY Beast 32GB", partNumber: "KF560C36BBEK2-32", priceCny: 500,
+  "mem-demo-ddr5-32": { category: "MEMORY", manufacturer: "Kingston", model: "FURY Beast 32GB", partNumber: "KF560C36BBEK2-32", priceCny: 3599,
     attributes: { generation: V("DDR5"), moduleCapacityGb: V(16, 16), kitCapacityGb: V(32, 32), moduleCount: V(2, 2) } },
-  "mem-demo-ddr4-32": { category: "MEMORY", manufacturer: "Kingston", model: "FURY Beast 32GB DDR4", partNumber: "KF432C16BBK2-32", priceCny: 380,
+  "mem-demo-ddr4-32": { category: "MEMORY", manufacturer: "Kingston", model: "FURY Beast 32GB DDR4", partNumber: "KF432C16BBK2-32", priceCny: 2999,
     attributes: { generation: V("DDR4"), moduleCapacityGb: V(16, 16), kitCapacityGb: V(32, 32), moduleCount: V(2, 2) } },
-  "gpu-demo-337": { category: "GPU", manufacturer: "NVIDIA", model: "RTX 4070 Ti (337mm)", partNumber: "DEMO-337", priceCny: 3400,
+  "gpu-demo-337": { category: "GPU", manufacturer: "NVIDIA", model: "RTX 4070 Ti (337mm)", partNumber: "DEMO-337", priceCny: 4700,
     attributes: { lengthMm: V(337, 337), thicknessMm: V(61, 61), slotWidth: V(3, 3), tdpW: V(285, 285),
       recommendedPsuW: V(750, 750), requiredPsuConnectors: V("12VHPWR") } },
   "gpu-demo-300": { category: "GPU", manufacturer: "NVIDIA", model: "RTX 4070 (300mm)", partNumber: "DEMO-300", priceCny: 3500,
     attributes: { lengthMm: V(300, 300), thicknessMm: V(55, 55), slotWidth: V(3, 3), tdpW: V(200, 200),
       recommendedPsuW: V(650, 650), requiredPsuConnectors: V("8PIN_X2") } },
-  "psu-demo-750": { category: "PSU", manufacturer: "Seasonic", model: "FOCUS GX-750", partNumber: "GX-750", priceCny: 600,
+  "psu-demo-750": { category: "PSU", manufacturer: "Seasonic", model: "FOCUS GX-750", partNumber: "GX-750", priceCny: 783,
     attributes: { continuousW: V(750, 750), connectors: V("12VHPWR,8PIN_X2,SATA") } },
-  "psu-demo-550": { category: "PSU", manufacturer: "Cooler Master", model: "MWE 550", partNumber: "MWE550", priceCny: 450,
+  "psu-demo-550": { category: "PSU", manufacturer: "Cooler Master", model: "MWE 550", partNumber: "MWE550", priceCny: 359,
     attributes: { continuousW: V(550, 550), connectors: V("8PIN_X2,SATA") } },
-  "case-demo-320": { category: "CASE", manufacturer: "Fractal", model: "North (320mm)", partNumber: "FD-NORTH", priceCny: 400,
+  "case-demo-320": { category: "CASE", manufacturer: "Fractal", model: "North (320mm)", partNumber: "FD-NORTH", priceCny: 570,
     attributes: { maxGpuLengthMm: V(320, 320), maxGpuThicknessMm: V(60, 60), maxGpuSlots: V(3, 3),
       maxCoolerHeightMm: V(160, 160), supportedFormFactors: V("ATX,MICRO_ATX"), driveBays: V(3, 3) } },
-  "case-demo-itx": { category: "CASE", manufacturer: "Cooler Master", model: "NR200", partNumber: "NR200", priceCny: 350,
+  "case-demo-itx": { category: "CASE", manufacturer: "Cooler Master", model: "NR200", partNumber: "NR200", priceCny: 449,
     attributes: { maxGpuLengthMm: V(330, 330), maxGpuThicknessMm: V(60, 60), maxGpuSlots: V(3, 3),
       maxCoolerHeightMm: V(155, 155), supportedFormFactors: V("MICRO_ATX,MINI_ITX"), driveBays: V(2, 2) } },
-  "cooler-demo-160": { category: "COOLER", manufacturer: "Thermalright", model: "PA120", partNumber: "PA120", priceCny: 300,
+  "cooler-demo-160": { category: "COOLER", manufacturer: "Thermalright", model: "PA120", partNumber: "PA120", priceCny: 220,
     attributes: { heightMm: V(160, 160), socketMounts: V("AM5,AM4,LGA1700") } },
-  "cooler-demo-175": { category: "COOLER", manufacturer: "Noctua", model: "NH-D15", partNumber: "NH-D15", priceCny: 320,
+  "cooler-demo-175": { category: "COOLER", manufacturer: "Noctua", model: "NH-D15", partNumber: "NH-D15", priceCny: 699,
     attributes: { heightMm: V(175, 175), socketMounts: V("AM4,LGA1700") } },
-  "storage-demo-nvme": { category: "STORAGE", manufacturer: "Samsung", model: "990 EVO 1TB", partNumber: "MZ-V9E1T0", priceCny: 200,
+  "storage-demo-nvme": { category: "STORAGE", manufacturer: "Samsung", model: "990 EVO 1TB", partNumber: "MZ-V9E1T0", priceCny: 699,
     attributes: { interface: V("M2_NVME") } },
-  "storage-demo-sata": { category: "STORAGE", manufacturer: "Crucial", model: "MX500 1TB", partNumber: "CT1000MX500", priceCny: 180,
+  "storage-demo-sata": { category: "STORAGE", manufacturer: "Crucial", model: "MX500 1TB", partNumber: "CT1000MX500", priceCny: 519,
     attributes: { interface: V("SATA") } }
 };
 
@@ -391,7 +391,7 @@ function buildAnchorFixtures() {
     },
     {
       fixtureId: "fx_suggestion_300_plus_100",
-      purpose: "端到端锚点：7800 -> 7900，GPU_CASE_LENGTH 转 PASSED，BIOS 仍 UNVERIFIED",
+      purpose: "端到端锚点：13269 -> 12069，GPU_CASE_LENGTH 转 PASSED，BIOS 仍 UNVERIFIED",
       isDemo: true, buildId: "fx-anchor-e2e", revisionId: 1,
       items: full,
       catalogue: cat(BUILD_A).map((r) => {
@@ -406,14 +406,14 @@ function buildAnchorFixtures() {
       suggestion: {
         conflictId: "GPU_CASE_LENGTH:gpu-demo-337.lengthMm:case-demo-320.maxGpuLengthMm",
         candidateComponentId: "gpu-demo-300",
-        priceDeltaCny: 100,
+        priceDeltaCny: -1200,
         rank: 1
       },
       expectedAfter: {
         totalCny: totalAfter,
         GPU_CASE_LENGTH: { outcome: "PASSED" },
         CPU_MB_BIOS_SUPPORT: { outcome: "UNVERIFIED", reason: "MISSING_FIELD" },
-        budgetCny: 8000,
+        budgetCny: 15000,
         withinBudget: true
       }
     }

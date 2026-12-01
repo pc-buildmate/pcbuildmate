@@ -6,13 +6,13 @@
  *   1. 所有本地 markdown 链接可解析
  *   2. rules-v1.json：15 条规则，路径都在 docs/03-rules.md 3.3 节表内
  *   3. 每条规则 4 类 fixture 齐全（PASSED / CONFLICT / UNVERIFIED / MISSING）
- *   4. 答辩锚点 8 条存在，且 7800 -> 7900 与 BIOS 未验证的一致性
+ *   4. 答辩锚点 8 条存在，且 13269 -> 12069 与 BIOS 未验证的一致性
  *   5. INV-01..18 在 02 章有定义；MUT-01..12 在 07 章有定义
  *   6. ADR-0001..0006 文件存在且在索引里
  *   7. 04 章状态机包含全部状态与事件名
  *   8. ci/modules.json 的每个模块在 05 章出现
  *   9. docs/VERSION 存在
- *  10. assets/catalogue/demo-v1.json：32 条 / 8 类 ≥3 / 三态自洽 / 7800→7900
+ *  10. assets/catalogue/demo-v1.json：32 条 / 8 类 ≥3 / 三态自洽 / 13269→12069
  *
  * 用法：node tools/check-docs.mjs
  * 退出码：0 通过，1 有问题。
@@ -120,11 +120,11 @@ const requiredAnchors = [
 for (const id of requiredAnchors) if (!anchorIds.has(id)) fail("缺答辩锚点 fixture：" + id);
 const e2e = anchor.fixtures.find((f) => f.fixtureId === "fx_suggestion_300_plus_100");
 if (e2e) {
-  if (e2e.expectedBefore?.totalCny !== 7800) fail("锚点 e2e 的 before 总价应为 7800，实际 " + e2e.expectedBefore?.totalCny);
-  if (e2e.expectedAfter?.totalCny !== 7900) fail("锚点 e2e 的 after 总价应为 7900，实际 " + e2e.expectedAfter?.totalCny);
-  if (e2e.suggestion?.priceDeltaCny !== 100) fail("锚点 e2e 的差价应为 100");
+  if (e2e.expectedBefore?.totalCny !== 13269) fail("锚点 e2e 的 before 总价应为 13269，实际 " + e2e.expectedBefore?.totalCny);
+  if (e2e.expectedAfter?.totalCny !== 12069) fail("锚点 e2e 的 after 总价应为 12069，实际 " + e2e.expectedAfter?.totalCny);
+  if (e2e.suggestion?.priceDeltaCny !== -1200) fail("锚点 e2e 的差价应为 -1200");
 }
-if (requiredAnchors.every((id) => anchorIds.has(id))) ok("答辩锚点 8 条齐全，7800 -> 7900 一致");
+if (requiredAnchors.every((id) => anchorIds.has(id))) ok("答辩锚点 8 条齐全，13269 -> 12069 一致");
 
 // ---------------------------------------------------------------- 5. INV / MUT
 const contractsDoc = read("docs/02-contracts.md");

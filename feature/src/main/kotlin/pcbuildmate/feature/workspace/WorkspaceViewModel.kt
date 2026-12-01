@@ -127,7 +127,7 @@ class WorkspaceViewModel(
         )
         val b = Build(
             buildId = "demo-build",
-            budgetCny = 8000L,
+            budgetCny = 15000L,
             useCase = UseCase.GAMING,
             preferences = Preferences(),
             currentRevisionId = rev.id,
