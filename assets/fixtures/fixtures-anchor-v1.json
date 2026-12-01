@@ -14,13 +14,13 @@
           "componentId": "gpu-demo-337",
           "category": "GPU",
           "quantity": 1,
-          "unitPriceCny": 3400
+          "unitPriceCny": 4700
         },
         {
           "componentId": "case-demo-320",
           "category": "CASE",
           "quantity": 1,
-          "unitPriceCny": 400
+          "unitPriceCny": 570
         }
       ],
       "catalogue": [
@@ -30,7 +30,7 @@
           "manufacturer": "NVIDIA",
           "model": "RTX 4070 Ti (337mm)",
           "partNumber": "DEMO-337",
-          "priceCny": 3400,
+          "priceCny": 4700,
           "attributes": {
             "lengthMm": {
               "value": "337",
@@ -82,7 +82,7 @@
           "manufacturer": "Fractal",
           "model": "North (320mm)",
           "partNumber": "FD-NORTH",
-          "priceCny": 400,
+          "priceCny": 570,
           "attributes": {
             "maxGpuLengthMm": {
               "value": "320",
@@ -157,7 +157,7 @@
           "componentId": "case-demo-320",
           "category": "CASE",
           "quantity": 1,
-          "unitPriceCny": 400
+          "unitPriceCny": 570
         }
       ],
       "catalogue": [
@@ -219,7 +219,7 @@
           "manufacturer": "Fractal",
           "model": "North (320mm)",
           "partNumber": "FD-NORTH",
-          "priceCny": 400,
+          "priceCny": 570,
           "attributes": {
             "maxGpuLengthMm": {
               "value": "320",
@@ -290,7 +290,7 @@
           "componentId": "case-demo-320",
           "category": "CASE",
           "quantity": 1,
-          "unitPriceCny": 400
+          "unitPriceCny": 570
         }
       ],
       "catalogue": [
@@ -352,7 +352,7 @@
           "manufacturer": "Fractal",
           "model": "North (320mm)",
           "partNumber": "FD-NORTH",
-          "priceCny": 400,
+          "priceCny": 570,
           "attributes": {
             "maxGpuLengthMm": {
               "value": "320",
@@ -417,13 +417,13 @@
           "componentId": "cpu-demo-7600x",
           "category": "CPU",
           "quantity": 1,
-          "unitPriceCny": 1500
+          "unitPriceCny": 999
         },
         {
           "componentId": "mb-demo-b650",
           "category": "MOTHERBOARD",
           "quantity": 1,
-          "unitPriceCny": 900
+          "unitPriceCny": 1699
         }
       ],
       "catalogue": [
@@ -433,7 +433,7 @@
           "manufacturer": "AMD",
           "model": "Ryzen 5 7600X",
           "partNumber": "100-100000593WOF",
-          "priceCny": 1500,
+          "priceCny": 999,
           "attributes": {
             "socket": {
               "value": "AM5",
@@ -471,7 +471,7 @@
           "manufacturer": "ASUS",
           "model": "TUF B650-PLUS",
           "partNumber": "TUF-B650-PLUS",
-          "priceCny": 900,
+          "priceCny": 1699,
           "attributes": {
             "socket": {
               "value": "AM5",
@@ -569,13 +569,13 @@
           "componentId": "gpu-demo-337",
           "category": "GPU",
           "quantity": 1,
-          "unitPriceCny": 3400
+          "unitPriceCny": 4700
         },
         {
           "componentId": "case-demo-320",
           "category": "CASE",
           "quantity": 1,
-          "unitPriceCny": 400
+          "unitPriceCny": 570
         }
       ],
       "catalogue": [
@@ -585,7 +585,7 @@
           "manufacturer": "NVIDIA",
           "model": "RTX 4070 Ti (337mm)",
           "partNumber": "DEMO-337",
-          "priceCny": 3400,
+          "priceCny": 4700,
           "attributes": {
             "lengthMm": {
               "value": "337",
@@ -648,7 +648,7 @@
           "manufacturer": "Fractal",
           "model": "North (320mm)",
           "partNumber": "FD-NORTH",
-          "priceCny": 400,
+          "priceCny": 570,
           "attributes": {
             "maxGpuLengthMm": {
               "value": "320",
@@ -718,19 +718,19 @@
           "componentId": "cpu-demo-7600x",
           "category": "CPU",
           "quantity": 1,
-          "unitPriceCny": 1500
+          "unitPriceCny": 999
         },
         {
           "componentId": "gpu-demo-337",
           "category": "GPU",
           "quantity": 1,
-          "unitPriceCny": 3400
+          "unitPriceCny": 4700
         },
         {
           "componentId": "psu-demo-550",
           "category": "PSU",
           "quantity": 1,
-          "unitPriceCny": 450
+          "unitPriceCny": 359
         }
       ],
       "catalogue": [
@@ -740,7 +740,7 @@
           "manufacturer": "AMD",
           "model": "Ryzen 5 7600X",
           "partNumber": "100-100000593WOF",
-          "priceCny": 1500,
+          "priceCny": 999,
           "attributes": {
             "socket": {
               "value": "AM5",
@@ -778,7 +778,7 @@
           "manufacturer": "NVIDIA",
           "model": "RTX 4070 Ti (337mm)",
           "partNumber": "DEMO-337",
-          "priceCny": 3400,
+          "priceCny": 4700,
           "attributes": {
             "lengthMm": {
               "value": "337",
@@ -830,7 +830,7 @@
           "manufacturer": "Cooler Master",
           "model": "MWE 550",
           "partNumber": "MWE550",
-          "priceCny": 450,
+          "priceCny": 359,
           "attributes": {
             "continuousW": {
               "value": "550",
@@ -869,13 +869,13 @@
           "componentId": "mem-demo-ddr4-32",
           "category": "MEMORY",
           "quantity": 1,
-          "unitPriceCny": 380
+          "unitPriceCny": 2999
         },
         {
           "componentId": "mb-demo-b650",
           "category": "MOTHERBOARD",
           "quantity": 1,
-          "unitPriceCny": 900
+          "unitPriceCny": 1699
         }
       ],
       "catalogue": [
@@ -885,7 +885,7 @@
           "manufacturer": "Kingston",
           "model": "FURY Beast 32GB DDR4",
           "partNumber": "KF432C16BBK2-32",
-          "priceCny": 380,
+          "priceCny": 2999,
           "attributes": {
             "generation": {
               "value": "DDR4",
@@ -923,7 +923,7 @@
           "manufacturer": "ASUS",
           "model": "TUF B650-PLUS",
           "partNumber": "TUF-B650-PLUS",
-          "priceCny": 900,
+          "priceCny": 1699,
           "attributes": {
             "socket": {
               "value": "AM5",
@@ -1010,7 +1010,7 @@
     },
     {
       "fixtureId": "fx_suggestion_300_plus_100",
-      "purpose": "端到端锚点：7800 -> 7900，GPU_CASE_LENGTH 转 PASSED，BIOS 仍 UNVERIFIED",
+      "purpose": "端到端锚点：13269 -> 12069，GPU_CASE_LENGTH 转 PASSED，BIOS 仍 UNVERIFIED",
       "isDemo": true,
       "buildId": "fx-anchor-e2e",
       "revisionId": 1,
@@ -1019,49 +1019,49 @@
           "componentId": "cpu-demo-7600x",
           "category": "CPU",
           "quantity": 1,
-          "unitPriceCny": 1500
+          "unitPriceCny": 999
         },
         {
           "componentId": "mb-demo-b650",
           "category": "MOTHERBOARD",
           "quantity": 1,
-          "unitPriceCny": 900
+          "unitPriceCny": 1699
         },
         {
           "componentId": "mem-demo-ddr5-32",
           "category": "MEMORY",
           "quantity": 1,
-          "unitPriceCny": 500
+          "unitPriceCny": 3599
         },
         {
           "componentId": "gpu-demo-337",
           "category": "GPU",
           "quantity": 1,
-          "unitPriceCny": 3400
+          "unitPriceCny": 4700
         },
         {
           "componentId": "psu-demo-750",
           "category": "PSU",
           "quantity": 1,
-          "unitPriceCny": 600
+          "unitPriceCny": 783
         },
         {
           "componentId": "case-demo-320",
           "category": "CASE",
           "quantity": 1,
-          "unitPriceCny": 400
+          "unitPriceCny": 570
         },
         {
           "componentId": "cooler-demo-160",
           "category": "COOLER",
           "quantity": 1,
-          "unitPriceCny": 300
+          "unitPriceCny": 220
         },
         {
           "componentId": "storage-demo-nvme",
           "category": "STORAGE",
           "quantity": 1,
-          "unitPriceCny": 200
+          "unitPriceCny": 699
         }
       ],
       "catalogue": [
@@ -1071,7 +1071,7 @@
           "manufacturer": "AMD",
           "model": "Ryzen 5 7600X",
           "partNumber": "100-100000593WOF",
-          "priceCny": 1500,
+          "priceCny": 999,
           "attributes": {
             "socket": {
               "value": "AM5",
@@ -1109,7 +1109,7 @@
           "manufacturer": "ASUS",
           "model": "TUF B650-PLUS",
           "partNumber": "TUF-B650-PLUS",
-          "priceCny": 900,
+          "priceCny": 1699,
           "attributes": {
             "socket": {
               "value": "AM5",
@@ -1189,7 +1189,7 @@
           "manufacturer": "Kingston",
           "model": "FURY Beast 32GB",
           "partNumber": "KF560C36BBEK2-32",
-          "priceCny": 500,
+          "priceCny": 3599,
           "attributes": {
             "generation": {
               "value": "DDR5",
@@ -1227,7 +1227,7 @@
           "manufacturer": "NVIDIA",
           "model": "RTX 4070 Ti (337mm)",
           "partNumber": "DEMO-337",
-          "priceCny": 3400,
+          "priceCny": 4700,
           "attributes": {
             "lengthMm": {
               "value": "337",
@@ -1279,7 +1279,7 @@
           "manufacturer": "Seasonic",
           "model": "FOCUS GX-750",
           "partNumber": "GX-750",
-          "priceCny": 600,
+          "priceCny": 783,
           "attributes": {
             "continuousW": {
               "value": "750",
@@ -1303,7 +1303,7 @@
           "manufacturer": "Fractal",
           "model": "North (320mm)",
           "partNumber": "FD-NORTH",
-          "priceCny": 400,
+          "priceCny": 570,
           "attributes": {
             "maxGpuLengthMm": {
               "value": "320",
@@ -1355,7 +1355,7 @@
           "manufacturer": "Thermalright",
           "model": "PA120",
           "partNumber": "PA120",
-          "priceCny": 300,
+          "priceCny": 220,
           "attributes": {
             "heightMm": {
               "value": "160",
@@ -1379,7 +1379,7 @@
           "manufacturer": "Samsung",
           "model": "990 EVO 1TB",
           "partNumber": "MZ-V9E1T0",
-          "priceCny": 200,
+          "priceCny": 699,
           "attributes": {
             "interface": {
               "value": "M2_NVME",
@@ -1392,7 +1392,7 @@
         }
       ],
       "expectedBefore": {
-        "totalCny": 7800,
+        "totalCny": 13269,
         "GPU_CASE_LENGTH": {
           "outcome": "CONFLICT",
           "severity": "BLOCKER"
@@ -1405,11 +1405,11 @@
       "suggestion": {
         "conflictId": "GPU_CASE_LENGTH:gpu-demo-337.lengthMm:case-demo-320.maxGpuLengthMm",
         "candidateComponentId": "gpu-demo-300",
-        "priceDeltaCny": 100,
+        "priceDeltaCny": -1200,
         "rank": 1
       },
       "expectedAfter": {
-        "totalCny": 7900,
+        "totalCny": 12069,
         "GPU_CASE_LENGTH": {
           "outcome": "PASSED"
         },
@@ -1417,7 +1417,7 @@
           "outcome": "UNVERIFIED",
           "reason": "MISSING_FIELD"
         },
-        "budgetCny": 8000,
+        "budgetCny": 15000,
         "withinBudget": true
       }
     }
