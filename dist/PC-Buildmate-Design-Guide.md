@@ -1119,7 +1119,7 @@ fixture 只携带**本用例需要的目录记录**与**字段覆写**，不复�
 | `fx_source_conflict_gpu_len` | 两来源 337/335 → UNVERIFIED(SOURCE_CONFLICT) | 回答「数据打架怎么办」 |
 | `fx_psu_power_conflict` | requiredW 588 > 550 → CONFLICT | 公式与取整 |
 | `fx_memory_gen_conflict` | DDR4 vs DDR5 → CONFLICT | 最常见装机错误 |
-| `fx_suggestion_300_plus_100` | 7800 → 7900；GPU PASSED；BIOS 仍 UNVERIFIED | 回答「解决一个冲突就万事大吉了吗」 |
+| `fx_suggestion_300_plus_100` | 13269 → 12069；GPU PASSED；BIOS 仍 UNVERIFIED | 回答「解决一个冲突就万事大吉了吗」 |
 
 最后一条是**端到端**：它跨 D1→D3→D5→D2，任何一层出错都会让它失败。
 
