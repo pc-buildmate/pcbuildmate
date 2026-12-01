@@ -24,7 +24,7 @@ design: images, screenshots (from `qa/screenshots/`) and the owners' own wording
 | 6 | Limits, next steps, conclusion | 23–25 | 14:10–15:00 | 杨壹硕 |
 
 Demo occupies slides 11–16 as a single uninterrupted live run of `docs/defense/DEMO.md`
-(9 steps, 7800 → 7900, BIOS stays unverified). Slides behind the demo are the step labels,
+(9 steps, 13269 → 12069, BIOS stays unverified). Slides behind the demo are the step labels,
 so a failed run can fall back to a recording without losing the structure.
 
 ---
@@ -64,13 +64,13 @@ no live prices, no account or cloud. Scope is a design decision, not an excuse.
 **Slide 10 — Section cover.** Six features, demonstrated live.
 
 **Slide 11 — Step 1–2: budget entry and workspace.** 12000 CNY, gaming → eight categories
-(case + cooler included), within budget; demo build loaded at ¥7,800; 337 mm GPU and 320 mm case on one screen.
+(case + cooler included), within budget; demo build loaded at ¥13,269; 337 mm GPU and 320 mm case on one screen.
 
 **Slide 12 — Step 3–4: save A, then check.** Conflict summary, GPU length BLOCKER (337 > 320),
 and BIOS **unverified** — the line that matters most: unverified is not a pass.
 
-**Slide 13 — Step 5–7: candidate, preview, apply.** The 300 mm card at +¥100; preview shows
-¥7,900 without touching the current revision; apply triggers a full recheck.
+**Slide 13 — Step 5–7: candidate, preview, apply.** The 300 mm card at -¥1200; preview shows
+¥12,069 without touching the current revision; apply triggers a full recheck.
 
 **Slide 14 — Step 8: save B and compare.** Two columns, differences highlighted, only decidable
 fields compared.

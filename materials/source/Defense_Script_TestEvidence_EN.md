@@ -65,7 +65,7 @@
 
 > "The signed release shipped on 27 November, with a checksum we verified against the download, so what
 > we demonstrate is what you can install. Four device runs are recorded, three on the release candidate and one on the shipped APK,
-> 7800 to 7900 each time. Next: more component data from official store pages. And features froze on
+> 13269 to 12069 each time. Next: more component data from official store pages. And features froze on
 > 28 November."
 
 （中文提示：不要承诺实时价格或更多功能。）

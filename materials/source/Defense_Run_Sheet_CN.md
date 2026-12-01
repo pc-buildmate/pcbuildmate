@@ -24,20 +24,20 @@
 
 ## 九步口播卡（你点什么 → 念什么）
 
-> 排练口径：在 **rc2** 包上排练时屏幕是 **6 类 / ¥7,869**；最终发布包才是 **8 类 / ¥7,900**。
+> 排练口径：在 **rc2** 包上排练时屏幕是 **6 类 / ¥7,869**；最终发布包才是 **8 类 / ¥13,269**。
 > 若在小包上看到 7869，不是 App 坏了，是包旧了。
 
 1. Entry：12000 / 游戏 → **生成配置** → **载入演示配置**
-   > "Eight categories, case and cooler included, within the 12,000 budget. Our anchor build is 7,800."
+   > "Eight categories, case and cooler included, within the 12,000 budget. Our anchor build is 13,269."
 2. 工作区 → **"337 millimetres card, 320 millimetre case, on one screen."**
 3. 保存 A → **"A is the baseline."**
 4. 检查 → 指 BIOS 那一行，停一秒
    > "Score 52; the length is a blocker; and the BIOS row is unverified — unverified is not a pass."
-5. 看看能换成什么 → **"Rank one: 300 millimetres, plus 100."**
-6. 预览 → **"7,900 — and the current revision has not changed."**
+5. 看看能换成什么 → **"Rank one: 300 millimetres, minus 1200."**
+6. 预览 → **"12,069 — and the current revision has not changed."**
 7. 应用并全量重检 → **"One fixed conflict does not mean the build is compatible."**
 8. 保存 B → 返回 → 继续上次配置 → 比较
-   > "A is 7,800, B is 7,900; only decidable fields are compared."
+   > "A is 13,269, B is 12,069; only decidable fields are compared."
 9. 回 Entry → 继续上次配置
    > "Persistence — and the diagnosis must be re-run, because it belongs to a revision."
 
@@ -45,7 +45,7 @@
 
 ## 数字（必须准）
 
-能说：15 条规则 · 60/76/18 格 · 12/12 变异 · Room 8/8 · 真机 3 次 · **7800 → 7900** · **52** · arm64-only、无网络权限。
+能说：15 条规则 · 60/76/18 格 · 12/12 变异 · Room 8/8 · 真机 3 次 · **13269 → 12069** · **52** · arm64-only、无网络权限。
 
 不能说：保证兼容 · 实时/最低价 · 最优配置 · AI/机器学习 · 准确率/用户数 · FPS/跑分/性能分档。
 
