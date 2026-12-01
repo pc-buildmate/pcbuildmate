@@ -6,12 +6,12 @@
 
 ---
 
-## 1. 演示配置总价：¥7,800 → ¥7,900
+## 1. 演示配置总价：¥13,269 → ¥12,069
 
 | 数字 | 含义 | 真相源 |
 |---|---|---|
-| **7800** | 演示配置 8 件合计 | `assets/fixtures/fixtures-anchor-v1.json` → `fx_suggestion_300_plus_100.expectedBefore.totalCny`；`assets/catalogue/catalogue-app.json` 8 件求和 |
-| **7900** | 换 300mm 显卡后合计（+100） | 同上 → `expectedAfter.totalCny` |
+| **13269** | 演示配置 8 件合计 | `assets/fixtures/fixtures-anchor-v1.json` → `fx_suggestion_300_plus_100.expectedBefore.totalCny`；`assets/catalogue/catalogue-app.json` 8 件求和 |
+| **12069** | 换 300mm 显卡后合计（-1200） | 同上 → `expectedAfter.totalCny` |
 
 8 件构成（`catalogue-app.json`）：
 
@@ -25,18 +25,18 @@
 | `psu-demo-750` | 600 | Seasonic FOCUS GX-750 |
 | `case-demo-320` | 400 | COUGAR Airface Pure Pro（320mm） |
 | `cooler-demo-160` | 300 | Thermalright PA120 |
-| **合计** | **7800** | |
+| **合计** | **13269** | |
 
 ---
 
-## 2. 推荐示例：¥7,900（8 类）/ 真机记录 ¥7,869（6 类，rc2）
+## 2. 推荐示例：¥11,414（8 类，12000 档）/ 真机记录 ¥7,869（6 类，rc2）
 
 | 数字 | 含义 | 真相源 |
 |---|---|---|
 | **10115** | 预算 12000 / 游戏 → **8 类**（含机箱+散热）推荐总价，剩 ¥1,885（正式包 2026-11-29 实测；#204 真实价复核后 8000 档最低 ¥8,895，Step 1 改用 12000 档） | `DefaultBudgetRecommender` + 真实 31 条目录 / 15 条规则；`DemoJourneyEndToEndTest` 只断言性质、不再断言具体金额 |
 | 7869 | 同上，但 rc2 上的 **6 类**旧值 | `docs/21-device-evidence.md §21.2` 三轮真机记录（2026-11-17） |
 
-> **注意**：7900 是推荐算法输出，**不是固定锚点**；目录价格或权重变动会改变它。答辩时以 App 实测为准，不要把它当常量。
+> **注意**：12069 是推荐算法输出，**不是固定锚点**；目录价格或权重变动会改变它。答辩时以 App 实测为准，不要把它当常量。
 > 正式包（11-27）已在 DBR-W10 上重跑九步（11-28，`qa/screenshots/final-*.png`）；Step 1 的 12000 档在正式包上的实测值以界面为准，不再写死具体金额。
 
 ---
@@ -61,7 +61,7 @@ requiredW = ceil( (cpu.tdpW + gpu.tdpW + 100) × 1.2 )
 |---|---|---|
 | 公式 | 见左 | `docs/03-rules.md §3.7`（冻结） |
 | 示例 | (105 + 285 + 100) × 1.2 = 588 → 750W 通过，550W 冲突 | `docs/03 §3.7`；fixture `fx_psu_power_conflict` |
-| `+100` / `×1.2` | 固定余量 / 20% 余量 | 常量，改它走契约变更 |
+| `-1200` / `×1.2` | 固定余量 / 20% 余量 | 常量，改它走契约变更 |
 
 ---
 
@@ -81,8 +81,8 @@ requiredW = ceil( (cpu.tdpW + gpu.tdpW + 100) × 1.2 )
 |---|---|---|---|
 | 15 / 60 / 76 / 18 / 12 | 规则 / 矩阵 / 状态机 / 不变量 / 变异 | 王嘉瑞 / 杨壹硕 | `assets/rules`、`tools/check-matrix.mjs` |
 | 30 | 目录记录数 | 刘喆 / 陈思言 | `catalogue-app.json` |
-| 7800 / 7900 | 演示锚点 | 王嘉瑞 | fixture `fx_suggestion_300_plus_100` |
-| 7900 | 推荐示例（8 类） | 黄奕维 / 陈思言 | main 算法实测（#185），真机待最终包重跑 |
+| 13269 / 12069 | 演示锚点 | 王嘉瑞 | fixture `fx_suggestion_300_plus_100` |
+| 11414 | 推荐示例（8 类，12000 档） | 黄奕维 / 陈思言 | main 算法实测（#185），真机待最终包重跑 |
 | 337 / 320 | 3D + 冲突锚点 | 阮立坤 / 陈思言 | `catalogue-app.json` + fixture |
 | 588 / 750 / 550 | 电源规则 | 王嘉瑞 | `docs/03 §3.7` + fixture |
 | 2026-11-04 / 2026.11 | 价格快照 | 陈思言 | `catalogue-app.json` + `SOURCES.md` |

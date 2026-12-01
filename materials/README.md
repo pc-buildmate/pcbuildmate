@@ -52,7 +52,7 @@
 | C1 | 提案 D6 含 “indicative performance band” | 已裁掉（`docs/11-adr/0002`，范围外） | 讲稿/PPT 删掉该词，或改成「可比较的字段」 |
 | C2 | 提案 “Why Android” 列举相机/AR/推送 | 范围外（`docs/09 §9.1`） | 讲成「平台可能性」，明确首版不做 |
 | C3 | 提案 “duplicate a build” | 首版无独立 Intent（TBD-3） | 统一说「另存为一份配置」 |
-| C4 | 讲稿 Slide 16：7800 → 7900、BIOS 未验证 | 与 fixture `fx_suggestion_300_plus_100` 一致 | 保持，这是最佳演示锚点 |
+| C4 | 讲稿 Slide 16：13269 → 12069、BIOS 未验证 | 与 fixture `fx_suggestion_300_plus_100` 一致 | 保持，这是最佳演示锚点 |
 | C5 | Q&A Q16：「界面是概念原型」 | 与 `isDemo` 隔离一致 | 保持；演示前确认屏幕有「演示数据」标识 |
 
 ## 其他差异
