@@ -31,12 +31,12 @@ import pcbuildmate.feature.workspace.WorkspaceViewModel
  * 走一遍答辩脚本的完整用户旅程，把答辩要念的数字钉在生产代码路径上。
  *
  * 覆盖（按 docs/defense/DEMO.md 的九步）：
- *   预算推荐 → 载入演示配置 → 保存 A → 检查（52 分 / 337>320 BLOCKER / BIOS 未验证）
+ *   预算推荐 → 载入演示配置 → 保存 A → 检查（67 分 / 337>320 BLOCKER / BIOS 未验证）
  *   → 选冲突 → 替换候选（300mm -1200）→ 预览（12069）→ 应用并重检 → 保存 B
  *   → 比较 A/B → 编辑导致诊断过期 → 数量策略拒绝 → Undo。
  *
  * 与 `RecommendationIntegrationTest` 的区别：那个只断言"性质"，本测试断言
- * 答辩脚本里出现的**具体数字**（演示 13269 / 替换后 12069 / 52 / -1200），防止
+ * 答辩脚本里出现的**具体数字**（演示 13269 / 替换后 12069 / 67 / -1200），防止
  * 数据和讲稿脱节。数字变了这里会红，提醒先改 `Defense_Numbers_To_Confirm.md`。
  */
 class DemoJourneyEndToEndTest {
@@ -88,21 +88,21 @@ class DemoJourneyEndToEndTest {
         assertEquals(1, vm.uiState.value.savedBuilds.size)
         assertTrue(vm.uiState.value.isSaved)
 
-        // ---- 3. 检查：CONFLICT / HIGH / 52 分；1 BLOCKER + 1 MAJOR + BIOS 未验证
+        // ---- 3. 检查：CONFLICT / HIGH / 67 分；1 BLOCKER + BIOS 未验证（#254 后 thickness 假冲突已消）
         vm.onIntent(WorkspaceIntent.StartCheck)
         val diag = assertNotNull(vm.uiState.value.currentDiagnosis)
         assertEquals(OverallStatus.CONFLICT, diag.overall)
         assertEquals(RiskLevel.HIGH, diag.riskLevel)
-        assertEquals(52, diag.score, "100 - 30(BLOCKER) - 15(MAJOR) - 3(1 未验证)")
+        assertEquals(67, diag.score, "100 - 30(BLOCKER) - 3(1 未验证)；#254 后只剩 length BLOCKER + BIOS 未验证")
 
         val conflicts = diag.outcomes.filterIsInstance<RuleOutcome.Conflict>()
         val length = conflicts.single { it.ruleId == "GPU_CASE_LENGTH" }
         assertEquals(Severity.BLOCKER, length.severity)
         assertEquals("337", length.leftValue)
         assertEquals("320", length.rightValue)
-
-        val thickness = conflicts.single { it.ruleId == "GPU_CASE_THICKNESS" }
-        assertEquals(Severity.MAJOR, thickness.severity)
+        // #254：case-demo-320 限厚 60→142mm（官方 7 槽 ATX），337 的 61mm 不再超限厚，
+        // GPU_CASE_THICKNESS 假冲突消除，conflicts 里只剩 length 这一条。
+        assertEquals(1, conflicts.size, "只剩 GPU_CASE_LENGTH 一个 BLOCKER")
 
         val unverified = diag.outcomes.filterIsInstance<RuleOutcome.Unverified>()
         assertTrue(unverified.any { it.ruleId == "CPU_MB_BIOS_SUPPORT" }, "BIOS 未验证必须保留")
