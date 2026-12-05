@@ -40,9 +40,11 @@ wait_text(){ # 等某个文本出现，最多 10 s
   echo "!! 等待超时: $1" >&2; exit 1
 }
 
-"$ADB" shell am force-stop "$PKG"
-"$ADB" shell pm clear "$PKG" >/dev/null
-"$ADB" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+if [ "${SKIP_LAUNCH:-0}" != "1" ]; then
+  "$ADB" shell am force-stop "$PKG"
+  "$ADB" shell pm clear "$PKG" >/dev/null
+  "$ADB" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+fi
 wait_text '^生成配置$'
 
 # 1 Entry：12,000 预算 → 推荐 → 返回 → 演示配置
