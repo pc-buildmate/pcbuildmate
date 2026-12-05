@@ -64,7 +64,11 @@
 
 ---
 
-## Section 3 · Key features and live demo — 黄奕维 (4:10–9:50)
+## Section 3a · Key features and demo steps 1–4 — 黄奕维 (4:10–6:25)
+
+> At the end: "Liu Zhe will take you through the replacement and the data behind it."
+
+## Section 3b · Demo steps 5–9 — 刘喆 (6:25–9:50)
 
 **S10 · Cover (5 s)** — "Let me show you what that looks like on a device."
 

@@ -17,7 +17,7 @@
 |---|---|---|---|
 | 0:00–2:40 | 陈思言 | 讲"每件都好也可能装不上"，别念规则清单 | "…so what should the app actually promise?" |
 | 2:25–4:10 | 王嘉瑞 | 三条原则各给一句"为什么" | "Let me show you what that looks like on a device." |
-| 4:15–9:50 | 黄奕维 | 九步演示（下方卡片） | "…which raises the question of how it is built." |
+| 4:15–6:25 | 黄奕维 | 九步演示（下方卡片） | "…which raises the question of how it is built." |
 | 9:55–11:10 | 阮立坤 | 14 模块 + 为什么是尺寸可视化 | "Can you trust any of this?" |
 | 11:10–12:35 | 杨壹硕 | 四道门 + **这套东西证明不了什么** | "So what do we still not have?" |
 | 12:35–13:00 | 杨壹硕 | 边界、下一步、收尾句 | "Thank you — questions welcome." |
@@ -32,7 +32,7 @@
 2. 工作区 → **"337 millimetres card, 320 millimetre case, on one screen."**
 3. 保存 A → **"A is the baseline."**
 4. 检查 → 指 BIOS 那一行，停一秒
-   > "Score 52 — one blocker (length), one major (thickness), one unverified (BIOS); unverified is not a pass."
+   > "Score 52; the length is a blocker; and the BIOS row is unverified — unverified is not a pass."
 5. 看看能换成什么 → **"Rank one: 300 millimetres, minus 1200."**
 6. 预览 → **"12,069 — and the current revision has not changed."**
 7. 应用并全量重检 → **"One fixed conflict does not mean the build is compatible."**
