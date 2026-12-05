@@ -19,11 +19,11 @@
 | Clock | Who | What | Handoff line into next |
 |---|---|---|---|
 | 0:00–2:40 | 陈思言 | Problem: parts are individually fine, together they are not; evidence is scattered | "…so what should the app actually promise?" |
-| 2:40–4:45 | 王嘉瑞 | Three principles: evidence before conclusion, diagnosis belongs to a revision, replace then recheck | "Let me show you what that looks like on a device." |
-| 4:45–11:20 | 黄奕维 | **Live demo, nine steps** (below) | "…and that is why the next slide is about how it is built." |
-| 11:20–12:50 | 阮立坤 | 14 modules, frozen contracts, why a clearance view and not 3D assembly | "Which raises the question: can you trust any of this?" |
-| 12:50–14:10 | 杨壹硕 | Four gates, then what none of it proves | "So what do we still not have?" |
-| 14:10–15:00 | 杨壹硕 | Limits, next steps, closing line | "Thank you — questions welcome." |
+| 2:25–4:10 | 王嘉瑞 | Three principles: evidence before conclusion, diagnosis belongs to a revision, replace then recheck | "Let me show you what that looks like on a device." |
+| 4:15–9:50 | 黄奕维 | **Live demo, nine steps** (below) | "…and that is why the next slide is about how it is built." |
+| 9:55–11:10 | 阮立坤 | 14 modules, frozen contracts, why a clearance view and not 3D assembly | "Which raises the question: can you trust any of this?" |
+| 11:10–12:35 | 杨壹硕 | Four gates, then what none of it proves | "So what do we still not have?" |
+| 12:35–13:00 | 杨壹硕 | Limits, next steps, closing line | "Thank you — questions welcome." |
 
 ## Demo cue card (nine steps, say the bold part)
 

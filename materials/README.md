@@ -19,7 +19,8 @@
 
 | 文件 | 内容 | 状态 |
 |---|---|---|
-| [source/Defense_Deck.pptx](source/Defense_Deck.pptx) | 30 页英文 PPT（25 计时 + 5 附录），演讲者备注含英文口播 + 中文排练提示 | 可用骨架，配图/措辞待各 owner 微调 |
+| [source/Defense_Deck.pptx](source/Defense_Deck.pptx) | 30 页英文 PPT（陈述 **13:00** + 2 分钟 Q&A；25 计时 + 5 附录），备注含英文口播 + 中文排练提示 | 可答辩（`check-deck` 通过） |
+| [source/Demo_60s.mp4](source/Demo_60s.mp4) | **1 分钟演示视频**（课程要求）：8 个九步截图串成，720p、60 s | 可用；如需真机录屏可后续替换 |
 | [source/Defense_PPT_Outline.md](source/Defense_PPT_Outline.md) | 逐页大纲、时间与讲者、附录触发问题 | 与 PPT 同步 |
 | [source/Defense_Script_TestEvidence_EN.md](source/Defense_Script_TestEvidence_EN.md) | 测试证据与收尾两段的逐字稿 | 已定稿（本人负责段） |
 | [source/Defense_Script_Sections_1-4_EN.md](source/Defense_Script_Sections_1-4_EN.md) | 其余四段的逐字稿**草稿** | 待 owner 修订 |
@@ -40,7 +41,7 @@
 - **数字**：先改 `Defense_Numbers_To_Confirm.md` 的状态，再改文案；不要只改一处。
 - **截图**：只用 `qa/screenshots/` 里的图（同一批真机证据），不要混入自制示意图。
 - **改完 deck 先跑一次自检**：`node materials/tools/check-deck.mjs`
-  （30 页、页脚「N / 30」、备注里的 ⏱ 时间轴不重叠且收在 15:00、附录 D 的
+  （30 页、页脚「N / 30」、备注里的 ⏱ 时间轴不重叠且收在 13:00（另有 2 分钟 Q&A）、附录 D 的
   「N records / M fields」与 `assets/catalogue` 实际一致；插删页后最容易漏的就是这几处）。
   失败会点名是哪一页、哪一项，改 PPT 即可，不用手改脚本。
 

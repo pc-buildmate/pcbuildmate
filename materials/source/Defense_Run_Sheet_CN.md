@@ -16,11 +16,11 @@
 | 时间 | 谁 | 中文提示 | 交接句（英文） |
 |---|---|---|---|
 | 0:00–2:40 | 陈思言 | 讲"每件都好也可能装不上"，别念规则清单 | "…so what should the app actually promise?" |
-| 2:40–4:45 | 王嘉瑞 | 三条原则各给一句"为什么" | "Let me show you what that looks like on a device." |
-| 4:45–11:20 | 黄奕维 | 九步演示（下方卡片） | "…which raises the question of how it is built." |
-| 11:20–12:50 | 阮立坤 | 14 模块 + 为什么是尺寸可视化 | "Can you trust any of this?" |
-| 12:50–14:10 | 杨壹硕 | 四道门 + **这套东西证明不了什么** | "So what do we still not have?" |
-| 14:10–15:00 | 杨壹硕 | 边界、下一步、收尾句 | "Thank you — questions welcome." |
+| 2:25–4:10 | 王嘉瑞 | 三条原则各给一句"为什么" | "Let me show you what that looks like on a device." |
+| 4:15–9:50 | 黄奕维 | 九步演示（下方卡片） | "…which raises the question of how it is built." |
+| 9:55–11:10 | 阮立坤 | 14 模块 + 为什么是尺寸可视化 | "Can you trust any of this?" |
+| 11:10–12:35 | 杨壹硕 | 四道门 + **这套东西证明不了什么** | "So what do we still not have?" |
+| 12:35–13:00 | 杨壹硕 | 边界、下一步、收尾句 | "Thank you — questions welcome." |
 
 ## 九步口播卡（你点什么 → 念什么）
 

@@ -9,7 +9,7 @@
  *   1. 页数 = 30；
  *   2. 第 2 页起每页页脚 = 「N / 30」，首页没有页脚；
  *   3. 正文页（3–25 中有备注的）备注必须有 ⏱ 起止 + 中文提示；附录页（26–30）不能有 ⏱；
- *   4. ⏱ 时间轴不重叠、递增，最后一页收在 15:00；正文页之间的空档只允许出现在无备注的分节页上；
+ *   4. ⏱ 时间轴不重叠、递增，最后一页收在 13:00（陈述；另有 2 分钟 Q&A）；正文页之间的空档只允许出现在无备注的分节页上；
  *   5. 附录 D 的「N records / M fields」与 assets/catalogue 实际一致
  *      （数字从目录动态读取后比对，脚本本身不维护期望值）。
  *
@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SLIDES = 30;
-const BUDGET_SECONDS = 15 * 60;
+const BUDGET_SECONDS = 13 * 60;
 const APPENDIX_FROM = 26;
 
 function openZip(file) {
@@ -119,7 +119,7 @@ export function checkDeck(file) {
   if (timed.length) {
     const last = timed[timed.length - 1];
     if (last.to !== BUDGET_SECONDS) {
-      problems.push(`时间轴收在 ${clock(last.to)}，预算 15:00（${clock(BUDGET_SECONDS)}）`);
+      problems.push(`时间轴收在 ${clock(last.to)}，预算 13:00（${clock(BUDGET_SECONDS)}）`);
     }
     if (timed[0].from > 60) problems.push(`第一个计时点 ${clock(timed[0].from)} 太晚，开场应在 1 分钟内进入正文`);
   }
@@ -162,7 +162,7 @@ function main() {
     console.error("  修法：改 Defense_Deck.pptx 的页脚/备注，或同步 materials/README 的页码口径。");
     process.exit(1);
   }
-  console.log(`[deck] OK — ${SLIDES} 页、页脚齐全、时间轴收在 15:00、附录 D 数字与目录一致。`);
+  console.log(`[deck] OK — ${SLIDES} 页、页脚齐全、时间轴收在 13:00、附录 D 数字与目录一致。`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
