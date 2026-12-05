@@ -1,16 +1,16 @@
-# Defense · PPT Outline (English, 25 slides / 15 min)
+# Defense · PPT Outline (English, 30 slides incl. 5 appendix / 13:00)
 
-> Owner: @yys1yys2yys (DEFENSE-01). Base: `docs/defense/DEMO.md` (9-step device demo) and
-> `docs/19-test-evidence.md` (evidence chain). Numbers marked `[confirm: owner]` must be
-> reconciled with that owner before the 11/22 checkpoint.
+> Owner: @yys1yys2yys (DEFENSE-01). **Current**, matching the deck and `Defense_Script_EN.md`.
+> Base: `docs/defense/DEMO.md` (9-step device demo) and `docs/19-test-evidence.md` (evidence chain).
+> All numbers are locked in `Defense_Numbers_To_Confirm.md`; do not re-introduce `[confirm: owner]` rows.
 >
-> The old 10-13 script (`PC_Buildmate_15min_Speaker_Script.md`) still frames the app as a
-> concept prototype and has no 3D preview, no quantity policy and no test-evidence story.
-> This outline replaces those parts; the rest of its wording can be reused.
+> The old 10-13 script (`PC_Buildmate_15min_Speaker_Script.md`) is superseded (marked at its top)
+> and must not be sent to the group. Use `Defense_Script_EN.md` for spoken text.
 
-**Deck skeleton**: [Defense_Deck.pptx](Defense_Deck.pptx) — 25 slides, 16:9, English titles and bullets,
-speaker notes carrying the English paragraph to say, plus a one-line Chinese rehearsal hint (中文提示) on each content slide. It is a skeleton to fill in, not a finished
-design: images, screenshots (from `qa/screenshots/`) and the owners' own wording still have to go in.
+**Deck**: [Defense_Deck.pptx](Defense_Deck.pptx) — **30 slides** (25 content + 5 appendix A1–D), 16:9,
+English titles and bullets; speaker notes carry the English paragraph to say, a one-line Chinese
+rehearsal hint (中文提示) and a ⏱ clock. Screenshots from `qa/screenshots/` are already placed;
+use this outline to edit wording, not to rebuild the deck.
 
 ## Timing and speakers
 
@@ -121,7 +121,7 @@ adapters, then feature freeze on 11/28.
 
 ---
 
-## Appendix (not counted in the 15 minutes)
+## Appendix (not counted in the 13 minutes)
 
 | Slide | Content | When to jump |
 |---|---|---|
