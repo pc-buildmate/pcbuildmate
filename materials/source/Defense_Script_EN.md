@@ -195,9 +195,9 @@
 # Section 6 · 杨壹硕 — 下一步与收尾 (12:35–13:00)
 
 **S24 · Next steps (10 s)**
-> "The signed release shipped on 27 November with a verified checksum, so what we demonstrate is what
-> you can install. Four device runs are recorded, 13,269 to 12,069 each time. Next: more component data
-> from official store pages. Features froze on 28 November."
+> "The signed build is published as v1.0.0-defense-rc3 on 5 December with a verified checksum, so what
+> we demonstrate is what you can install. The nine-step anchors on the tablet are 13,269 to 12,069.
+> Next: more component data from official store pages. Features froze on 28 November."
 
 （中文提示：不承诺实时价格或更多功能。）
 

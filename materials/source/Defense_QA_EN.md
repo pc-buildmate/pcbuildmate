@@ -92,20 +92,20 @@ first-time builders get wrong, and it is the part we would validate first with r
 **Q15. How do you measure success?**
 By things that can be checked: the 60 rule cells, 76 state-machine cells and 18 invariants generated from
 real test output; 12 mutations killed in CI; the oracle agreeing with the production engine; and the
-nine-step demo running three times on a device with identical numbers. Not by accuracy percentages or
+nine-step demo run five times on a device; the 12-05 run uses the current anchors 13,269 → 12,069. Not by accuracy percentages or
 user counts.
-中文要点：用可检查的证据衡量（矩阵/变异/oracle/真机三次），不用准确率或用户数。
+中文要点：用可检查的证据衡量（矩阵/变异/oracle/真机五次），不用准确率或用户数。
 
 **Q16. Is the interface a working app, and what is implemented?**
 It is a working app: budget entry and recommendation, workspace editing, compatibility check with three
 evidence states, replacement preview and recheck, saved builds in Room, comparison, and a 3D clearance
-view. Interface copy and accessibility are still being polished [confirm: 阮立坤].
+view. The interface is feature-frozen; accessibility is the area we would improve with more time.
 中文要点：是可运行的应用；列功能，别用“原型”这个词。
 
 **Q17. Can you finish all six features in the course?**
-The six features are implemented and frozen on 11/28; what remains is release signing, defence material
-and data accuracy. If something slips, the 3D view is the first thing we cut — it is a visual aid, not a
-rule.
+The six features are implemented and frozen on 11/28; the signed build is published (v1.0.0-defense-rc3,
+5 December). What remains is defence material and data accuracy. If something slips, the 3D view is the
+first thing we cut — it is a visual aid, not a rule.
 中文要点：六项已实现，11/28 冻结；真要砍先砍 3D。
 
 **Q18. Who owns what, and how do you integrate?**

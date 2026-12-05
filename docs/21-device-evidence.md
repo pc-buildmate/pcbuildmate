@@ -151,6 +151,32 @@ adb wait-for-device
 
 > 一条命令复现上面六项的机器可判定部分：`bash qa/verify-release.sh <apk> <sha256 文件或值> [<期望 versionName>]`（sha256 / 签名 / 权限 / ABI / 包名 / 版本号，任一不符返回非零）；安装与离线启动需要设备。
 
+### 答辩构建 `v1.0.0-defense-rc3`（2026-12-05，答辩用）
+
+11-27 正式包是旧价目录，且在 #226 的 ANR 修复之前（12000 档会卡）。12-02 从 main 重打的包只装到了真机，
+没有发布附件/校验和；为了答辩时「演示的就是能装的那个包」，2026-12-05 用当前 main（`a51c38b`）重签了一个
+**同 `versionName`** 的答辩构建，tag 为 `v1.0.0-defense-rc3`（正式 tag 必须与 versionName 完全相同，#105；
+`-rcN` 是允许的后缀）。
+
+- Release：[`v1.0.0-defense-rc3`](https://github.com/pc-buildmate/pcbuildmate/releases/tag/v1.0.0-defense-rc3)（published 2026-12-05T06:20Z）
+- 附件：`PC-Buildmate-v1.0.0-defense-rc3.apk`，**23,589,968 B**，
+  sha256 `c764c1b29ce264df17bc3a1408cb89baa293531c63273132d2d317bba939e3db`
+- 版本：`versionName = 1.0.0-defense`、`versionCode = 1`、`minSdk = 31`、`targetSdk = 37`、`package = io.github.pcbuildmate`
+- 目录：**31 条 / 176 字段**（当前价，含 `case-demo-l216`）
+
+| 检查 | 结果（2026-12-05，`qa/verify-release.sh` + 本地解包） |
+|---|---|
+| sha256 | ✅ `c764c1b2…939e3db`，与 Release 的 `.sha256` 逐字节一致 |
+| 签名 | ✅ `CN=PC Buildmate, OU=EE5415, O=CityU`（与 11-27 包同一证书） |
+| 权限 | ✅ 无 `INTERNET` / 相机 / 定位 / 推送 |
+| ABI | ✅ **仅** `arm64-v8a` |
+| 包名 / 版本 | ✅ `io.github.pcbuildmate` / `1.0.0-defense` |
+| 目录快照 | ✅ 31 条 / 176 字段 |
+
+> 真机：12-05 的九步录屏（`materials/source/Demo_60s.mp4`）是在当天的 debug 构建上完成的，
+> 锚点 13,269 → 12,069；**rc3 签名包还没装到平板上**。平板连上后先 `adb install -r` 这个包，
+> 再跑 `qa/drive-demo.sh` 复跑九步，本节再补一行真机结果。
+
 ---
 
 ## 21.4 失败与 issue

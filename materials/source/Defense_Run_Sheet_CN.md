@@ -15,17 +15,18 @@
 
 | 时间 | 谁 | 中文提示 | 交接句（英文） |
 |---|---|---|---|
-| 0:00–2:40 | 陈思言 | 讲"每件都好也可能装不上"，别念规则清单 | "…so what should the app actually promise?" |
-| 2:25–4:10 | 王嘉瑞 | 三条原则各给一句"为什么" | "Let me show you what that looks like on a device." |
-| 4:15–6:25 | 黄奕维 | 九步演示（下方卡片） | "…which raises the question of how it is built." |
-| 9:55–11:10 | 阮立坤 | 14 模块 + 为什么是尺寸可视化 | "Can you trust any of this?" |
+| 0:00–2:20 | 陈思言 | 讲"每件都好也可能装不上"，别念规则清单 | "…and that is why the app promises something narrower than it first seems." |
+| 2:20–4:10 | 王嘉瑞 | 三条原则各给一句"为什么" | "Let me show you what that looks like on a device." |
+| 4:10–6:25 | 黄奕维 | demo 第 1–4 步（下方卡片） | "Liu Zhe will take you through the replacement and the data behind it." |
+| 6:25–9:50 | 刘喆 | demo 第 5–9 步 + 候选/数据口径 | "…which raises the question of how it is built." |
+| 9:50–11:10 | 阮立坤 | 14 模块 + 为什么是尺寸可视化 | "All of that is only useful if you can trust it." |
 | 11:10–12:35 | 杨壹硕 | 四道门 + **这套东西证明不了什么** | "So what do we still not have?" |
 | 12:35–13:00 | 杨壹硕 | 边界、下一步、收尾句 | "Thank you — questions welcome." |
 
 ## 九步口播卡（你点什么 → 念什么）
 
-> 排练口径：在 **rc2** 包上排练时屏幕是 **6 类 / ¥7,869**；最终发布包才是 **8 类 / ¥13,269**。
-> 若在小包上看到 7869，不是 App 坏了，是包旧了。
+> 口径：答辩用 **`v1.0.0-defense-rc3`（12-05）**，屏幕是 **8 类 / ¥13,269 → ¥12,069**。
+> 若看到 6 类 / ¥7,869，说明装的是旧的 rc2 包，先换包再上台。
 
 1. Entry：12000 / 游戏 → **生成配置** → **载入演示配置**
    > "Eight categories, case and cooler included, within the 12,000 budget. Our anchor build is 13,269."
@@ -45,7 +46,7 @@
 
 ## 数字（必须准）
 
-能说：15 条规则 · 60/76/18 格 · 12/12 变异 · Room 8/8 · 真机 3 次 · **13269 → 12069** · **52** · arm64-only、无网络权限。
+能说：15 条规则 · 60/76/18 格 · 12/12 变异 · Room 8/8 · 真机 5 次（新锚点 13269 → 12069 已录屏）· **52** · arm64-only、无网络权限。
 
 不能说：保证兼容 · 实时/最低价 · 最优配置 · AI/机器学习 · 准确率/用户数 · FPS/跑分/性能分档。
 
