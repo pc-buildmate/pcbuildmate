@@ -114,7 +114,7 @@ values are standard-layout references, not vendor-verified), UI accessibility, a
 **Slide 23 — Known limits.** Static catalogue with dated reference prices; x16 slot position recorded
 for all six boards, as standard-layout references rather than vendor-verified values; no real-device automation of gestures.
 
-**Slide 24 — Next steps.** Signed build `v1.0.0-defense-rc3` (12-05) with a verified checksum, nine-step run on the tablet 13,269 → 12,069, official-store price
+**Slide 24 — Next steps.** Signed build `v1.0.0-defense-rc3` (12-05) with a verified checksum, nine-step run on rc3 13,269 → 12,069 (9/9), official-store price
 adapters, then feature freeze on 11/28.
 
 **Slide 25 — Closing.** "The weakest evidence decides the conclusion." Thank you; invite questions.

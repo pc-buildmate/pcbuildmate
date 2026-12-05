@@ -83,7 +83,7 @@ requiredW = ceil( (cpu.tdpW + gpu.tdpW + 100) × 1.2 )
 | 15 / 60 / 76 / 18 / 12 | 规则 / 矩阵 / 状态机 / 不变量 / 变异 | 王嘉瑞 / 杨壹硕 | `assets/rules`、`tools/check-matrix.mjs` |
 | 31 | 目录记录数 | 刘喆 / 陈思言 | `catalogue-app.json` |
 | 13269 / 12069 | 演示锚点 | 王嘉瑞 | fixture `fx_suggestion_300_plus_100` |
-| 11414 | 推荐示例（8 类，12000 档） | 黄奕维 / 陈思言 | 答辩构建（12-05）平板实测；rc3 签名包待复跑 |
+| 11414 | 推荐示例（8 类，12000 档） | 黄奕维 / 陈思言 | 答辩构建（12-05）平板实测；rc3 签名包九步 9/9（12-05） |
 | 337 / 320 | 3D + 冲突锚点 | 阮立坤 / 陈思言 | `catalogue-app.json` + fixture |
 | 588 / 750 / 550 | 电源规则 | 王嘉瑞 | `docs/03 §3.7` + fixture |
 | 2026-11-04 / 2026.11 | 价格快照 | 陈思言 | `catalogue-app.json` + `SOURCES.md` |
