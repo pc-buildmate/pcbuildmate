@@ -2,8 +2,8 @@
 
 > Day plan for the 13-minute defence. Numbers are the confirmed ones in
 > [Defense_Numbers_To_Confirm.md](Defense_Numbers_To_Confirm.md).
-> Demo steps: `docs/defense/DEMO.md`. Device run has been rehearsed three times
-> (`docs/21 §21.2`).
+> Demo steps: `docs/defense/DEMO.md`. The nine steps have five recorded device runs
+> (`docs/21 §21.2`); the defence build is `v1.0.0-defense-rc3` (12-05).
 
 ## Before going on stage (T-10 min)
 
@@ -18,17 +18,18 @@
 
 | Clock | Who | What | Handoff line into next |
 |---|---|---|---|
-| 0:00–2:40 | 陈思言 | Problem: parts are individually fine, together they are not; evidence is scattered | "…so what should the app actually promise?" |
-| 2:25–4:10 | 王嘉瑞 | Three principles: evidence before conclusion, diagnosis belongs to a revision, replace then recheck | "Let me show you what that looks like on a device." |
-| 4:15–6:25 | 黄奕维 | **Live demo, nine steps** (below) | "…and that is why the next slide is about how it is built." |
-| 9:55–11:10 | 阮立坤 | 14 modules, frozen contracts, why a clearance view and not 3D assembly | "Which raises the question: can you trust any of this?" |
+| 0:00–2:20 | 陈思言 | Problem: parts are individually fine, together they are not; evidence is scattered | "…and that is why the app promises something narrower than it first seems." |
+| 2:20–4:10 | 王嘉瑞 | Three principles: evidence before conclusion, diagnosis belongs to a revision, replace then recheck | "Let me show you what that looks like on a device." |
+| 4:10–6:25 | 黄奕维 | **Live demo, steps 1–4** (below) | "Liu Zhe will take you through the replacement and the data behind it." |
+| 6:25–9:50 | 刘喆 | **Demo steps 5–9 + candidate data** (below) | "…which raises the question of how it is built." |
+| 9:50–11:10 | 阮立坤 | 14 modules, frozen contracts, why a clearance view and not 3D assembly | "All of that is only useful if you can trust it." |
 | 11:10–12:35 | 杨壹硕 | Four gates, then what none of it proves | "So what do we still not have?" |
 | 12:35–13:00 | 杨壹硕 | Limits, next steps, closing line | "Thank you — questions welcome." |
 
 ## Demo cue card (nine steps, say the bold part)
 
-> 排练口径：在 **rc2** 包上排练时屏幕是 **6 类 / ¥7,869**；最终发布包才是 **8 类 / ¥13,269**。
-> 若在小包上看到 7869，不是 App 坏了，是包旧了。
+> Defence build: **`v1.0.0-defense-rc3` (12-05)** — 8 categories, **¥13,269 → ¥12,069**.
+> If you see 6 categories / ¥7,869, the tablet still has the old rc2 package — replace it before going on stage.
 
 1. Entry · 12000 / 游戏 → **"eight categories, case and cooler included, within the 12,000 budget"** → load demo **"anchor build: 13,269"**
 2. Workspace · **"337 mm card, 320 mm case, on one screen"**
