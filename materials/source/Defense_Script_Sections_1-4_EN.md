@@ -6,7 +6,7 @@
 
 ---
 
-## Section 1 · Problem and motivation — 陈思言 (0:00–2:40)
+## Section 1 · Problem and motivation — 陈思言 (0:00–2:20)
 
 **S1 · Title (20 s)**
 > "Good morning. We are PC Buildmate. We help someone planning a custom PC check whether the parts
@@ -41,7 +41,7 @@
 
 ---
 
-## Section 2 · Vision and principles — 王嘉瑞 (2:40–4:45)
+## Section 2 · Vision and principles — 王嘉瑞 (2:20–4:10)
 
 **S7 · Cover (5 s)** — "So what does the app promise?"
 
@@ -64,7 +64,7 @@
 
 ---
 
-## Section 3 · Key features and live demo — 黄奕维 (4:45–11:20)
+## Section 3 · Key features and live demo — 黄奕维 (4:10–9:50)
 
 **S10 · Cover (5 s)** — "Let me show you what that looks like on a device."
 
@@ -104,7 +104,7 @@
 
 ---
 
-## Section 4 · Architecture and UI — 阮立坤 (11:20–12:50)
+## Section 4 · Architecture and UI — 阮立坤 (9:50–11:10)
 
 **S17 · Cover (5 s)** — "Which raises the question: how is this built?"
 
