@@ -79,7 +79,7 @@ fields compared.
 
 **Slide 15 — Step 8.5: 3D clearance view (optional, cut first if time runs short).**
 Boxes express size and clearance, not product appearance; missing height is estimated and
-labelled. [confirm: 阮立坤 for the current estimated constants]
+labelled. The estimated constants and their flags are documented in `docs/18 §18.8`.
 
 **Slide 16 — Step 9: persistence.** "Continue last build" after a process kill; diagnosis must be
 re-run because it belongs to a revision.
@@ -92,7 +92,7 @@ re-run because it belongs to a revision.
 contracts; app is the only module that assembles everything. CI enforces the dependency matrix.
 
 **Slide 19 — The 3D view in context.** Why a clearance view and not assembly: read-only, fixed
-orbit camera, no GL dependency, offline. [confirm: 阮立坤 for screenshot and §18.8 items]
+orbit camera, no GL dependency, offline. The screenshot is in the deck; estimated items are listed in `docs/18 §18.8`.
 
 ## 5 · Test evidence and boundaries (杨壹硕)
 
@@ -114,7 +114,7 @@ values are standard-layout references, not vendor-verified), UI accessibility, a
 **Slide 23 — Known limits.** Static catalogue with dated reference prices; x16 slot position recorded
 for all six boards, as standard-layout references rather than vendor-verified values; no real-device automation of gestures.
 
-**Slide 24 — Next steps.** Signed build `v1.0.0-defense-rc3` (12-05) with a verified checksum, nine-step anchors on the tablet 13,269 → 12,069, official-store price
+**Slide 24 — Next steps.** Signed build `v1.0.0-defense-rc3` (12-05) with a verified checksum, nine-step run on the tablet 13,269 → 12,069, official-store price
 adapters, then feature freeze on 11/28.
 
 **Slide 25 — Closing.** "The weakest evidence decides the conclusion." Thank you; invite questions.
