@@ -17,14 +17,14 @@
 
 | componentId | 价格 | 说明 |
 |---|---:|---|
-| `cpu-demo-7600x` | 1500 | AMD Ryzen 5 7600X |
-| `mb-demo-b650` | 900 | ASUS TUF GAMING B650-PLUS WIFI |
-| `mem-demo-ddr5-32` | 500 | Kingston FURY Beast 32GB DDR5 |
-| `storage-demo-nvme` | 200 | Samsung 990 EVO 1TB |
-| `gpu-demo-337` | 3400 | MSI RTX 4070 Ti GAMING X TRIO 12G（337mm） |
-| `psu-demo-750` | 600 | Seasonic FOCUS GX-750 |
-| `case-demo-320` | 400 | COUGAR Airface Pure Pro（320mm） |
-| `cooler-demo-160` | 300 | Thermalright PA120 |
+| `cpu-demo-7600x` | 999 | AMD Ryzen 5 7600X |
+| `mb-demo-b650` | 1699 | ASUS TUF GAMING B650-PLUS WIFI |
+| `mem-demo-ddr5-32` | 3599 | Kingston FURY Beast 32GB DDR5 |
+| `storage-demo-nvme` | 699 | Samsung 990 EVO 1TB |
+| `gpu-demo-337` | 4700 | MSI RTX 4070 Ti GAMING X TRIO 12G（337mm） |
+| `psu-demo-750` | 783 | Seasonic FOCUS GX-750 |
+| `case-demo-320` | 570 | COUGAR Airface Pure Pro（320mm） |
+| `cooler-demo-160` | 220 | Thermalright PA120 |
 | **合计** | **13269** | |
 
 ---
@@ -61,7 +61,7 @@ requiredW = ceil( (cpu.tdpW + gpu.tdpW + 100) × 1.2 )
 |---|---|---|
 | 公式 | 见左 | `docs/03-rules.md §3.7`（冻结） |
 | 示例 | (105 + 285 + 100) × 1.2 = 588 → 750W 通过，550W 冲突 | `docs/03 §3.7`；fixture `fx_psu_power_conflict` |
-| `-1200` / `×1.2` | 固定余量 / 20% 余量 | 常量，改它走契约变更 |
+| `+100` / `×1.2` | 固定余量 / 20% 余量 | 常量，改它走契约变更 |
 
 ---
 
@@ -71,7 +71,7 @@ requiredW = ceil( (cpu.tdpW + gpu.tdpW + 100) × 1.2 )
 |---|---|---|
 | **2026-11-04** | 价格快照日期（`priceDate`） | `catalogue-app.json` header；`assets/catalogue/SOURCES.md` |
 | **2026.11** | 目录版本（`catalogueVersion`） | 同上 |
-| **30** | 目录记录数（26 active + 4 demo anchors） | `catalogue-app.json`；`docs/20-catalogue-audit.md` |
+| **31** | 目录记录数（26 active + 5 overlay） | `catalogue-app.json`；`docs/20-catalogue-audit.md` |
 
 ---
 
@@ -80,7 +80,7 @@ requiredW = ceil( (cpu.tdpW + gpu.tdpW + 100) × 1.2 )
 | 数字 | 出现在 | owner | 真相源类型 |
 |---|---|---|---|
 | 15 / 60 / 76 / 18 / 12 | 规则 / 矩阵 / 状态机 / 不变量 / 变异 | 王嘉瑞 / 杨壹硕 | `assets/rules`、`tools/check-matrix.mjs` |
-| 30 | 目录记录数 | 刘喆 / 陈思言 | `catalogue-app.json` |
+| 31 | 目录记录数 | 刘喆 / 陈思言 | `catalogue-app.json` |
 | 13269 / 12069 | 演示锚点 | 王嘉瑞 | fixture `fx_suggestion_300_plus_100` |
 | 11414 | 推荐示例（8 类，12000 档） | 黄奕维 / 陈思言 | main 算法实测（#185），真机待最终包重跑 |
 | 337 / 320 | 3D + 冲突锚点 | 阮立坤 / 陈思言 | `catalogue-app.json` + fixture |
