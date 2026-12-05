@@ -9,8 +9,7 @@
 |---|---|---|
 | `Defense_Deck.pptx` | 全员 | 30 页；陈述 **13:00**，Q&A 另 2 分钟；备注里有英文口播 + 中文提示 + ⏱ |
 | `Defense_Run_Sheet_CN.md` | 全员（现场卡） | 一页中文操作 + 英文口播，建议打印 |
-| `Defense_Script_Sections_1-4_EN.md` | 陈思言 / 王嘉瑞 / 黄奕维 / 阮立坤 | 第 1–4 节逐字稿（草稿，owner 可改写） |
-| `Defense_Script_TestEvidence_EN.md` | 杨壹硕 | 第 5–6 节逐字稿（四道门 + 边界 + 收尾） |
+| `Defense_Script_EN.md` | 全员 | **唯一讲稿**：六个人、13:00，每段标明谁讲哪几页、几分钟，含交接台词 |
 | `Defense_QA_EN.md` + `Defense_QA_Followups_EN.md` | 全员 | 18 问 + 12 追问，含中文要点 |
 | `Demo_60s.mp4` | 全员 | **56.6 秒**真机录屏（课程要求 ≤1 分钟） |
 | `Defense_Numbers_To_Confirm.md` | 全员 | 每个数字的 owner / 来源 / 状态 |
