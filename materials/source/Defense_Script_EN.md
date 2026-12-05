@@ -196,7 +196,7 @@
 
 **S24 · Next steps (10 s)**
 > "The signed build is published as v1.0.0-defense-rc3 on 5 December with a verified checksum, so what
-> we demonstrate is what you can install. The nine-step anchors on the tablet are 13,269 to 12,069.
+> we demonstrate is what you can install. The nine-step run is recorded on the tablet, 13,269 to 12,069.
 > Next: more component data from official store pages. Features froze on 28 November."
 
 （中文提示：不承诺实时价格或更多功能。）

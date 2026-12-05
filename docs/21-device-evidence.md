@@ -130,7 +130,7 @@ adb wait-for-device
 
 ## 21.3 Release 校验（与阮立坤的发布包对账）
 
-校验对象：**正式发布** [Release `v1.0.0-defense`](https://github.com/pc-buildmate/pcbuildmate/releases/tag/v1.0.0-defense)
+校验对象：**正式发布** [Release `v1.0.0-defense`](https://github.com/pc-buildmate/pcbuildmate/releases/tag/v1.0.0-defense)；**答辩用构建见本节末 [`v1.0.0-defense-rc3`](#答辩构建-v100-defense-rc32026-12-05答辩用)**
 （published 2026-11-27T00:42Z）
 `PC-Buildmate-v1.0.0-defense.apk`（23,548,984 B，`versionName = 1.0.0-defense`，`versionCode = 1`，
 `minSdk = 31`，`targetSdk = 37`，`package = io.github.pcbuildmate`）。
