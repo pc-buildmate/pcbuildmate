@@ -34,7 +34,7 @@
 1. Entry · 12000 / 游戏 → **"eight categories, case and cooler included, within the 12,000 budget"** → load demo **"anchor build: 13,269"**
 2. Workspace · **"337 mm card, 320 mm case, on one screen"**
 3. Save A · **"A is the baseline"**
-4. Check · **"score 52 — one blocker (length), one major (thickness), one unverified (BIOS); unverified is not a pass"**
+4. Check · **"score 67 — one blocker (length), one unverified (BIOS); unverified is not a pass"**
 5. Candidates · **"rank one, 300 mm, minus 1200"**
 6. Preview · **"12,069, and the current revision has not changed"**
 7. Apply · **"full recheck — one fixed conflict does not mean the build is compatible"**
@@ -45,7 +45,7 @@ If anything freezes: stop talking, say "let me use the recording", switch, keep 
 
 ## Numbers you may say / must not say
 
-Say: 15 rules · 60/76/18 cells · 12/12 mutations · 8 Room contracts · 13,269 → 12,069 · 52 · arm64-only, no network permission.
+Say: 15 rules · 60/76/18 cells · 12/12 mutations · 8 Room contracts · 13,269 → 12,069 · 67 · arm64-only, no network permission.
 
 Never say: guaranteed compatible · real-time or lowest price · optimal build · AI/ML · accuracy %, user counts · FPS/benchmarks.
 

@@ -93,7 +93,7 @@
 > case allows 320. Both are on screen, and nothing is red yet — because nobody has checked."
 
 **S12 · Steps 3–4 (75 s)**
-> "Save this as A, our baseline. Now check. Score 52, one blocker, one major, and one unverified.
+> "Save this as A, our baseline. Now check. Score 67, one blocker, and one unverified.
 > The blocker is the length: 337 against 320. The unverified one is BIOS support — the catalogue has
 > no BIOS generation for this board, so the app refuses to guess. That line is the most important on
 > the screen: a missing field is not a pass."

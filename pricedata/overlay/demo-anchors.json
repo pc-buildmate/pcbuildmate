@@ -20,18 +20,18 @@
           "numeric": 320
         },
         "maxGpuThicknessMm": {
-          "value": "60",
+          "value": "142",
           "state": "VERIFIED",
           "sources": [],
           "conflict": false,
-          "numeric": 60
+          "numeric": 142
         },
         "maxGpuSlots": {
-          "value": "3",
+          "value": "7",
           "state": "VERIFIED",
           "sources": [],
           "conflict": false,
-          "numeric": 3
+          "numeric": 7
         },
         "maxCoolerHeightMm": {
           "value": "175",
@@ -137,11 +137,11 @@
           "numeric": 80
         },
         "maxGpuSlots": {
-          "value": "4",
+          "value": "7",
           "state": "REPORTED",
           "sources": [],
           "conflict": false,
-          "numeric": 4
+          "numeric": 7
         },
         "maxCoolerHeightMm": {
           "value": "180",
