@@ -16,22 +16,22 @@
 | Speaker | Section (clock) | Rehearse until | Pass criteria |
 |---|---|---|---|
 | 陈思言 | 0:00–2:40 problem | can tell the "good parts, bad fit" story in 60 s without slides | no rule list read aloud; ends on the handover line |
-| 王嘉瑞 | 2:40–4:45 principles | three principles, each with a "why" | "unverified is not a pass" said once, clearly |
-| 黄奕维 | 4:45–11:20 demo | nine steps twice on the tablet, once with the recording | every anchor said: 12000 budget, 13269, 52, -1200, 12069, A/B |
-| 阮立坤 | 11:20–12:50 architecture | module story in 90 s + 3D boundary in 30 s | no dependency diagram reading; answers "why not assembly" in one sentence |
-| 杨壹硕 | 12:50–15:00 evidence | four gates + "what none of this proves" in 90 s | the inversion sentence ("turned the cross-check red") is said |
+| 王嘉瑞 | 2:25–4:10 principles | three principles, each with a "why" | "unverified is not a pass" said once, clearly |
+| 黄奕维 | 4:15–9:50 demo | nine steps twice on the tablet, once with the recording | every anchor said: 12000 budget, 13269, 52, -1200, 12069, A/B |
+| 阮立坤 | 9:55–11:10 architecture | module story in 90 s + 3D boundary in 30 s | no dependency diagram reading; answers "why not assembly" in one sentence |
+| 杨壹硕 | 11:10–13:00 evidence | four gates + "what none of this proves" in 90 s | the inversion sentence ("turned the cross-check red") is said |
 
 ## Three run-throughs (not more)
 
 1. **Split run (11/20)** — each section alone, timed. Nobody watches. Goal: your section fits its slot.
 2. **Full run (11/22)** — all five in order, one timer, one person noting where numbers disagree with
-   the deck. Goal: handoffs and total ≤ 15:00.
+   the deck. Goal: handoffs and total ≤ 13:00 (plus 2 min Q&A).
 3. **Dress rehearsal (11/26–27)** — on the device that will be used, screen mirrored, recording ready.
    Goal: nine steps ×1 clean, and the fallback recording played once to prove it works.
 
 ## Pass criteria for the whole defence
 
-- Total 14:30–15:00 with no section over its slot by more than 30 s.
+- Total 12:35–13:00 with no section over its slot by more than 30 s.
 - Every number spoken matches `Defense_Numbers_To_Confirm.md` (confirmed rows only).
 - The nine steps run once without a manual fix; if they fail, the recording is switched within 10 s.
 - Nobody says a forbidden line: guarantee, optimal, real-time price, AI/ML, accuracy %, FPS.
