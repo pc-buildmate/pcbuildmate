@@ -50,7 +50,7 @@ tap '^8000$'; sleep 1
 "$ADB" shell input keyevent KEYCODE_MOVE_END
 for _ in 1 2 3 4; do "$ADB" shell input keyevent KEYCODE_DEL; done
 "$ADB" shell input text 12000; sleep 1
-tap '^生成配置$'; wait_text '配置清单'; shot 01-entry-recommend
+tap '^生成配置$'; wait_text '¥11,414'; shot 01-entry-recommend
 tap '^返回$'; wait_text '^载入演示配置'; tap '^载入演示配置'; wait_text '¥13,269'; shot 02-workspace
 
 # 3 保存 A

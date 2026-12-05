@@ -7,6 +7,8 @@ PC Buildmate / EE5415 / Presentation Script
 1
 PC Buildmate Presentation Script
 EE5415 英文分人讲稿 约 15 分钟
+
+> **已被 13:00 版取代**：课程要求是 13 分钟陈述 + 2 分钟 Q&A，当前使用的讲稿见 `Defense_Script_Sections_1-4_EN.md` / `Defense_Script_TestEvidence_EN.md` 与 `Defense_Deck.pptx`；本文件保留作 15 分钟参考版。
 本稿与优化后的 25 页 PPT 一一对应。英文正文可以直接口述；中文提示、页码和用时用于排练，不需要念出。每位
 成员独立成页，PPT 演讲者备注中也有同样的正文。
 讲者
