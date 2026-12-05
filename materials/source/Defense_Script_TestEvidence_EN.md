@@ -1,6 +1,6 @@
 # Defense · Speaker script — Test evidence and conclusion
 
-> Speaker: 杨壹硕. Covers outline slides 20–25 (12:50–15:00). English as written; the bracketed
+> Speaker: 杨壹硕. Covers outline slides 20–25 (11:10–13:00; Q&A 13:00–15:00). English as written; the bracketed
 > Chinese lines are rehearsal notes and are not spoken.
 > Numbers come from `docs/19-test-evidence.md` and are reproducible with the commands there.
 

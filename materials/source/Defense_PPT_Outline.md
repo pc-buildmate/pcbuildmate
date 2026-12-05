@@ -16,12 +16,13 @@ design: images, screenshots (from `qa/screenshots/`) and the owners' own wording
 
 | # | Section | Slides | Time | Speaker |
 |---|---|---|---|---|
-| 1 | Problem and motivation | 1–6 | 0:00–2:40 | 陈思言 |
-| 2 | App vision and principles | 7–9 | 2:40–4:45 | 王嘉瑞 |
-| 3 | Key features (live demo) | 10–16 | 4:45–11:20 | 黄奕维 |
-| 4 | Architecture, UI and the 3D view | 17–19 | 11:20–12:50 | 阮立坤 |
-| 5 | Test evidence and boundaries | 20–22 | 12:50–14:10 | 杨壹硕 |
-| 6 | Limits, next steps, conclusion | 23–25 | 14:10–15:00 | 杨壹硕 |
+| 1 | Problem and motivation | 1–6 | 0:00–2:20 | 陈思言 |
+| 2 | App vision and principles | 7–9 | 2:20–4:10 | 王嘉瑞 |
+| 3 | Key features (live demo) | 10–16 | 4:10–9:50 | 黄奕维 |
+| 4 | Architecture, UI and the 3D view | 17–19 | 9:50–11:10 | 阮立坤 |
+| 5 | Test evidence and boundaries | 20–22 | 11:10–12:35 | 杨壹硕 |
+| 6 | Limits, next steps, conclusion | 23–25 | 12:35–13:00 | 杨壹硕 |
+| — | Q&A | — | 13:00–15:00 | 全员 |
 
 Demo occupies slides 11–16 as a single uninterrupted live run of `docs/defense/DEMO.md`
 (9 steps, 13269 → 12069, BIOS stays unverified). Slides behind the demo are the step labels,

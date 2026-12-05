@@ -29,7 +29,7 @@ node ci/check-field-paths.mjs     # docs/03 §3.3、FieldPathRegistry、审计 F
 node ci/check-mutations.mjs       # 12 条变异还能不能打进去
 
 node qa/check-audit-report.mjs    # docs/20 的数字与每条异常身份跟实测一致
-node materials/tools/check-deck.mjs   # 答辩 deck：页脚页码、⏱ 时间轴收在 15:00、附录数字
+node materials/tools/check-deck.mjs   # 答辩 deck：页脚页码、⏱ 时间轴收在 13:00（另有 2 分钟 Q&A）、附录数字
 
 node tools/gen-matrix.mjs          # 要先跑测试，否则只有规格
 node tools/check-matrix.mjs        # 60/60, 76/76, 18/18
