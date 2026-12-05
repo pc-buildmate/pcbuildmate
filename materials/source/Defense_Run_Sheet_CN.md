@@ -32,7 +32,7 @@
 2. 工作区 → **"337 millimetres card, 320 millimetre case, on one screen."**
 3. 保存 A → **"A is the baseline."**
 4. 检查 → 指 BIOS 那一行，停一秒
-   > "Score 52; the length is a blocker; and the BIOS row is unverified — unverified is not a pass."
+   > "Score 52 — one blocker (length), one major (thickness), one unverified (BIOS); unverified is not a pass."
 5. 看看能换成什么 → **"Rank one: 300 millimetres, minus 1200."**
 6. 预览 → **"12,069 — and the current revision has not changed."**
 7. 应用并全量重检 → **"One fixed conflict does not mean the build is compatible."**
