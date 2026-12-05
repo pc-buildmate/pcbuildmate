@@ -92,9 +92,9 @@ first-time builders get wrong, and it is the part we would validate first with r
 **Q15. How do you measure success?**
 By things that can be checked: the 60 rule cells, 76 state-machine cells and 18 invariants generated from
 real test output; 12 mutations killed in CI; the oracle agreeing with the production engine; and the
-nine-step demo run five times on a device; the 12-05 run uses the current anchors 13,269 → 12,069. Not by accuracy percentages or
+nine-step demo run six times on a device; the last two use the current anchors, 13,269 → 12,069. Not by accuracy percentages or
 user counts.
-中文要点：用可检查的证据衡量（矩阵/变异/oracle/真机五次），不用准确率或用户数。
+中文要点：用可检查的证据衡量（矩阵/变异/oracle/真机六次），不用准确率或用户数。
 
 **Q16. Is the interface a working app, and what is implemented?**
 It is a working app: budget entry and recommendation, workspace editing, compatibility check with three

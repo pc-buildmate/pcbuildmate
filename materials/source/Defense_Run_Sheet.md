@@ -2,7 +2,7 @@
 
 > Day plan for the 13-minute defence. Numbers are the confirmed ones in
 > [Defense_Numbers_To_Confirm.md](Defense_Numbers_To_Confirm.md).
-> Demo steps: `docs/defense/DEMO.md`. The nine steps have five recorded device runs
+> Demo steps: `docs/defense/DEMO.md`. The nine steps have six recorded device runs
 > (`docs/21 §21.2`); the defence build is `v1.0.0-defense-rc3` (12-05).
 
 ## Before going on stage (T-10 min)
