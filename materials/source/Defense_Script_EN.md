@@ -185,7 +185,7 @@
 **S23 · Known limits (20 s)**
 > "Three limits: the catalogue is static with dated reference prices and no network permission; the
 > x16 slot position is recorded for all six boards as standard-layout references, not vendor-verified
-> values; and the nine-step demo is run by hand, six recorded runs. The recommendation takes about
+> values; and the nine-step demo is run by hand, seven recorded runs. The recommendation takes about
 > three seconds on the tablet — we measure latency, not FPS."
 
 （中文提示：每项都给"为什么"；性能只讲延迟，不承诺帧数。）
@@ -195,7 +195,7 @@
 # Section 6 · 杨壹硕 — 下一步与收尾 (12:35–13:00)
 
 **S24 · Next steps (10 s)**
-> "The signed build is published as v1.0.0-defense-rc3 on 5 December with a verified checksum, so what
+> "The signed build is published as v1.0.0-defense-rc4 on 6 December with a verified checksum, so what
 > we demonstrate is what you can install. The nine-step run passes on the signed build: 13,269 to 12,069.
 > Next: more component data from official store pages. Features froze on 28 November."
 

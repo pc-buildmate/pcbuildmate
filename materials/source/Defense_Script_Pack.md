@@ -11,7 +11,7 @@
 | `Defense_Run_Sheet_CN.md` | 全员（现场卡） | 一页中文操作 + 英文口播，建议打印 |
 | `Defense_Script_EN.md` | 全员 | **唯一讲稿**：六个人、13:00，每段标明谁讲哪几页、几分钟，含交接台词 |
 | `Defense_QA_EN.md` + `Defense_QA_Followups_EN.md` | 全员 | 18 问 + 12 追问，含中文要点 |
-| `Demo_60s.mp4` | 全员 | **56.6 秒**真机录屏（课程要求 ≤1 分钟） |
+| `Demo_60s.mp4` | 全员 | **59.3 秒**真机录屏（课程要求 ≤1 分钟） |
 | `Defense_Numbers_To_Confirm.md` | 全员 | 每个数字的 owner / 来源 / 状态 |
 
 > 维护者另有一份 `Defense_PPT_Outline.md`（30 页结构 / 13:00 / 逐页讲者），是**改稿用的结构参考**，不用发群；
@@ -44,7 +44,7 @@ Step 1  预算 12000 / 游戏 → 推荐 11414，剩 586
 替换    −1200 → 预览 12069
 证据    60/76/18 · 12/12 变异 · Room 8/8 · 四道门
 数据    31 条 / 176 字段，记录级来源 31/31
-APK     v1.0.0-defense-rc3 · 23,589,968 B · sha256 c764c1b2…939e3db
+APK     v1.0.0-defense-rc4 · 23,590,360 B · sha256 6fbc2be1…65fe0c
 ```
 
 > 改文案的规则见 `materials/README.md`：只改 outline / 讲稿 md，deck 由维护者统一重生成，不要另存多份 `.pptx`。
