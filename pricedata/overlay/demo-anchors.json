@@ -21,7 +21,7 @@
         },
         "maxGpuThicknessMm": {
           "value": "142",
-          "state": "VERIFIED",
+          "state": "REPORTED",
           "sources": [],
           "conflict": false,
           "numeric": 142

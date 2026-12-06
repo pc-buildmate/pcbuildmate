@@ -17,7 +17,7 @@
 |---|---|---|---|
 | 陈思言 | 0:00–2:20 problem | tell the "good parts, bad fit" story in 60 s without slides | no rule list read aloud; ends on the handover line |
 | 王嘉瑞 | 2:20–4:10 principles | three principles, each with a "why" | "unverified is not a pass" said once, clearly |
-| 黄奕维 | 4:10–6:25 demo steps 1–4 | steps 1–4 twice on the tablet, once with the recording | anchors said: 12000 budget, 13269, 52; hand over to 刘喆 at step 5 |
+| 黄奕维 | 4:10–6:25 demo steps 1–4 | steps 1–4 twice on the tablet, once with the recording | anchors said: 12000 budget, 13269, 67; hand over to 刘喆 at step 5 |
 | 刘喆 | 6:25–9:50 demo steps 5–9 + data | steps 5–9 twice; candidate and data questions in one sentence each | anchors said: -1200, 12069, A/B; BIOS line: "unverified is not a pass" |
 | 阮立坤 | 9:50–11:10 architecture | module story in 90 s + 3D boundary in 30 s | no dependency diagram reading; answers "why not assembly" in one sentence |
 | 杨壹硕 | 11:10–13:00 evidence + close | four gates + "what none of this proves" in 90 s | the inversion sentence ("turned the cross-check red") is said; close on "the weakest evidence decides" |
