@@ -72,6 +72,19 @@
 331 时已装不下，344.6 同样装不下；392 限长的 `case-demo-l216` 两者都装得下。
 但它影响 `GPU_CASE_LENGTH` 报告的**差值**，以及「5080 到底有多长」这个事实陈述。
 | `storage-demo-sn580` | WD Blue SN580 1TB | 889 | [西部数据官网](https://www.westerndigital.com/)；[京东百亿补贴 ¥889](https://www.smzdm.com/p/164979212/)（自营促销 ¥529） |
+## 答辩前修正（2026-12-05，Issue #254）
+
+> 原因：`case-demo-320` 的限厚/槽数抄错，61mm 的 `gpu-demo-337` 被判「超 1mm」MAJOR——
+> 这是假冲突。修正后 demo 分数 52 → 67（只剩 length BLOCKER + BIOS 未验证）。
+
+| componentId | 字段 | 原值 | 新值 | 依据 / 证据状态 |
+|---|---|---:|---:|---|
+| `case-demo-320` | `maxGpuSlots` | 3 | **7** | [COUGAR 官网](https://cougargaming.com/products/cases/airface-pure-pro/)「Expansion Slots: 7」→ `VERIFIED` |
+| `case-demo-320` | `maxGpuThicknessMm` | 60 | **142** | 官网只给槽数，**没有 mm 限厚**；142 = 7 × 20.32mm 推算 → `REPORTED`，不是厂商实测 |
+| `case-demo-l216` | `maxGpuSlots` | 4 | **7** | 联力官网「扩展插槽 7」→ `REPORTED`（与 #229 的保守口径一致） |
+
+> `case-demo-itx`（NR200）官方就是 3 槽 / 60mm，核对无误，未改。
+
 ## 新增记录（2026-11-04）
 
 | componentId | 型号 | 价格 CNY | 来源 |
