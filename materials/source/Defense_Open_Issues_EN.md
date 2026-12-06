@@ -27,7 +27,7 @@
 1. **Say "open issue" rather than "almost done"** — the issue number makes it checkable. For closed
    issues, give the PR number the same way.
 2. **Say what the demo does, not what the release will do.** The nine-step evidence now uses the
-   current anchors 13,269 → 12,069 (12-05 run); the defence build is `v1.0.0-defense-rc3`.
+   current anchors 13,269 → 12,069 (12-05 run); the defence build is `v1.0.0-defense-rc4`.
 3. If an answer would require a number not in `Defense_Numbers_To_Confirm.md`, do not invent it.
 4. The safest framing for missing data is the product's own rule: *missing evidence means unverified,
    not a pass.*

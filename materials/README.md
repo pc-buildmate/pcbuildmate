@@ -20,7 +20,7 @@
 | 文件 | 内容 | 状态 |
 |---|---|---|
 | [source/Defense_Deck.pptx](source/Defense_Deck.pptx) | 30 页英文 PPT（陈述 **13:00** + 2 分钟 Q&A；25 计时 + 5 附录），备注含英文口播 + 中文排练提示 | 可答辩（`check-deck` 通过） |
-| [source/Demo_60s.mp4](source/Demo_60s.mp4) | **1 分钟演示视频**（课程要求）：真机录屏（scrcpy），九步 **56.6 s**、1080 长边，录制时不在桌面停留 | 可用 |
+| [source/Demo_60s.mp4](source/Demo_60s.mp4) | **1 分钟演示视频**（课程要求）：真机录屏（scrcpy），九步 **59.3 s**、1080 长边，录制时不在桌面停留 | 可用 |
 | [source/Defense_PPT_Outline.md](source/Defense_PPT_Outline.md) | 逐页大纲、时间与讲者、附录触发问题 | 与 PPT 同步 |
 | [source/Defense_Script_EN.md](source/Defense_Script_EN.md) | **唯一讲稿**：六个人、13:00，每段标「谁 / 页码 / 时间」，含交接台词 | 已定稿；owners 可改自己段落 |
 | [source/Defense_QA_EN.md](source/Defense_QA_EN.md) | 18 题英文答案 + 中文要点 | 已按现状重写 |

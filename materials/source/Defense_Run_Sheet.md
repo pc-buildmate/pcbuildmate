@@ -2,8 +2,8 @@
 
 > Day plan for the 13-minute defence. Numbers are the confirmed ones in
 > [Defense_Numbers_To_Confirm.md](Defense_Numbers_To_Confirm.md).
-> Demo steps: `docs/defense/DEMO.md`. The nine steps have six recorded device runs
-> (`docs/21 §21.2`); the defence build is `v1.0.0-defense-rc3` (12-05).
+> Demo steps: `docs/defense/DEMO.md`. The nine steps have seven recorded device runs
+> (`docs/21 §21.2`); the defence build is `v1.0.0-defense-rc4` (12-06).
 
 ## Before going on stage (T-10 min)
 
@@ -28,7 +28,7 @@
 
 ## Demo cue card (nine steps, say the bold part)
 
-> Defence build: **`v1.0.0-defense-rc3` (12-05)** — 8 categories, **¥13,269 → ¥12,069**.
+> Defence build: **`v1.0.0-defense-rc4` (12-06)** — 8 categories, **¥13,269 → ¥12,069**.
 > If you see 6 categories / ¥7,869, the tablet still has the old rc2 package — replace it before going on stage.
 
 1. Entry · 12000 / 游戏 → **"eight categories, case and cooler included, within the 12,000 budget"** → load demo **"anchor build: 13,269"**

@@ -130,7 +130,7 @@ adb wait-for-device
 
 ## 21.3 Release 校验（与阮立坤的发布包对账）
 
-校验对象：**正式发布** [Release `v1.0.0-defense`](https://github.com/pc-buildmate/pcbuildmate/releases/tag/v1.0.0-defense)；**答辩用构建见本节末 [`v1.0.0-defense-rc3`](#答辩构建-v100-defense-rc32026-12-05答辩用)**
+校验对象：**正式发布** [Release `v1.0.0-defense`](https://github.com/pc-buildmate/pcbuildmate/releases/tag/v1.0.0-defense)；**答辩用构建见本节末 [`v1.0.0-defense-rc4`](#答辩最终构建-v100-defense-rc42026-12-06)**
 （published 2026-11-27T00:42Z）
 `PC-Buildmate-v1.0.0-defense.apk`（23,548,984 B，`versionName = 1.0.0-defense`，`versionCode = 1`，
 `minSdk = 31`，`targetSdk = 37`，`package = io.github.pcbuildmate`）。
@@ -151,7 +151,7 @@ adb wait-for-device
 
 > 一条命令复现上面六项的机器可判定部分：`bash qa/verify-release.sh <apk> <sha256 文件或值> [<期望 versionName>]`（sha256 / 签名 / 权限 / ABI / 包名 / 版本号，任一不符返回非零）；安装与离线启动需要设备。
 
-### 答辩构建 `v1.0.0-defense-rc3`（2026-12-05，答辩用）
+### 答辩构建 `v1.0.0-defense-rc3`（2026-12-05，历史，已被 rc4 取代）
 
 11-27 正式包是旧价目录，且在 #226 的 ANR 修复之前（12000 档会卡）。12-02 从 main 重打的包只装到了真机，
 没有发布附件/校验和；为了答辩时「演示的就是能装的那个包」，2026-12-05 用当前 main（`a51c38b`）重签了一个
@@ -187,8 +187,47 @@ adb wait-for-device
 | A/B 比较 | A **13,269** 存在冲突 / B **12,069** 有未验证项 |
 | 继续上次配置 | 回到工作区，诊断需重跑 |
 
-> 12-05 的 56.6 s 录屏（`materials/source/Demo_60s.mp4`）是在同日的 debug 构建上录的；上面的九步是在
-> **rc3 签名包**上补跑并截图，两者锚点一致。答辩当天装的也是这个 rc3 包。
+> 12-05 的 56.6 s 录屏是在同日的 debug 构建上录的；上面的九步是在 **rc3 签名包**上补跑并截图。
+> **注意：rc3 早于 #254 的数据修正，屏幕仍是 52（含 thickness MAJOR）；它只作历史记录。答辩用 rc4。**
+
+### 答辩最终构建 `v1.0.0-defense-rc4`（2026-12-06）
+
+#254/#259 修正了 `case-demo-320` 的限厚/槽数（60→142mm、3→7 槽），demo 分数从 **52 → 67**，
+thickness 的假 MAJOR 消失。rc3 是修正前构建的，屏幕仍是 52，所以 12-06 用当前 main（`6e674e6`）
+重打了 **rc4**，并在同一台平板上复跑九步、重录视频。
+
+- Release：[`v1.0.0-defense-rc4`](https://github.com/pc-buildmate/pcbuildmate/releases/tag/v1.0.0-defense-rc4)（published 2026-12-06T02:22Z，pre-release）
+- 附件：`PC-Buildmate-v1.0.0-defense-rc4.apk`，**23,590,360 B**，
+  sha256 `6fbc2be1a85097b87577cf59e5e6c819f6469d73ab9b2a0a17957445da65fe0c`
+- 版本：`versionName = 1.0.0-defense`、`versionCode = 1`、`minSdk = 31`、`targetSdk = 37`、`package = io.github.pcbuildmate`
+- 目录：**31 条 / 176 字段**；`case-demo-320` = 7 槽（`VERIFIED`）、142mm（`REPORTED`，7×20.32 推算）
+
+| 检查 | 结果（2026-12-06） |
+|---|---|
+| sha256 | ✅ `6fbc2be1…65fe0c`，与 Release 的 `.sha256` 一致 |
+| 签名 | ✅ `CN=PC Buildmate, OU=EE5415, O=CityU`（与 11-27 正式包同一证书） |
+| 权限 | ✅ 无 `INTERNET` / 相机 / 定位 / 推送 |
+| ABI | ✅ **仅** `arm64-v8a` |
+| 包名 / 版本 | ✅ `io.github.pcbuildmate` / `1.0.0-defense` |
+| 目录快照 | ✅ 31 条 / 176 字段；7 槽 `VERIFIED`、142mm `REPORTED` |
+| 安装 | ✅ 2026-12-06 10:52 在 DBR-W10 上 `adb install -r` 覆盖 rc3，`Success` |
+| 离线 | ✅ `airplane_mode_on=1` 全程开启 |
+
+**真机九步（rc4，2026-12-06 10:53）**：`ADB=<adb> bash qa/drive-demo.sh rc4 qa/screenshots`，**9/9 通过**，
+截图 `qa/screenshots/rc4-*.png`（8 张）：
+
+| 锚点 | rc4 实测 |
+|---|---|
+| 推荐 | **¥11,414**（8 类，12000 档，剩 ¥586） |
+| 演示配置 | **¥13,269**（预算 15,000，剩 1,731） |
+| 冲突 | 风险高 · 分数 **67** · `337 vs 320` BLOCKER + BIOS 未验证（**无** thickness MAJOR） |
+| 候选 / 预览 / 应用 | `300mm −¥1,200` → **¥12,069** → revision #2，BIOS 仍未验证 |
+| A/B 比较 | A **13,269** 存在冲突 / B **12,069** 有未验证项 |
+| 继续上次配置 | 回到工作区，诊断需重跑 |
+
+> 演示视频 `materials/source/Demo_60s.mp4` 已用 rc4 重录：**59.3 s**，首帧是 Entry、尾帧是
+> 13,269 工作区，无桌面；deck 第 12 页的手机截图也换成了 `rc4-03-diagnostics.png`（67 分）。
+> 答辩当天装的就是这个 rc4 包。
 
 ---
 

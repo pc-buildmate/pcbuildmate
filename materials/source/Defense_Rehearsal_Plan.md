@@ -40,7 +40,7 @@
 
 ## Known dependencies (do not block rehearsal on them)
 
-- Final signed APK: `v1.0.0-defense-rc3` (12-05). Install it on the tablet once, then rehearse on that
+- Final signed APK: `v1.0.0-defense-rc4` (12-06). Install it on the tablet once, then rehearse on that
   build; keep `Demo_60s.mp4` as the fallback.
 - Number rows are closed; if a row changes after 12/05, update the deck, script, Q&A and this page in
   the same PR.
