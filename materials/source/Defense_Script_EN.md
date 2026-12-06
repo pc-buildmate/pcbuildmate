@@ -136,19 +136,22 @@
 
 **S17 · Cover (5 s)** — "Which raises the question: how is this built?"
 
-**S18 · 14 modules (60 s)**
-> "Fourteen Gradle modules with a frozen contract layer. The domain modules are pure JVM — no
-> Android, no database, no clock. The UI module knows only the contracts, not the feature layer. The
-> app module is the only one allowed to assemble everything. The dependency rules are enforced by a
-> script in CI, so a wrong import fails the build rather than being caught in review."
+**S18 · 14 modules, contract-first (60 s)**
+> "The hard part of this app is not writing fifteen checks — it is keeping them trustworthy as the
+> build changes. So the architecture enforces that. Fourteen Gradle modules, but the seam that matters
+> is a frozen contract layer. The domain — rules, replacement, comparison — is pure JVM: no Android,
+> no database, no clock, so every rule is unit-tested in milliseconds and cannot silently reach into
+> the UI. The UI sees only the contracts, never the feature layer. A CI script enforces the dependency
+> direction, so a wrong import fails the build instead of being caught in review. That is how
+> 'evidence before conclusion' becomes a property of the code, not a promise on a slide."
 
-**S19 · Why a clearance view (50 s)**
-> "The 3D view is deliberately limited. It is read-only: you cannot drag parts or route cables. The
-> camera is a fixed orbit. It runs on Compose Canvas with no GL dependency and no external model, so
-> it works offline and stays small. Its job is to make one rule — the one that blocks this build —
-> obvious at a glance."
+**S19 · Why a clearance view, not 3D assembly (50 s)**
+> "The 3D view is deliberately not an assembly tool. It is read-only — you cannot drag parts or route
+> cables — and the camera is a fixed orbit. It runs on Compose Canvas, no GL, no external model, so it
+> works offline and stays small. Its single job is to make the one rule that blocks this build — a
+> 337-millimetre card in a 320-millimetre case — obvious at a glance."
 
-（中文提示：如果被问"为什么不做完整 3D"，直接引用 §9.1 的范围外声明。）
+（中文提示：S18 别念成"14 个模块"清单——重音落在"冻结契约让可信成为代码属性"。被问"14 个模块是不是太多"，答"每个模块单一职责，契约层是接缝，不是堆数量"。S19 被问"3D 尺寸准吗"，诚实答"长/厚读目录字段，高度缺字段按估算并标注"，别假装全精确。）
 
 **交接 → 杨壹硕**："All of that is only useful if you can trust it."
 
