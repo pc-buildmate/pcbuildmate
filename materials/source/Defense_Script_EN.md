@@ -136,7 +136,7 @@
 
 **S17 · Cover (5 s)** — "Which raises the question: how is this built?"
 
-**S18 · 14 modules, contract-first (60 s)**
+**S18 · 14 modules, contract-first (45 s)**
 > "The hard part of this app is not writing fifteen checks — it is keeping them trustworthy as the
 > build changes. So the architecture enforces that. Fourteen Gradle modules, but the seam that matters
 > is a frozen contract layer. The domain — rules, replacement, comparison — is pure JVM: no Android,
@@ -145,7 +145,7 @@
 > direction, so a wrong import fails the build instead of being caught in review. That is how
 > 'evidence before conclusion' becomes a property of the code, not a promise on a slide."
 
-**S19 · Why a clearance view, not 3D assembly (50 s)**
+**S19 · Why a clearance view, not 3D assembly (30 s)**
 > "The 3D view is deliberately not an assembly tool. It is read-only — you cannot drag parts or route
 > cables — and the camera is a fixed orbit. It runs on Compose Canvas, no GL, no external model, so it
 > works offline and stays small. Its single job is to make the one rule that blocks this build — a
