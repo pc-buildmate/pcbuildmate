@@ -65,11 +65,12 @@ object SceneBuilder {
 
     const val BOARD_THICKNESS_MM = 6f
     const val SLOT_PITCH_MM = 20.32f
-    /** 第一个槽：I/O 下缘 - 0.30 in = [7.52] mm（图纸；括号内为 mm）。全板型统一。 */
-    const val FIRST_SLOT_FROM_IO_MM = 7.52f
+    /** 第一个槽：I/O 下缘 - 0.30 in = [7.62] mm（0.30 in 精确换算，#258 修正原 7.52 笔误）。全板型统一。 */
+    const val FIRST_SLOT_FROM_IO_MM = 7.62f
     const val IO_WIDTH_MM = 45f      // 沿 X（板法线方向伸出）
     const val IO_THICKNESS_MM = 6f   // 沿 Y
     const val IO_HEIGHT_MM = 160f    // 沿 Z，从板上沿往下
+    /** 显卡宽度（沿 X）估算回退值：#258 起优先读目录 heightMm，缺失才用这个并在标注里说明「估算」。 */
     const val GPU_WIDTH_MM = 110f    // 沿 X
 
     fun build(revision: BuildRevision?, catalogue: CataloguePort): Scene3d? {
@@ -119,7 +120,7 @@ object SceneBuilder {
         )
         labels += DimLabel("I/O ${fmt(IO_WIDTH_MM)}×${fmt(IO_HEIGHT_MM)}", Tone.MUTED)
 
-        // 首个 x16 槽：目录字段优先（距板下沿）；缺失时回退 I/O 下缘 - 0.30 in = [7.52] mm
+        // 首个 x16 槽：目录字段优先（距板下沿）；缺失时回退 I/O 下缘 - 0.30 in = [7.62] mm
         val estimatedSlotZ = (boardHeight - IO_HEIGHT_MM) - FIRST_SLOT_FROM_IO_MM
         val fieldSlotZ = board?.num("pcieX16SlotMm")
         val firstSlotZ = fieldSlotZ ?: estimatedSlotZ
@@ -133,7 +134,7 @@ object SceneBuilder {
         notes += if (fieldSlotZ != null) {
             "首个 x16 槽 = 目录字段 ${fmt(fieldSlotZ, 1)}（距板下沿，标准布局参考）；向下每槽 20.32"
         } else {
-            "首个槽 = I/O 下缘 ${fmt(boardHeight - IO_HEIGHT_MM)} - 7.52 = ${fmt(firstSlotZ)}（0.30 in，缺字段回退）；向下每槽 20.32"
+            "首个槽 = I/O 下缘 ${fmt(boardHeight - IO_HEIGHT_MM)} - 7.62 = ${fmt(firstSlotZ)}（0.30 in，缺字段回退）；向下每槽 20.32"
         }
         if (slotCount == 1) {
             notes += "Mini-ITX 单槽在 Z=${fmt(firstSlotZ)}；3 槽卡会到 Z=${fmt(firstSlotZ - gpuThicknessForHint(gpu))}，允许为负"
@@ -142,6 +143,9 @@ object SceneBuilder {
         // 显卡
         val gpuLength = gpu?.num("lengthMm")
         val gpuThickness = gpu?.num("thicknessMm") ?: 50f
+        // #258：显卡高度（沿 X）读目录 heightMm；缺失回退 GPU_WIDTH_MM 并在标注里说明「估算」
+        val gpuHeight = gpu?.num("heightMm")
+        val gpuWidthUsed = gpuHeight ?: GPU_WIDTH_MM
         // ADR-0011：显卡放首个 x16 槽（不再硬编码第 2 槽）
         val centerZ = slotZ(1)
         if (gpuLength != null) {
@@ -154,16 +158,25 @@ object SceneBuilder {
                 id = "gpu",
                 label = "显卡 ${gpu.text("model")}",
                 min = Vec3(0f, 0f, gpuBottom),
-                max = Vec3(GPU_WIDTH_MM, gpuLength, gpuTop),
+                max = Vec3(gpuWidthUsed, gpuLength, gpuTop),
                 style = BoxStyle.GPU,
                 conflict = overLength || overThickness,
             )
             labels += DimLabel("长 ${fmt(gpuLength)} mm", if (overLength) Tone.WARN else Tone.NORMAL)
+            // #258：高度（沿 X）优先读目录字段；缺失时标注估算，与 cooler 的 limit 逻辑一致
+            labels += DimLabel(
+                "高 ${fmt(gpuWidthUsed)} mm${if (gpuHeight == null) "（估算）" else ""}",
+                if (gpuHeight == null) Tone.MUTED else Tone.NORMAL,
+            )
             // 目录给了 slotWidth 就用它；没有才用厚度/槽距折算。
             val slotWidth = gpu.num("slotWidth")
             val slotsLabel = if (slotWidth != null) fmt(slotWidth, 1) else fmt(gpuThickness / SLOT_PITCH_MM, 1)
             labels += DimLabel("厚 ${fmt(gpuThickness)} / $slotsLabel 槽", if (overThickness) Tone.WARN else Tone.NORMAL)
-            notes += "显卡在首个 x16 槽（挡板上沿 Z=${fmt(centerZ, 1)}），宽 ${fmt(GPU_WIDTH_MM)}，长度沿 Y"
+            notes += if (gpuHeight != null) {
+                "显卡在首个 x16 槽（挡板上沿 Z=${fmt(centerZ, 1)}），高 ${fmt(gpuHeight)} mm（目录 heightMm），长度沿 Y"
+            } else {
+                "显卡在首个 x16 槽（挡板上沿 Z=${fmt(centerZ, 1)}），高 ${fmt(GPU_WIDTH_MM)} mm（估算，缺 heightMm），长度沿 Y"
+            }
             if (overLength) labels += DimLabel("超出限长 ${fmt(gpuLength - caseLength!!)} mm", Tone.WARN)
             if (overThickness) labels += DimLabel("超出限厚 ${fmt(gpuThickness - caseGpuThickness!!)} mm", Tone.WARN)
         } else {
@@ -179,8 +192,8 @@ object SceneBuilder {
                 label = "机箱限长 ${fmt(caseLength)} mm",
                 corners = listOf(
                     Vec3(0f, caseLength, centerZ - gpuThickness),
-                    Vec3(GPU_WIDTH_MM, caseLength, centerZ - gpuThickness),
-                    Vec3(GPU_WIDTH_MM, caseLength, centerZ),
+                    Vec3(gpuWidthUsed, caseLength, centerZ - gpuThickness),
+                    Vec3(gpuWidthUsed, caseLength, centerZ),
                     Vec3(0f, caseLength, centerZ),
                 ),
                 conflict = gpuLength != null && gpuLength > caseLength,
@@ -232,7 +245,8 @@ object SceneBuilder {
         // 机箱允许空间：透明 ghost，上沿与主板上沿对齐。
         // 没有机箱记录就不画——用 320mm 之类的默认值「编」一个外壳，会让空态看起来像是真的。
         if (case != null && caseLength != null) {
-            val caseWidth = maxOf(GPU_WIDTH_MM, coolerHeight ?: 160f, IO_WIDTH_MM) + 20f
+            // #258：机箱宽度参考显卡实际高（gpuWidthUsed = 目录 heightMm 或估算回退）
+            val caseWidth = maxOf(gpuWidthUsed, coolerHeight ?: 160f, IO_WIDTH_MM) + 20f
             val caseDepth = maxOf(caseLength, 300f) + 70f
             boxes += Box3(
                 id = "case",

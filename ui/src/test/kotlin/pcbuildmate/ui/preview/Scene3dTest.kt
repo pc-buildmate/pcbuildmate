@@ -45,10 +45,41 @@ class Scene3dTest {
         val scene = assertNotNull(SceneBuilder.build(revisionWith(gpu = "337", case = "320"), catalogue()))
         val gpu = scene.boxes.first { it.style == BoxStyle.GPU }
 
-        assertEquals(110f, gpu.size.x, 0.01f, "卡宽沿 X")
+        assertEquals(140f, gpu.size.x, 0.01f, "卡宽沿 X = 目录 heightMm（#258）")
         assertEquals(337f, gpu.size.y, 0.01f, "长度沿 Y")
         assertEquals(61f, gpu.size.z, 0.01f, "厚度沿 Z")
         assertEquals(0f, gpu.min.x, 0.01f, "从板面起")
+    }
+
+    @Test
+    fun `gpu height falls back to estimate when heightMm is missing`() {
+        // #258：300 卡 fixture 无 heightMm → 回退 GPU_WIDTH_MM(110) 并标注「估算」
+        val scene = assertNotNull(SceneBuilder.build(revisionWith(gpu = "300", case = "320"), catalogue()))
+        val gpu = scene.boxes.first { it.style == BoxStyle.GPU }
+
+        assertEquals(SceneBuilder.GPU_WIDTH_MM, gpu.size.x, 0.01f, "缺 heightMm 回退估算值")
+        assertTrue(
+            scene.labels.any { it.text.contains("高 110") && it.text.contains("估算") },
+            "缺字段时标注里要说明「估算」",
+        )
+        assertTrue(
+            scene.notes.any { it.contains("估算，缺 heightMm") },
+            "备注里要说明是估算、缺 heightMm 字段",
+        )
+    }
+
+    @Test
+    fun `gpu height uses catalogue heightMm when present`() {
+        // #258：337 卡 fixture 有 heightMm=140 → 用目录值、不标估算
+        val scene = assertNotNull(SceneBuilder.build(revisionWith(gpu = "337", case = "320"), catalogue()))
+        assertTrue(
+            scene.labels.any { it.text.contains("高 140") && !it.text.contains("估算") },
+            "有 heightMm 时用目录值 140，不标估算",
+        )
+        assertTrue(
+            scene.notes.any { it.contains("高 140") && it.contains("目录 heightMm") },
+            "备注里说明高度来自目录 heightMm",
+        )
     }
 
     @Test
@@ -67,8 +98,8 @@ class Scene3dTest {
         val gpu = scene.boxes.first { it.style == BoxStyle.GPU }
         val fallback = 305f - SceneBuilder.IO_HEIGHT_MM - SceneBuilder.FIRST_SLOT_FROM_IO_MM
 
-        assertEquals(137.48f, fallback, 0.01f)
-        assertEquals(fallback, gpu.max.z, 0.01f, "缺字段回退 I/O 下缘 - 7.52，放在首槽")
+        assertEquals(137.38f, fallback, 0.01f)
+        assertEquals(fallback, gpu.max.z, 0.01f, "缺字段回退 I/O 下缘 - 7.62，放在首槽")
         assertTrue(scene.notes.any { it.contains("缺字段回退") }, "回退要在提示里说明")
     }
 
@@ -92,8 +123,8 @@ class Scene3dTest {
 
         assertEquals(170f, board.size.z, 0.01f, "ITX 板高 170")
         val slot1 = 170f - SceneBuilder.IO_HEIGHT_MM - SceneBuilder.FIRST_SLOT_FROM_IO_MM
-        assertEquals(slot1, gpu.max.z, 0.01f, "ITX 与 ATX 同一规则：I/O 下缘 - 7.52")
-        assertEquals(2.48f, gpu.max.z, 0.01f)
+        assertEquals(slot1, gpu.max.z, 0.01f, "ITX 与 ATX 同一规则：I/O 下缘 - 7.62")
+        assertEquals(2.38f, gpu.max.z, 0.01f)
         assertTrue(gpu.min.z < 0f, "3 槽卡向下到 Z 负数，不 clamp")
         assertTrue(gpu.max.z < 170f - SceneBuilder.IO_HEIGHT_MM, "槽位在 I/O 下缘以下，不相交")
     }
@@ -294,6 +325,7 @@ class Scene3dTest {
             )),
             record("gpu-337", Category.GPU, mapOf(
                 "lengthMm" to f("337", 337.0),
+                "heightMm" to f("140", 140.0), // #258：3D 沿 X 宽度读 heightMm（MSI 官方 140）
                 "thicknessMm" to f("61", 61.0),
             )),
             record("gpu-300", Category.GPU, mapOf(
