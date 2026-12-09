@@ -98,6 +98,7 @@ const FIELDS = {
   },
   GPU: {
     lengthMm: int(1),
+    heightMm: int(1), // #258：3D 间隙视图用，官方值；与 COOLER.heightMm 同名但不同类
     thicknessMm: int(1),
     slotWidth: int(1),
     tdpW: int(1),

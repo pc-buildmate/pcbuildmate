@@ -943,6 +943,7 @@ if (mb.biosGeneration < cpu.minBiosGeneration) return Conflict(...)
 | MEMORY | `kitCapacityGb` | number | GB（整套） |
 | MEMORY | `moduleCount` | number | 每套条数 |
 | GPU | `lengthMm` | number | mm |
+| GPU | `heightMm` | number | mm（3D 间隙视图用；与 COOLER.heightMm 同名不同类） |
 | GPU | `thicknessMm` | number | mm |
 | GPU | `slotWidth` | number | 槽 |
 | GPU | `tdpW` | number | W |

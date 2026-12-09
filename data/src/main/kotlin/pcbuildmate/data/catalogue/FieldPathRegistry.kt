@@ -44,6 +44,7 @@ internal object FieldPathRegistry {
         ),
         Category.GPU to mapOf(
             "lengthMm" to FieldType.NUMBER,
+            "heightMm" to FieldType.NUMBER, // #258：3D 间隙视图用（与 COOLER.heightMm 同名不同类）
             "thicknessMm" to FieldType.NUMBER,
             "slotWidth" to FieldType.NUMBER,
             "tdpW" to FieldType.NUMBER,
