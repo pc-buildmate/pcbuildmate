@@ -3,16 +3,16 @@
 > 生成方式：`node tools/audit-catalogue.mjs`。本文件的统计与表格由脚本产出，数据变更请改 `pricedata/` 后重新导出，不要手改本文件。
 > 审计对象：`assets/catalogue/catalogue-app.json` — 31 条 / 版本 `2026.11` / 价格日 `2026-11-04` / `isDemo=true`
 > 判定依据：[`docs/03-rules.md`](03-rules.md) §3.3 冻结字段表与 §3.4 CSV、数值解析规范；任务包 [`docs/tasks/DATA-03.md`](tasks/DATA-03.md)
-> 运行结果：**31 条记录、176 个字段逐项检查完毕；异常 0 条（待修 0 条）；退出码 0**
+> 运行结果：**31 条记录、182 个字段逐项检查完毕；异常 0 条（待修 0 条）；退出码 0**
 
 ## 20.1 结论
 
 - 记录级（必需键、ID 唯一、类别、价格与日期、版本一致）：31 条全部合格；
-- 字段级（冻结表字段齐全、枚举/正则/版本格式/数值下限、证据三态）：176 个字段全部合格；
+- 字段级（冻结表字段齐全、枚举/正则/版本格式/数值下限、证据三态）：182 个字段全部合格；
 - 交叉级（板型↔机箱、socket↔主板、内存代数↔主板、芯片组↔主板）：无断链；
-- 来源表：本轮采集 62/62 条与目录对上，陈旧 0 条、目录缺来源 0 条，见 20.6；
+- 来源表：本轮采集 65/65 条与目录对上，陈旧 0 条、目录缺来源 0 条，见 20.6；
 - 异常清单：0 条，全部「已解释并定向」，无待修项，见 20.3；
-- 待答辩关注项：字段级 `sources` 落地 0/176，见 20.5。
+- 待答辩关注项：字段级 `sources` 落地 0/182，见 20.5。
 
 ## 20.2 逐条结果
 
@@ -32,12 +32,12 @@
 | 12 | `mem-demo-ddr4-32` | MEMORY | FURY Beast 32GB DDR4 | 4 | PASS | PASS | — |
 | 13 | `mem-demo-ddr5-16` | MEMORY | FURY Beast DDR5 6000 16GB | 4 | PASS | PASS | — |
 | 14 | `mem-demo-ddr5-32` | MEMORY | FURY Beast 32GB | 4 | PASS | PASS | — |
-| 15 | `gpu-demo-300` | GPU | RTX 4070 (300mm) | 6 | PASS | PASS | — |
-| 16 | `gpu-demo-337` | GPU | GeForce RTX 4070 Ti GAMING X TRIO 12G | 6 | PASS | PASS | — |
-| 17 | `gpu-demo-5060` | GPU | iGame RTX 5060 Ultra W DUO OC 8GB | 6 | PASS | PASS | — |
-| 18 | `gpu-demo-5070` | GPU | iGame RTX 5070 Vulcan X OC 12GB | 6 | PASS | PASS | — |
-| 19 | `gpu-demo-5070ti` | GPU | 战斧 RTX 5070 Ti 豪华版 SFF 16GB | 6 | PASS | PASS | — |
-| 20 | `gpu-demo-5080` | GPU | iGame RTX 5080 Ultra W OC 16GB | 6 | PASS | PASS | — |
+| 15 | `gpu-demo-300` | GPU | RTX 4070 (300mm) | 7 | PASS | PASS | — |
+| 16 | `gpu-demo-337` | GPU | GeForce RTX 4070 Ti GAMING X TRIO 12G | 7 | PASS | PASS | — |
+| 17 | `gpu-demo-5060` | GPU | iGame RTX 5060 Ultra W DUO OC 8GB | 7 | PASS | PASS | — |
+| 18 | `gpu-demo-5070` | GPU | iGame RTX 5070 Vulcan X OC 12GB | 7 | PASS | PASS | — |
+| 19 | `gpu-demo-5070ti` | GPU | 战斧 RTX 5070 Ti 豪华版 SFF 16GB | 7 | PASS | PASS | — |
+| 20 | `gpu-demo-5080` | GPU | iGame RTX 5080 Ultra W OC 16GB | 7 | PASS | PASS | — |
 | 21 | `psu-demo-550` | PSU | MWE 550 | 2 | PASS | PASS | — |
 | 22 | `psu-demo-750` | PSU | FOCUS GX-750 | 2 | PASS | PASS | — |
 | 23 | `psu-demo-rm750e` | PSU | RM750e 750W | 2 | PASS | PASS | — |
@@ -78,9 +78,9 @@
 
 | 指标 | 值 |
 |---|---:|
-| 字段总数 | 176 |
-| `VERIFIED` | 132 |
-| `REPORTED` | 43 |
+| 字段总数 | 182 |
+| `VERIFIED` | 135 |
+| `REPORTED` | 46 |
 | `EMPTY` | 1 |
 | 字段级 `sources` 非空 | 0 |
 | 字段级来源覆盖率 | 0% |
@@ -90,7 +90,7 @@
 
 `EMPTY` 是合法三态：规则读到即返回 `UNVERIFIED`，不视为缺数据 bug。本次共 1 个：`mb-demo-b650.biosGeneration`。
 
-**要点**：176 个字段的 `sources` 全部为空数组——字段级证据目前没有落地 URL；`VERIFIED / REPORTED` 默认来自 `pricedata` 导出时整条记录的 `confidence`；自 2026-11 起 `specs_json` 可对单个字段显式写 `state` 覆盖它（见 `docs/24 §4`）（见 [`pricedata/src/pricepipe/export.py`](../pricedata/src/pricepipe/export.py) 的 `_catalogue`），记录级来源在 [`assets/catalogue/SOURCES.md`](../assets/catalogue/SOURCES.md)。答辩口径只能表述为「记录级有来源、字段级暂无 URL」，不要声称字段级可溯源。
+**要点**：182 个字段的 `sources` 全部为空数组——字段级证据目前没有落地 URL；`VERIFIED / REPORTED` 默认来自 `pricedata` 导出时整条记录的 `confidence`；自 2026-11 起 `specs_json` 可对单个字段显式写 `state` 覆盖它（见 `docs/24 §4`）（见 [`pricedata/src/pricepipe/export.py`](../pricedata/src/pricepipe/export.py) 的 `_catalogue`），记录级来源在 [`assets/catalogue/SOURCES.md`](../assets/catalogue/SOURCES.md)。答辩口径只能表述为「记录级有来源、字段级暂无 URL」，不要声称字段级可溯源。
 
 ### 20.5.1 分门类覆盖率
 
@@ -99,12 +99,12 @@
 | CPU | 5 | 25 | 0 | 0% |
 | MOTHERBOARD | 6 | 72 | 0 | 0% |
 | MEMORY | 3 | 12 | 0 | 0% |
-| GPU | 6 | 36 | 0 | 0% |
+| GPU | 6 | 42 | 0 | 0% |
 | PSU | 3 | 6 | 0 | 0% |
 | CASE | 3 | 18 | 0 | 0% |
 | COOLER | 2 | 4 | 0 | 0% |
 | STORAGE | 3 | 3 | 0 | 0% |
-| **合计** | **31** | **176** | **0** | **0%** |
+| **合计** | **31** | **182** | **0** | **0%** |
 
 ### 20.5.2 冻结表反向覆盖（声明了、但没有任何记录使用的字段）
 
@@ -116,15 +116,15 @@
 
 | 指标 | 值 |
 |---|---:|
-| 本轮采集表格行 | 62 |
-| 　其中与目录匹配 | 62 |
+| 本轮采集表格行 | 65 |
+| 　其中与目录匹配 | 65 |
 | 　其中目录已无此 ID（陈旧） | 0 |
 | 早期 demo seed（散文列举） | 19 |
 | 　其中与目录匹配 | 18 |
 | 目录记录 | 31 |
 | 目录有记录、两段都未提及 | 0 |
 
-**口径**：「价格表无空来源」在本仓库只能是「本轮采集的 62 条有 URL」；另 18 条早期 demo 没有逐条 URL，来源表已声明，属已解释项。若要把「每条都有 URL」当闸门，需陈思言在 INFO-01 补采后另开任务，本审计不代为断言。
+**口径**：「价格表无空来源」在本仓库只能是「本轮采集的 65 条有 URL」；另 18 条早期 demo 没有逐条 URL，来源表已声明，属已解释项。若要把「每条都有 URL」当闸门，需陈思言在 INFO-01 补采后另开任务，本审计不代为断言。
 
 ## 20.7 检查项清单
 

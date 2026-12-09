@@ -259,6 +259,13 @@
           "conflict": false,
           "numeric": 300
         },
+        "heightMm": {
+          "value": "120",
+          "state": "REPORTED",
+          "sources": [],
+          "conflict": false,
+          "numeric": 120
+        },
         "thicknessMm": {
           "value": "55",
           "state": "REPORTED",
@@ -313,6 +320,13 @@
           "sources": [],
           "conflict": false,
           "numeric": 337
+        },
+        "heightMm": {
+          "value": "140",
+          "state": "REPORTED",
+          "sources": [],
+          "conflict": false,
+          "numeric": 140
         },
         "thicknessMm": {
           "value": "61",
@@ -369,6 +383,13 @@
           "conflict": false,
           "numeric": 231
         },
+        "heightMm": {
+          "value": "120",
+          "state": "VERIFIED",
+          "sources": [],
+          "conflict": false,
+          "numeric": 120
+        },
         "thicknessMm": {
           "value": "49",
           "state": "VERIFIED",
@@ -423,6 +444,13 @@
           "sources": [],
           "conflict": false,
           "numeric": 312.6
+        },
+        "heightMm": {
+          "value": "118.8",
+          "state": "VERIFIED",
+          "sources": [],
+          "conflict": false,
+          "numeric": 118.8
         },
         "thicknessMm": {
           "value": "53.3",
@@ -479,6 +507,13 @@
           "conflict": false,
           "numeric": 310.4
         },
+        "heightMm": {
+          "value": "120",
+          "state": "VERIFIED",
+          "sources": [],
+          "conflict": false,
+          "numeric": 120
+        },
         "thicknessMm": {
           "value": "50",
           "state": "VERIFIED",
@@ -533,6 +568,13 @@
           "sources": [],
           "conflict": false,
           "numeric": 344.6
+        },
+        "heightMm": {
+          "value": "139.3",
+          "state": "VERIFIED",
+          "sources": [],
+          "conflict": false,
+          "numeric": 139.3
         },
         "thicknessMm": {
           "value": "59.7",
