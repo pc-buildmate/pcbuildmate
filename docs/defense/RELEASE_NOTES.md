@@ -24,7 +24,7 @@
 | minSdk | 31（Android 12+） |
 | 版本 | `versionCode=1`、`versionName=1.0.0-defense` |
 
-测试闸门：rules 60/60、fsm 76/76、inv 18/18、mutation 12/12、Room 8/8、`:ui` 语义 21/21；CI 五项全绿。
+测试闸门：rules 60/60、fsm 76/76、inv 18/18、mutation 12/12、Room 8/8、`:ui` 语义 21/21；CI 六项全绿（docs / jvm / android / mutations / room / release-verify）。
 
 ## 安装
 
