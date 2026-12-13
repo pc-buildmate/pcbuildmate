@@ -1,6 +1,24 @@
 # 原始材料（只读）
 
+> **最终提交版（8 分钟答辩）在 [`final/`](final/)**：
+> - `final/PC_Buildmate_Defense_8min.pptx` — 实际使用的 12 页 / 7:50 版 PPT；
+> - `final/PC_Buildmate_Defense_Script_8min.md` / `.txt` — 对应讲稿。
+>
+> `source/Defense_Deck.pptx` 是 30 页 / 13:00 的历史版，仅作参考，**不再作为提交版**；
+> `materials/tools/check-deck.mjs` 也仍然只校验这份历史 deck。
+
 这里保存答辩相关的历史材料，**不作规格使用**。规格以仓库根目录的 `docs/` 与 `contracts/` 为准。
+
+## 最终提交（8 分钟答辩版，2026-12-13）
+
+| 文件 | 内容 |
+|---|---|
+| [`final/PC_Buildmate_Defense_8min.pptx`](final/PC_Buildmate_Defense_8min.pptx) | 实际使用的 12 页 / 7:50 版 PPT（六人分工、67 分 rc4 演示、四道 CI 门） |
+| [`final/PC_Buildmate_Defense_Script_8min.md`](final/PC_Buildmate_Defense_Script_8min.md) | 对应讲稿（Markdown） |
+| [`final/PC_Buildmate_Defense_Script_8min.txt`](final/PC_Buildmate_Defense_Script_8min.txt) | 对应讲稿（纯文本，便于手机/打印） |
+| [`source/Demo_60s.mp4`](source/Demo_60s.mp4) | 课程要求的 ≤1 分钟演示视频；rc4 真机录屏 59.3 s |
+
+> 提交 slides 用 `final/`；`source/Defense_Deck.pptx` 与 `source/Defense_Script_EN.md` 是 13:00 历史版，不再提交。
 
 ## 来源与转换
 
@@ -19,7 +37,7 @@
 
 | 文件 | 内容 | 状态 |
 |---|---|---|
-| [source/Defense_Deck.pptx](source/Defense_Deck.pptx) | 30 页英文 PPT（陈述 **13:00** + 2 分钟 Q&A；25 计时 + 5 附录），备注含英文口播 + 中文排练提示 | 可答辩（`check-deck` 通过） |
+| [source/Defense_Deck.pptx](source/Defense_Deck.pptx) | 30 页英文 PPT（陈述 **13:00** + 2 分钟 Q&A；25 计时 + 5 附录），备注含英文口播 + 中文排练提示 | **历史 13:00 版**；提交版见 `final/`，`check-deck` 仍校验这份 |
 | [source/Demo_60s.mp4](source/Demo_60s.mp4) | **1 分钟演示视频**（课程要求）：真机录屏（scrcpy），九步 **59.3 s**、1080 长边，录制时不在桌面停留 | 可用 |
 | [source/Defense_PPT_Outline.md](source/Defense_PPT_Outline.md) | 逐页大纲、时间与讲者、附录触发问题 | 与 PPT 同步 |
 | [source/Defense_Script_EN.md](source/Defense_Script_EN.md) | **唯一讲稿**：六个人、13:00，每段标「谁 / 页码 / 时间」，含交接台词 | 已定稿；owners 可改自己段落 |
